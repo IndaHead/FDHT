@@ -231,3 +231,27 @@ LEVEL_EXTRACTOR_VALIDATED_WITH_NONBLOCKING_LIMITATION
 
 Synthetic controls pass. F₀/F₀R real-FDHT controls and mvar handling
 not yet validated.
+
+## Real-World Level Validation
+
+### B₀ FamilyRotation Extraction
+
+8 declarations extracted with level parameters:
+
+```
+FamilyRotationKernel_refl|theorem|[u,v]
+FamilyRotationKernel_symm|theorem|[u,v]
+FamilyRotationKernel_trans|theorem|[u,v]
+familyRotation_compose|theorem|[u,v]
+identityFamilyRotation_is_id|theorem|[u,v]
+rawFamilyRotationEquality_implies_boundaryEquivalent|theorem|[u,v]
+rotateThreadFamily_apply|theorem|[u,v]
+rotateThreadFamily_respects_kernel|theorem|[u,v]
+```
+
+### Status
+
+LEVEL_EXTRACTOR_PARTIAL
+
+Real-world extraction works for FamilyRotation. F₀/F₀R comparison
+and positional normalisation controls not yet executed.
