@@ -1,4 +1,6 @@
 import FDHT_Audit_ArbitraryCollision
+import FDHTRotationCore
+import FDHTThreadCore
 open KernelExprContext
 
 variable {Store : Sort u} {Location : Sort v}
@@ -7,90 +9,22 @@ variable {Store : Sort u} {Location : Sort v}
     Verified layers
 ============================================================ -/
 
-def RotationRespectsFoldKernel
-    (resolve : KernelExpr → Store → Location)
-    (rotation : List KernelExprContext → List KernelExprContext) : Prop :=
-  ∀ xs ys,
-    FoldKernel resolve xs ys →
-    FoldKernel resolve (rotation xs) (rotation ys)
+-- base definitions from FDHTRotationCore
 
-structure FoldCompatibleRotation
-    (resolve : KernelExpr → Store → Location) where
-  rotate : List KernelExprContext → List KernelExprContext
-  compatible : RotationRespectsFoldKernel resolve rotate
+-- ThreadFamily from FDHTThreadCore
 
-def ThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat) :=
-  Fin n → List KernelExprContext
+-- projectThreadFamily from FDHTThreadCore
 
-def projectThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (p : ThreadFamily resolve n) :
-    Fin n → TrajectoryBoundary resolve :=
-  fun i => trajectoryProjection resolve (p i)
+-- ThreadFamilyKernel from FDHTThreadCore
 
-def ThreadFamilyKernel
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (p q : ThreadFamily resolve n) : Prop :=
-  projectThreadFamily resolve p =
-  projectThreadFamily resolve q
+-- rotateThreadFamily from FDHTRotationCore
 
-def rotateThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (r : FoldCompatibleRotation resolve)
-    (p : ThreadFamily resolve n) :
-    ThreadFamily resolve n :=
-  fun i => r.rotate (p i)
+-- FamilyRotationBoundaryEquivalent from FDHTRotationCore
 
-def FamilyRotationBoundaryEquivalent
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat)
-    (r₁ r₂ : FoldCompatibleRotation resolve) : Prop :=
-  ∀ p : ThreadFamily resolve n,
-    projectThreadFamily resolve (rotateThreadFamily resolve r₁ p) =
-    projectThreadFamily resolve (rotateThreadFamily resolve r₂ p)
+-- FamilyRotationKernel from FDHTRotationCore
 
-def FamilyRotationKernel
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat)
-    (r₁ r₂ : FoldCompatibleRotation resolve) : Prop :=
-  FamilyRotationBoundaryEquivalent resolve n r₁ r₂
+-- RotationBoundaryEquivalent from FDHTRotationCore
 
-def RotationBoundaryEquivalent
-    (resolve : KernelExpr → Store → Location)
-    (r₁ r₂ : FoldCompatibleRotation resolve) : Prop :=
-  ∀ q : TrajectoryBoundary resolve,
-    Quotient.lift
-      (s := trajectorySetoid resolve)
-      (fun xs => trajectoryProjection resolve (r₁.rotate xs))
-      (by
-        intro xs ys hEq
-        have hKernel : FoldKernel resolve xs ys :=
-          (by
-            unfold FoldKernel trajectoryProjection toTrajectoryBoundary
-            exact Quotient.sound hEq)
-        exact r₁.compatible xs ys hKernel)
-      q
-    =
-    Quotient.lift
-      (s := trajectorySetoid resolve)
-      (fun xs => trajectoryProjection resolve (r₂.rotate xs))
-      (by
-        intro xs ys hEq
-        have hKernel : FoldKernel resolve xs ys :=
-          (by
-            unfold FoldKernel trajectoryProjection toTrajectoryBoundary
-            exact Quotient.sound hEq)
-        exact r₂.compatible xs ys hKernel)
-      q
-
-/-! ============================================================
-    Constant family
-============================================================ -/
 
 def constantThreadFamily
     (resolve : KernelExpr → Store → Location)
@@ -154,17 +88,7 @@ theorem positiveFamilyKernel_implies_singleBoundaryEquivalent
     Positive-arity iff
 ============================================================ -/
 
-theorem singleBoundaryEquivalent_implies_familyKernel
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat)
-    (r₁ r₂ : FoldCompatibleRotation resolve)
-    (h : RotationBoundaryEquivalent resolve r₁ r₂) :
-    FamilyRotationKernel resolve n r₁ r₂ := by
-  intro p
-  funext i
-  show trajectoryProjection resolve (r₁.rotate (p i)) =
-       trajectoryProjection resolve (r₂.rotate (p i))
-  exact h (trajectoryProjection resolve (p i))
+-- singleBoundaryEquivalent_implies_familyKernel from FDHTRotationCore
 
 theorem positiveFamilyKernel_iff_singleBoundaryEquivalent
     (resolve : KernelExpr → Store → Location)
@@ -211,12 +135,7 @@ def RotationBoundaryFaithful
     RotationBoundaryEquivalent resolve r₁ r₂ →
     r₁.rotate = r₂.rotate
 
-def FamilyRotationFaithful
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat) : Prop :=
-  ∀ r₁ r₂ : FoldCompatibleRotation resolve,
-    FamilyRotationKernel resolve n r₁ r₂ →
-    r₁.rotate = r₂.rotate
+-- FamilyRotationFaithful from FDHTRotationCore
 
 theorem positiveFamilyFaithful_iff_boundaryFaithful
     (resolve : KernelExpr → Store → Location)
@@ -239,12 +158,7 @@ theorem positiveFamilyFaithful_iff_boundaryFaithful
     Collision correspondence
 ============================================================ -/
 
-def FamilyRotationCollision
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat) : Prop :=
-  ∃ r₁ r₂ : FoldCompatibleRotation resolve,
-    r₁.rotate ≠ r₂.rotate ∧
-    FamilyRotationKernel resolve n r₁ r₂
+-- FamilyRotationCollision from FDHTRotationCore
 
 def RotationBoundaryCollision
     (resolve : KernelExpr → Store → Location) : Prop :=

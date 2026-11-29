@@ -1,4 +1,5 @@
 import FDHT_Audit_ArbitraryCollision
+import FDHTRotationCore
 open KernelExprContext
 
 variable {Store : Sort u} {Location : Sort v}
@@ -19,12 +20,7 @@ structure RotationSystem (X : Type) where
     Fold-kernel compatibility criterion
 ============================================================ -/
 
-def RotationRespectsFoldKernel
-    (resolve : KernelExpr → Store → Location)
-    (rotation : List KernelExprContext → List KernelExprContext) : Prop :=
-  ∀ xs ys,
-    FoldKernel resolve xs ys →
-    FoldKernel resolve (rotation xs) (rotation ys)
+-- RotationRespectsFoldKernel from FDHTRotationCore
 
 /-! ============================================================
     Descent criterion
@@ -107,14 +103,9 @@ theorem rotateTrajectoryBoundary_mk
     Identity rotation
 ============================================================ -/
 
-def identityRotation : List KernelExprContext → List KernelExprContext :=
-  id
+-- identityRotation from FDHTRotationCore
 
-theorem identityRotation_respectsFoldKernel
-    (resolve : KernelExpr → Store → Location) :
-    RotationRespectsFoldKernel resolve identityRotation := by
-  intro xs ys h
-  exact h
+-- identityRotation_respectsFoldKernel from FDHTRotationCore
 
 theorem identityRotation_boundary
     (resolve : KernelExpr → Store → Location) :
@@ -160,24 +151,12 @@ theorem composeRotation_boundary
     Fold-compatible rotation monoid
 ============================================================ -/
 
-structure FoldCompatibleRotation
-    (resolve : KernelExpr → Store → Location) where
-  rotate : List KernelExprContext → List KernelExprContext
-  compatible : RotationRespectsFoldKernel resolve rotate
+-- FoldCompatibleRotation from FDHTRotationCore
 
-def foldCompatibleRotationIdentity
-    (resolve : KernelExpr → Store → Location) :
-    FoldCompatibleRotation resolve where
-  rotate := identityRotation
-  compatible := identityRotation_respectsFoldKernel resolve
+-- foldCompatibleRotationIdentity from FDHTRotationCore
 
-def foldCompatibleRotationCompose
-    (resolve : KernelExpr → Store → Location)
-    (r₁ r₂ : FoldCompatibleRotation resolve) :
-    FoldCompatibleRotation resolve where
-  rotate := fun xs => r₁.rotate (r₂.rotate xs)
-  compatible := composeRotation_respectsFoldKernel resolve
-    r₁.rotate r₂.rotate r₁.compatible r₂.compatible
+-- foldCompatibleRotationCompose from FDHTRotationCore
+
 
 theorem foldCompatibleRotation_leftIdentity
     (resolve : KernelExpr → Store → Location)
@@ -243,28 +222,8 @@ theorem descendedRotation_compose
     Rotation boundary equivalence
 ============================================================ -/
 
-def RotationBoundaryEquivalent
-    (resolve : KernelExpr → Store → Location)
-    (r₁ r₂ : FoldCompatibleRotation resolve) : Prop :=
-  ∀ q : TrajectoryBoundary resolve,
-    descendedRotation resolve r₁ q =
-    descendedRotation resolve r₂ q
+-- RotationBoundaryEquivalent from FDHTRotationCore
 
-theorem rawRotationEquality_implies_boundaryEquivalent
-    (resolve : KernelExpr → Store → Location)
-    (r₁ r₂ : FoldCompatibleRotation resolve)
-    (h : r₁.rotate = r₂.rotate) :
-    RotationBoundaryEquivalent resolve r₁ r₂ := by
-  intro q
-  induction q using Quotient.ind with
-  | _ xs =>
-    show trajectoryProjection resolve (r₁.rotate xs) =
-         trajectoryProjection resolve (r₂.rotate xs)
-    rw [h]
-
-/-! ============================================================
-    Rotation kernel
-============================================================ -/
 
 def RotationKernel
     (resolve : KernelExpr → Store → Location)

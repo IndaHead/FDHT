@@ -1,4 +1,6 @@
 import FDHT_Audit_ArbitraryCollision
+import FDHTRotationCore
+import FDHTThreadCore
 open KernelExprContext
 
 variable {Store : Sort u} {Location : Sort v}
@@ -7,67 +9,27 @@ variable {Store : Sort u} {Location : Sort v}
     Single-thread rotation layer
 ============================================================ -/
 
-def RotationRespectsFoldKernel
-    (resolve : KernelExpr → Store → Location)
-    (rotation : List KernelExprContext → List KernelExprContext) : Prop :=
-  ∀ xs ys,
-    FoldKernel resolve xs ys →
-    FoldKernel resolve (rotation xs) (rotation ys)
+-- base definitions from FDHTRotationCore
 
-structure FoldCompatibleRotation
-    (resolve : KernelExpr → Store → Location) where
-  rotate : List KernelExprContext → List KernelExprContext
-  compatible : RotationRespectsFoldKernel resolve rotate
+-- identityRotation_respectsFoldKernel from FDHTRotationCore
 
-def identityRotation : List KernelExprContext → List KernelExprContext :=
-  id
-
-theorem identityRotation_respectsFoldKernel
-    (resolve : KernelExpr → Store → Location) :
-    RotationRespectsFoldKernel resolve identityRotation := by
-  intro xs ys h
-  exact h
-
-def foldCompatibleRotationIdentity
-    (resolve : KernelExpr → Store → Location) :
-    FoldCompatibleRotation resolve where
-  rotate := identityRotation
-  compatible := identityRotation_respectsFoldKernel resolve
+-- foldCompatibleRotationIdentity from FDHTRotationCore
 
 /-! ============================================================
     ThreadFamily layer
 ============================================================ -/
 
-def ThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat) :=
-  Fin n → List KernelExprContext
+-- ThreadFamily from FDHTThreadCore
 
-def projectThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (p : ThreadFamily resolve n) :
-    Fin n → TrajectoryBoundary resolve :=
-  fun i => trajectoryProjection resolve (p i)
+-- projectThreadFamily from FDHTThreadCore
 
-def ThreadFamilyKernel
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (p q : ThreadFamily resolve n) : Prop :=
-  projectThreadFamily resolve p =
-  projectThreadFamily resolve q
+-- ThreadFamilyKernel from FDHTThreadCore
 
 /-! ============================================================
     Componentwise family rotation
 ============================================================ -/
 
-def rotateThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (r : FoldCompatibleRotation resolve)
-    (p : ThreadFamily resolve n) :
-    ThreadFamily resolve n :=
-  fun i => r.rotate (p i)
+-- rotateThreadFamily from FDHTRotationCore
 
 theorem rotateThreadFamily_apply
     (resolve : KernelExpr → Store → Location)
@@ -116,15 +78,7 @@ theorem identityFamilyRotation_is_id
     Family rotation composition
 ============================================================ -/
 
-def foldCompatibleRotationCompose
-    (resolve : KernelExpr → Store → Location)
-    (r₁ r₂ : FoldCompatibleRotation resolve) :
-    FoldCompatibleRotation resolve where
-  rotate := fun xs => r₁.rotate (r₂.rotate xs)
-  compatible := by
-    intro xs ys h
-    exact r₁.compatible (r₂.rotate xs) (r₂.rotate ys)
-      (r₂.compatible xs ys h)
+-- foldCompatibleRotationCompose from FDHTRotationCore
 
 theorem familyRotation_compose
     (resolve : KernelExpr → Store → Location)
@@ -143,13 +97,7 @@ theorem familyRotation_compose
     Family rotation boundary equivalence
 ============================================================ -/
 
-def FamilyRotationBoundaryEquivalent
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat)
-    (r₁ r₂ : FoldCompatibleRotation resolve) : Prop :=
-  ∀ p : ThreadFamily resolve n,
-    projectThreadFamily resolve (rotateThreadFamily resolve r₁ p) =
-    projectThreadFamily resolve (rotateThreadFamily resolve r₂ p)
+-- FamilyRotationBoundaryEquivalent from FDHTRotationCore
 
 theorem rawFamilyRotationEquality_implies_boundaryEquivalent
     (resolve : KernelExpr → Store → Location)
@@ -167,11 +115,7 @@ theorem rawFamilyRotationEquality_implies_boundaryEquivalent
     Family rotation kernel
 ============================================================ -/
 
-def FamilyRotationKernel
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat)
-    (r₁ r₂ : FoldCompatibleRotation resolve) : Prop :=
-  FamilyRotationBoundaryEquivalent resolve n r₁ r₂
+-- FamilyRotationKernel from FDHTRotationCore
 
 theorem FamilyRotationKernel_refl
     (resolve : KernelExpr → Store → Location)

@@ -6,6 +6,8 @@ defaultTargets = ["fdht"]
 name = "fdht"
 srcDir = "fdht"
 roots = [
+  "FDHTRotationCore",
+  "FDHTThreadCore",
   "API_Ledger",
   "AggregateFamilyTransform",
   "ChiralityConsequences",

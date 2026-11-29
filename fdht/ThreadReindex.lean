@@ -2,6 +2,7 @@ import FDHT_Audit_ArbitraryCollision
 import ThreadFamilyWitness
 import ClassifierReconciliation
 import ClassifierFactorisation
+import FDHTThreadCore
 open KernelExprContext
 
 variable {Store : Sort u} {Location : Sort v}
@@ -13,13 +14,7 @@ variable {Store : Sort u} {Location : Sort v}
 def ThreadReindex (n : Nat) :=
   Fin n → Fin n
 
-def reindexThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (σ : ThreadReindex n)
-    (p : ThreadFamily resolve n) :
-    ThreadFamily resolve n :=
-  fun i => p (σ i)
+-- reindexThreadFamily from FDHTThreadCore
 
 theorem reindexThreadFamily_apply
     (resolve : KernelExpr → Store → Location)
@@ -101,36 +96,13 @@ theorem reindexThreadFamily_respects_kernel
     Bijective reindexing
 ============================================================ -/
 
-structure ThreadPermutation (n : Nat) where
-  toFun : Fin n → Fin n
-  invFun : Fin n → Fin n
-  left_inv : ∀ i, invFun (toFun i) = i
-  right_inv : ∀ i, toFun (invFun i) = i
+-- ThreadPermutation from FDHTThreadCore
 
-def permuteThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (π : ThreadPermutation n)
-    (p : ThreadFamily resolve n) :
-    ThreadFamily resolve n :=
-  reindexThreadFamily resolve π.toFun p
+-- permuteThreadFamily from FDHTThreadCore
 
-def identityThreadPermutation (n : Nat) : ThreadPermutation n where
-  toFun := fun i => i
-  invFun := fun i => i
-  left_inv := fun _ => rfl
-  right_inv := fun _ => rfl
+-- identityThreadPermutation from FDHTThreadCore
 
-def composeThreadPermutation
-    {n : Nat}
-    (π₁ π₂ : ThreadPermutation n) :
-    ThreadPermutation n where
-  toFun := fun i => π₁.toFun (π₂.toFun i)
-  invFun := fun i => π₂.invFun (π₁.invFun i)
-  left_inv := fun i => by
-    rw [π₁.left_inv, π₂.left_inv]
-  right_inv := fun i => by
-    rw [π₂.right_inv, π₁.right_inv]
+-- composeThreadPermutation from FDHTThreadCore
 
 def inverseThreadPermutation
     {n : Nat}

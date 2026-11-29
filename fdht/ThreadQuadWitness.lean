@@ -53,20 +53,9 @@ def RawFourWayAgreement
   p.second = p.third ∧
   p.third = p.fourth
 
-theorem empty_identity_equivalent
-    (resolve : KernelExpr → Store → Location) :
-    TrajectoryEquivalent resolve [] [identityContext] := by
-  intro q
-  simp [evolvePersistent, plugPersistent, identityContext, toPersistentBoundary]
-  induction q using Quotient.ind with
-  | _ e => rfl
+-- empty_identity_equivalent from FDHT_Audit_ArbitraryCollision
 
-theorem empty_identity_same_projection
-    (resolve : KernelExpr → Store → Location) :
-    trajectoryProjection resolve [] =
-    trajectoryProjection resolve [identityContext] := by
-  unfold trajectoryProjection toTrajectoryBoundary
-  exact Quotient.sound (empty_identity_equivalent resolve)
+-- empty_identity_same_projection from FDHT_Audit_ArbitraryCollision
 
 def quadEqual
     (resolve : KernelExpr → Store → Location) :
@@ -90,10 +79,7 @@ theorem quadEqual_kernel_quadUnequal
   unfold ThreadQuadKernel projectThreadQuad quadEqual quadUnequal
   simp [empty_identity_same_projection]
 
-theorem empty_ne_identity :
-    ([] : List KernelExprContext) ≠ [identityContext] := by
-  intro h
-  cases h
+-- empty_ne_identity from FDHT_Audit_ArbitraryCollision
 
 theorem quadEqual_agrees
     (resolve : KernelExpr → Store → Location) :

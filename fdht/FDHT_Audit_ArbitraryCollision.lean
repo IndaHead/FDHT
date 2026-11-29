@@ -5986,3 +5986,23 @@ theorem swap_pair_blocks_common_reconstruction
   · intro h
     injection h
   · exact (swap_pair_equals_empty_trajectory resolve).symm
+
+theorem empty_identity_equivalent
+    (resolve : KernelExpr → Store → Location) :
+    TrajectoryEquivalent resolve [] [identityContext] := by
+  intro q
+  simp [evolvePersistent, plugPersistent, identityContext, toPersistentBoundary]
+  induction q using Quotient.ind with
+  | _ e => rfl
+
+theorem empty_identity_same_projection
+    (resolve : KernelExpr → Store → Location) :
+    trajectoryProjection resolve [] =
+    trajectoryProjection resolve [identityContext] := by
+  unfold trajectoryProjection toTrajectoryBoundary
+  exact Quotient.sound (empty_identity_equivalent resolve)
+
+theorem empty_ne_identity :
+    ([] : List KernelExprContext) ≠ [identityContext] := by
+  intro h
+  cases h

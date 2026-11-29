@@ -3,6 +3,7 @@ import ClassifierFactorisation
 import FDHT_Audit_ArbitraryCollision
 import ThreadFamilyWitness
 import ChiralitySpec
+import FDHTThreadCore
 import UniformRealisation
 import FDHTTrajectoryAPI
 open KernelExprContext
@@ -13,27 +14,11 @@ variable {Store : Sort u} {Location : Sort v}
     Thread permutation (minimal)
 ============================================================ -/
 
-structure ThreadPermutation (n : Nat) where
-  toFun : Fin n → Fin n
-  invFun : Fin n → Fin n
-  left_inv : ∀ i, invFun (toFun i) = i
-  right_inv : ∀ i, toFun (invFun i) = i
+-- ThreadPermutation from FDHTThreadCore
 
-def reindexThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (σ : Fin n → Fin n)
-    (p : ThreadFamily resolve n) :
-    ThreadFamily resolve n :=
-  fun i => p (σ i)
+-- reindexThreadFamily from FDHTThreadCore
 
-def permuteThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (π : ThreadPermutation n)
-    (p : ThreadFamily resolve n) :
-    ThreadFamily resolve n :=
-  reindexThreadFamily resolve π.toFun p
+-- permuteThreadFamily from FDHTThreadCore
 
 /-! ============================================================
     Aggregate family transform

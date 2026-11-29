@@ -1,4 +1,5 @@
 import FDHT_Audit_ArbitraryCollision
+import FDHTThreadCore
 
 open KernelExprContext
 
@@ -6,25 +7,11 @@ variable
     {Store : Sort u}
     {Location : Sort v}
 
-structure ThreadPair
-    (resolve : KernelExpr → Store → Location) where
-  left  : List KernelExprContext
-  right : List KernelExprContext
+-- ThreadPair from FDHTThreadCore
 
-def projectThreadPair
-    (resolve : KernelExpr → Store → Location) :
-    ThreadPair resolve →
-    TrajectoryBoundary resolve ×
-      TrajectoryBoundary resolve
-  | p =>
-      (trajectoryProjection resolve p.left,
-       trajectoryProjection resolve p.right)
+-- projectThreadPair from FDHTThreadCore
 
-def ThreadPairKernel
-    (resolve : KernelExpr → Store → Location)
-    (p q : ThreadPair resolve) : Prop :=
-  projectThreadPair resolve p =
-  projectThreadPair resolve q
+-- ThreadPairKernel from FDHTThreadCore
 
 theorem ThreadPairKernel_refl
     (resolve : KernelExpr → Store → Location)

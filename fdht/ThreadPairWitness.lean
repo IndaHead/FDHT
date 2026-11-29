@@ -1,51 +1,25 @@
 import FDHT_Audit_ArbitraryCollision
+import FDHTThreadCore
 open KernelExprContext
 
 variable {Store : Sort u} {Location : Sort v}
 
-structure ThreadPair
-    (resolve : KernelExpr → Store → Location) where
-  left  : List KernelExprContext
-  right : List KernelExprContext
+-- ThreadPair from FDHTThreadCore
 
-def projectThreadPair
-    (resolve : KernelExpr → Store → Location) :
-    ThreadPair resolve →
-    TrajectoryBoundary resolve × TrajectoryBoundary resolve
-  | p =>
-      (trajectoryProjection resolve p.left,
-       trajectoryProjection resolve p.right)
+-- projectThreadPair from FDHTThreadCore
 
-def ThreadPairKernel
-    (resolve : KernelExpr → Store → Location)
-    (p q : ThreadPair resolve) : Prop :=
-  projectThreadPair resolve p = projectThreadPair resolve q
+-- ThreadPairKernel from FDHTThreadCore
 
-def FactorsThroughProjections
-    (resolve : KernelExpr → Store → Location)
-    (R : ThreadPair resolve → Prop) : Prop :=
-  ∀ p q : ThreadPair resolve,
-    ThreadPairKernel resolve p q → R p = R q
+-- FactorsThroughProjections from FDHTThreadCore
 
 def RawThreadsEqual
     (resolve : KernelExpr → Store → Location)
     (p : ThreadPair resolve) : Prop :=
   p.left = p.right
 
-theorem empty_identity_equivalent
-    (resolve : KernelExpr → Store → Location) :
-    TrajectoryEquivalent resolve [] [identityContext] := by
-  intro q
-  simp [evolvePersistent, plugPersistent, identityContext, toPersistentBoundary]
-  induction q using Quotient.ind with
-  | _ e => rfl
+-- empty_identity_equivalent from FDHT_Audit_ArbitraryCollision
 
-theorem empty_identity_same_projection
-    (resolve : KernelExpr → Store → Location) :
-    trajectoryProjection resolve [] =
-    trajectoryProjection resolve [identityContext] := by
-  unfold trajectoryProjection toTrajectoryBoundary
-  exact Quotient.sound (empty_identity_equivalent resolve)
+-- empty_identity_same_projection from FDHT_Audit_ArbitraryCollision
 
 def pairEqual
     (resolve : KernelExpr → Store → Location) :
@@ -71,10 +45,7 @@ theorem pairEqual_rawEqual
   unfold RawThreadsEqual pairEqual
   rfl
 
-theorem empty_ne_identity :
-    ([] : List KernelExprContext) ≠ [identityContext] := by
-  intro h
-  cases h
+-- empty_ne_identity from FDHT_Audit_ArbitraryCollision
 
 theorem pairUnequal_rawNotEqual
     (resolve : KernelExpr → Store → Location) :
@@ -94,25 +65,9 @@ theorem rawThreadsEqual_independence_witness
       pairUnequal_rawNotEqual resolve
     exact hNot (h ▸ pairEqual_rawEqual resolve)
 
-theorem factorsThroughProjections_iff_kernel_invariant
-    (resolve : KernelExpr → Store → Location)
-    (R : ThreadPair resolve → Prop) :
-    FactorsThroughProjections resolve R
-    ↔
-    ∀ p q : ThreadPair resolve,
-      ThreadPairKernel resolve p q → R p = R q := by
-  rfl
+-- factorsThroughProjections_iff_kernel_invariant from FDHTThreadCore
 
-theorem rawRelation_independent_of_witness
-    (resolve : KernelExpr → Store → Location)
-    (R : ThreadPair resolve → Prop)
-    (p q : ThreadPair resolve)
-    (hWitness : ThreadPairKernel resolve p q ∧ R p ≠ R q) :
-    ¬ FactorsThroughProjections resolve R := by
-  intro hFactor
-  have hInvariant :=
-    (factorsThroughProjections_iff_kernel_invariant resolve R).mp hFactor
-  exact hWitness.2 (hInvariant p q hWitness.1)
+-- rawRelation_independent_of_witness from FDHTThreadCore
 
 theorem rawThreadsEqual_does_not_factor
     (resolve : KernelExpr → Store → Location) :

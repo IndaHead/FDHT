@@ -424,20 +424,9 @@ requires additional structure.
     Direct projected identity and composition
 ============================================================ -/
 
-def identityThreadPermutation (n : Nat) : ThreadPermutation n where
-  toFun := fun i => i
-  invFun := fun i => i
-  left_inv := fun _ => rfl
-  right_inv := fun _ => rfl
+-- identityThreadPermutation from FDHTThreadCore
 
-def composeThreadPermutation
-    {n : Nat}
-    (π₁ π₂ : ThreadPermutation n) :
-    ThreadPermutation n where
-  toFun := fun i => π₁.toFun (π₂.toFun i)
-  invFun := fun i => π₂.invFun (π₁.invFun i)
-  left_inv := fun i => by rw [π₁.left_inv, π₂.left_inv]
-  right_inv := fun i => by rw [π₂.right_inv, π₁.right_inv]
+-- composeThreadPermutation from FDHTThreadCore
 
 theorem ThreadPermutation.projectedAction_eq_id_of_toFun_eq
     (resolve : KernelExpr → Store → Location)

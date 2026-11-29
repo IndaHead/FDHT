@@ -1,26 +1,14 @@
 import FDHT_Audit_ArbitraryCollision
+import FDHTThreadCore
 open KernelExprContext
 
 variable {Store : Sort u} {Location : Sort v}
 
-def ThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    (n : Nat) :=
-  Fin n → List KernelExprContext
+-- ThreadFamily from FDHTThreadCore
 
-def projectThreadFamily
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (p : ThreadFamily resolve n) :
-    Fin n → TrajectoryBoundary resolve :=
-  fun i => trajectoryProjection resolve (p i)
+-- projectThreadFamily from FDHTThreadCore
 
-def ThreadFamilyKernel
-    (resolve : KernelExpr → Store → Location)
-    {n : Nat}
-    (p q : ThreadFamily resolve n) : Prop :=
-  projectThreadFamily resolve p =
-  projectThreadFamily resolve q
+-- ThreadFamilyKernel from FDHTThreadCore
 
 theorem ThreadFamilyKernel_refl
     (resolve : KernelExpr → Store → Location)
@@ -49,20 +37,9 @@ def RawAllEqual
     (p : ThreadFamily resolve n) : Prop :=
   ∀ i j : Fin n, p i = p j
 
-theorem empty_identity_equivalent
-    (resolve : KernelExpr → Store → Location) :
-    TrajectoryEquivalent resolve [] [identityContext] := by
-  intro q
-  simp [evolvePersistent, plugPersistent, identityContext, toPersistentBoundary]
-  induction q using Quotient.ind with
-  | _ e => rfl
+-- empty_identity_equivalent from FDHT_Audit_ArbitraryCollision
 
-theorem empty_identity_same_projection
-    (resolve : KernelExpr → Store → Location) :
-    trajectoryProjection resolve [] =
-    trajectoryProjection resolve [identityContext] := by
-  unfold trajectoryProjection toTrajectoryBoundary
-  exact Quotient.sound (empty_identity_equivalent resolve)
+-- empty_identity_same_projection from FDHT_Audit_ArbitraryCollision
 
 def familyEqual
     (resolve : KernelExpr → Store → Location)
@@ -94,10 +71,7 @@ theorem familyEqual_allEqual
   intro i j
   rfl
 
-theorem empty_ne_identity :
-    ([] : List KernelExprContext) ≠ [identityContext] := by
-  intro h
-  cases h
+-- empty_ne_identity from FDHT_Audit_ArbitraryCollision
 
 theorem familyUnequal_notAllEqual
     (resolve : KernelExpr → Store → Location)
