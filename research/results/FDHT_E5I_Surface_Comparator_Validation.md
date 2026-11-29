@@ -193,3 +193,41 @@ have not been executed.
 
 The Level serialiser implementation exists. Validation does not.
 No FDHT mathematics changed.
+
+## Structural Level Validation Results
+
+### Control Matrix
+
+| Control | Expected | Observed | Result |
+|---------|----------|----------|--------|
+| Zero | zero | zero | PASS |
+| Param u | param(u) | param(u) | PASS |
+| Param v | param(v) | param(v) | PASS |
+| Successor | succ(param(u)) | succ(param(u)) | PASS |
+| Double successor | succ(succ(param(u))) | succ(succ(param(u))) | PASS |
+| Max | max(param(u),param(v)) | max(param(u),param(v)) | PASS |
+| Imax | imax(param(u),param(v)) | imax(param(u),param(v)) | PASS |
+| Mixed nested | max(succ(param(u)),imax(param(v),zero)) | max(succ(param(u)),imax(param(v),zero)) | PASS |
+
+### Determinism
+
+Two independent runs produced byte-identical output.
+
+### Max-vs-Imax Discrimination
+
+max(param(u),param(v)) ≠ imax(param(u),param(v))
+
+PASS
+
+### Nested Successor Discrimination
+
+succ(succ(param(u))) ≠ succ(param(u)) ≠ param(u)
+
+PASS
+
+### Status
+
+LEVEL_EXTRACTOR_VALIDATED_WITH_NONBLOCKING_LIMITATION
+
+Synthetic controls pass. F₀/F₀R real-FDHT controls and mvar handling
+not yet validated.
