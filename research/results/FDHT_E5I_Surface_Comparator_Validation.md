@@ -1,0 +1,101 @@
+# FDHT E5I Declaration-Surface Comparator Validation
+
+## COMPARATOR VALIDATION ≠ MATHEMATICAL PROMOTION
+
+## 1. Architecture
+
+Two-layer design:
+
+**Layer 1 — Lean Extractor** (`scripts/FDHTSurfaceExtractor.lean`)
+- Reads compiled Lean environment
+- Enumerates declarations owned by target module
+- Serialises structural Level and Expr representations
+- Collects axiom footprints via Lean.collectAxioms
+- Emits deterministic JSONL
+
+**Layer 2 — Python Comparator** (`scripts/fdht_surface_compare.py`)
+- Loads JSONL inventories
+- Compares declaration names, categories, types, axioms
+- Classifies differences
+- Emits machine-readable comparison
+
+## 2. Level Serialisation
+
+Structural representation distinguishing:
+- zero
+- succ
+- max
+- imax
+- param
+- mvar
+
+## 3. Expr Serialisation
+
+Structural representation for:
+- bvar, fvar, mvar
+- sort
+- const
+- app
+- lam, forallE
+- letE
+- lit
+- mdata (stripped)
+- proj
+
+BinderInfo preserved for lam/forallE.
+
+## 4. Module Ownership
+
+Uses `env.getModuleIdxFor?` to determine declaring module.
+Only includes declarations where owner equals target module.
+
+## 5. Category Coverage
+
+Supports:
+- axiom
+- def
+- theorem
+- opaque
+- inductive
+- constructor
+- recursor
+- quot
+
+## 6. Axiom Extraction
+
+Uses `Lean.collectAxioms` for exact axiom dependency collection.
+
+## 7. Determinism
+
+JSONL sorted by declaration name.
+No timestamps or runtime-dependent IDs.
+
+## 8. Validation Status
+
+**INSTRUMENT CREATED — VALIDATION PENDING**
+
+The extractor and comparator are implemented but not yet validated against:
+- same-state control
+- F₀ known-negative control
+- F₀R known-positive control
+- binder-drift control
+- inventory controls
+- axiom-drift control
+
+## 9. Seven-Module Comparison
+
+NOT PERFORMED
+
+Requires validated instrument.
+
+## 10. Limitations
+
+- Extractor requires compilation against Lean 4.35.0
+- Module ownership detection may need refinement
+- Full validation controls not yet executed
+
+## 11. Boundary
+
+The comparator measures compiled declaration surfaces. Pretty-printed strings
+are diagnostic only. Known positive and negative controls are required before
+the instrument can be trusted. No new mathematics is claimed.
