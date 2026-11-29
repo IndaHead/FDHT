@@ -467,6 +467,11 @@ theorem observational_equivalence_not_future_safe :
 end FutureContextCountermodel
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 inductive KernelExpr where
   | hole | left | right | exposedLeft | exposedRight
@@ -3901,6 +3906,11 @@ theorem certified_fold_chain_cannot_restore_raw_history
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 /-! ============================================================
     Return characterisation on the trajectory boundary
@@ -4091,6 +4101,11 @@ theorem identity_class_implies_return
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 /-! ============================================================
     Transport-generated folded position
@@ -4164,6 +4179,11 @@ theorem traversal_count_not_determined_by_position
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 /-! ============================================================
     Packaging of generated-position invariants
@@ -4346,6 +4366,11 @@ theorem generated_position_distinctions
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 /-! ============================================================
     Explicit open-boundary packaging
@@ -4523,6 +4548,11 @@ def fdhtOpenBoundaries
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 theorem identity_singleton_equals_empty_trajectory
     (resolve : KernelExpr → Store → Location) :
@@ -4538,6 +4568,11 @@ theorem identity_singleton_equals_empty_trajectory
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 theorem parity_breaking_fold_witness
     (resolve : KernelExpr → Store → Location) :
@@ -4561,6 +4596,11 @@ theorem parity_breaking_fold_witness
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 theorem parity_collision
     (resolve : KernelExpr → Store → Location) :
@@ -4570,6 +4610,11 @@ theorem parity_collision
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 theorem parity_not_preserved
     (resolve : KernelExpr → Store → Location) :
@@ -4581,6 +4626,11 @@ theorem parity_not_preserved
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 /-! ============================================================
     Modulo-k classification via singleton identity collision
@@ -4787,6 +4837,11 @@ def moduloClassification
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 /-! ============================================================
     Cancellation / return boundary
@@ -4938,6 +4993,11 @@ def returnCancellationBoundary
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 /-! ============================================================
     Nontrivial stabilizer countermodel propositions
@@ -5107,6 +5167,11 @@ def stabilizerCountermodelDependencies
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 theorem nontrivialLeftStabilizer_implies_not_rightCancellation
     (resolve : KernelExpr → Store → Location) :
@@ -5119,6 +5184,11 @@ theorem nontrivialLeftStabilizer_implies_not_rightCancellation
 end KernelExprContext
 
 namespace KernelExprContext
+universe u v w x
+
+variable {Store : Type w}
+variable {Location : Type x}
+
 
 /-! ============================================================
     Stabilizer / cancellation symmetry packaging
