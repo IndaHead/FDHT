@@ -126,23 +126,6 @@ theorem sixThreadCycleCube_involutive :
     | ⟨3, _⟩ => rfl
     | ⟨4, _⟩ => rfl
     | ⟨5, _⟩ => rfl
-  · funext i
-    match i with
-    | ⟨0, _⟩ => rfl
-    | ⟨1, _⟩ => rfl
-    | ⟨2, _⟩ => rfl
-    | ⟨3, _⟩ => rfl
-    | ⟨4, _⟩ => rfl
-    | ⟨5, _⟩ => rfl
-  · funext i
-    match i with
-    | ⟨0, _⟩ => rfl
-    | ⟨1, _⟩ => rfl
-    | ⟨2, _⟩ => rfl
-    | ⟨3, _⟩ => rfl
-    | ⟨4, _⟩ => rfl
-    | ⟨5, _⟩ => rfl
-
 /-! Fixed-point-free (explicit) -/
 
 theorem sixThreadCycleCube_fixed_point_free :

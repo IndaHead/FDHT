@@ -60,6 +60,11 @@ jobs:
         id: strict_audit
         run: python3 scripts/fdht_axiom_audit.py --fail-on-unexpected
 
+      - name: Probe status
+        id: probe_status
+        run: python3 scripts/fdht_probe_status.py --markdown >> "$GITHUB_STEP_SUMMARY"
+        continue-on-error: false
+
       - name: Upload audit artefacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,6 +89,7 @@ jobs:
           echo "Canonical build: ${{ steps.canonical_build.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           echo "Normal axiom audit: ${{ steps.normal_audit.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           echo "Strict axiom trust gate: ${{ steps.strict_audit.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Probe status infrastructure: ${{ steps.probe_status.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           if [ -f FDHT_AXIOM_SUMMARY.md ]; then
             echo "" >> "$GITHUB_STEP_SUMMARY"
             cat FDHT_AXIOM_SUMMARY.md >> "$GITHUB_STEP_SUMMARY"

@@ -150,27 +150,6 @@ theorem eightThreadCycleFourth_involutive :
     | ⟨5, _⟩ => rfl
     | ⟨6, _⟩ => rfl
     | ⟨7, _⟩ => rfl
-  · funext i
-    match i with
-    | ⟨0, _⟩ => rfl
-    | ⟨1, _⟩ => rfl
-    | ⟨2, _⟩ => rfl
-    | ⟨3, _⟩ => rfl
-    | ⟨4, _⟩ => rfl
-    | ⟨5, _⟩ => rfl
-    | ⟨6, _⟩ => rfl
-    | ⟨7, _⟩ => rfl
-  · funext i
-    match i with
-    | ⟨0, _⟩ => rfl
-    | ⟨1, _⟩ => rfl
-    | ⟨2, _⟩ => rfl
-    | ⟨3, _⟩ => rfl
-    | ⟨4, _⟩ => rfl
-    | ⟨5, _⟩ => rfl
-    | ⟨6, _⟩ => rfl
-    | ⟨7, _⟩ => rfl
-
 /-! Fixed-point-free -/
 
 theorem eightThreadCycleFourth_fixed_point_free :
