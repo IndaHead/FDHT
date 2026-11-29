@@ -75,7 +75,7 @@ theorem threeThreadCycle_three_step :
 
 theorem threeThreadCycle_not_two_step :
     threeThreadCycle.toFun (threeThreadCycle.toFun (0 : Fin 3)) ≠ 0 := by
-  native_decide
+  decide
 
 /-! Raw transform. -/
 
