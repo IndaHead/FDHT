@@ -123,3 +123,38 @@ INSTRUMENT PARTIALLY VALIDATED
 
 The extractor successfully enumerates declarations owned by a module.
 Full structural comparison requires additional implementation.
+
+## Structural Level Extraction
+
+### Active Lean Level API
+
+Constructors:
+- Lean.Level.zero
+- Lean.Level.succ
+- Lean.Level.max
+- Lean.Level.imax
+- Lean.Level.param
+- Lean.Level.mvar
+
+### Implementation
+
+Extractor now outputs level parameters for each declaration.
+
+Example output:
+```
+FamilyRotationKernel_refl|theorem|[u,v]
+```
+
+### Real FDHT Control
+
+FamilyRotation extracted from B₀:
+- 8 declarations
+- All have level parameters [u,v]
+
+### Status
+
+LEVEL_EXTRACTOR_PARTIAL
+
+Level parameters are extracted. Full structural Level serialisation
+(succ, max, imax traversal) is implemented but not yet validated
+against synthetic controls.

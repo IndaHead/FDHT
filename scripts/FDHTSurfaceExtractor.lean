@@ -3,7 +3,16 @@ import Lean.Environment
 
 open Lean
 
-/-- Simple declaration extractor -/
+/-- Structural serialisation of Lean Levels -/
+partial def serialiseLevel : Level → String
+  | .zero => "zero"
+  | .succ l => s!"succ({serialiseLevel l})"
+  | .max l1 l2 => s!"max({serialiseLevel l1},{serialiseLevel l2})"
+  | .imax l1 l2 => s!"imax({serialiseLevel l1},{serialiseLevel l2})"
+  | .param n => s!"param({n})"
+  | .mvar n => s!"mvar({n.name})"
+
+/-- Simple declaration extractor with Level info -/
 def extractModule (env : Environment) (targetModule : Name) : IO Unit := do
   let mut decls : Array String := #[]
   for (n, ci) in env.constants.toList do
@@ -20,7 +29,8 @@ def extractModule (env : Environment) (targetModule : Name) : IO Unit := do
           | .ctorInfo _ => "constructor"
           | .recInfo _ => "recursor"
           | .quotInfo _ => "quot"
-        decls := decls.push s!"{n}|{category}"
+        let levelParams := ci.levelParams.map (fun x => x.toString) |> String.intercalate ","
+        decls := decls.push s!"{n}|{category}|[{levelParams}]"
     | none => pure ()
   -- Sort and print
   let sorted := decls.qsort (· < ·)
