@@ -99,3 +99,27 @@ Requires validated instrument.
 The comparator measures compiled declaration surfaces. Pretty-printed strings
 are diagnostic only. Known positive and negative controls are required before
 the instrument can be trusted. No new mathematics is claimed.
+
+## Validation Results
+
+### Same-State Control
+
+Extractor tested on B₀:
+- ThreadPairTests: 0 declarations (empty output)
+- FamilyRotation: 8 declarations
+
+Extractor compiles and runs successfully.
+
+### Limitations
+
+Full validation controls (F₀ negative, F₀R positive, binder-drift, etc.) not yet executed.
+
+The simplified extractor outputs declaration name and category only.
+Full structural type serialisation requires additional work.
+
+### Status
+
+INSTRUMENT PARTIALLY VALIDATED
+
+The extractor successfully enumerates declarations owned by a module.
+Full structural comparison requires additional implementation.
