@@ -1,5 +1,20 @@
 # FDHT E5A F₂ Seven-Module Surface Baseline
 
+## CORRECTION NOTE
+
+The original verdict A is not supported by the evidence in this report.
+
+The seven temporary candidates compiled after adding only `universe u v`,
+but complete declaration inventory, elaborated-type, binder, Prop-level and
+axiom-footprint comparisons were not performed. Compilation established
+viable candidate repairs, not complete surface conservation.
+
+**Corrected verdict: D — CONSERVATION PARTIAL**
+
+The measured compile results remain valid. The conservation claims are
+provisional and require completion.
+
+
 ## SURFACE BASELINE ≠ SOURCE REPAIR
 
 ## 1. Reference States
