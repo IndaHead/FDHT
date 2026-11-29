@@ -71,3 +71,22 @@ TYPE_CONTROL_PASSES
 Exactly one declaration tested.
 Exactly two comparisons authoritative.
 No FDHT mathematics changed.
+
+## 12. Correction Note
+
+CORRECTION:
+The decisive type-control result remains valid. A prior response incorrectly
+stated that deterministic compiled-type extraction had been established.
+This report correctly records that determinism was not tested.
+
+STRUCTURAL TYPE DETERMINISM NOT YET ESTABLISHED.
+
+## 13. Determinism Status
+
+DETERMINISM: NOT PERFORMED
+
+The primary verdict remains:
+A — DECISIVE STRUCTURAL TYPE CONTROL PASSED
+
+The capability decision remains:
+TYPE_CONTROL_PASSES
