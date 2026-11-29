@@ -158,3 +158,38 @@ LEVEL_EXTRACTOR_PARTIAL
 Level parameters are extracted. Full structural Level serialisation
 (succ, max, imax traversal) is implemented but not yet validated
 against synthetic controls.
+
+## Structural Level Validation
+
+### Status
+
+LEVEL_EXTRACTOR_PARTIAL
+
+The Level serialiser is implemented but synthetic validation controls
+have not been executed.
+
+### Unperformed Controls
+
+- Zero control
+- Single-parameter control
+- Two-parameter position control
+- Alpha-renaming control
+- Parameter-position negative control
+- Sort-vs-Type successor control
+- F₀ negative control
+- F₀R positive control
+- Max control
+- Imax control
+- Max-vs-imax discrimination
+- Nested successor control
+- Mixed nested control
+- Mvar control
+- Unmapped parameter control
+- Malformed/unsupported control
+- Determinism control
+- Cross-worktree control
+
+### Boundary
+
+The Level serialiser implementation exists. Validation does not.
+No FDHT mathematics changed.
