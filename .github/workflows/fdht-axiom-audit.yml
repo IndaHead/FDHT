@@ -36,6 +36,7 @@ jobs:
         run: lean --version
 
       - name: Source integrity
+        id: source_integrity
         run: |
           set -euo pipefail
           test -r lean-toolchain
@@ -45,15 +46,18 @@ jobs:
           echo "Source integrity OK"
 
       - name: Canonical build
+        id: canonical_build
         run: |
           set -euo pipefail
           lake build
           echo "Lake build completed"
 
       - name: Normal axiom audit
+        id: normal_audit
         run: python3 scripts/fdht_axiom_audit.py --verbose
 
       - name: Strict axiom trust gate
+        id: strict_audit
         run: python3 scripts/fdht_axiom_audit.py --fail-on-unexpected
 
       - name: Upload audit artefacts
@@ -76,10 +80,10 @@ jobs:
           echo "Commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           echo "Lean: $(lean --version 2>/dev/null || echo unavailable)" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Clean-source trajectory API build: executed" >> "$GITHUB_STEP_SUMMARY"
-          echo "Downstream frozen-surface build: executed" >> "$GITHUB_STEP_SUMMARY"
-          echo "Normal axiom audit: executed" >> "$GITHUB_STEP_SUMMARY"
-          echo "Strict axiom gate: executed" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source integrity: ${{ steps.source_integrity.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Canonical build: ${{ steps.canonical_build.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Normal axiom audit: ${{ steps.normal_audit.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Strict axiom trust gate: ${{ steps.strict_audit.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           if [ -f FDHT_AXIOM_SUMMARY.md ]; then
             echo "" >> "$GITHUB_STEP_SUMMARY"
             cat FDHT_AXIOM_SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
