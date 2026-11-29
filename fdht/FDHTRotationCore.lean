@@ -1,6 +1,7 @@
 import FDHT_Audit_ArbitraryCollision
 import FDHTThreadCore
 open KernelExprContext
+universe u v
 
 variable {Store : Sort u} {Location : Sort v}
 
