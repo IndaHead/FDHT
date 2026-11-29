@@ -67,8 +67,8 @@ theorem noninjective_compression_blocks_exact_decoder
   exact hNonInjective
     (exact_decoder_implies_injective compress hDecoder)
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 def ResolutionInvariant
     (resolve : Address → Store → Location) : Prop :=
@@ -469,8 +469,8 @@ end FutureContextCountermodel
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 inductive KernelExpr where
@@ -3908,8 +3908,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 /-! ============================================================
@@ -4103,8 +4103,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 /-! ============================================================
@@ -4181,8 +4181,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 /-! ============================================================
@@ -4368,8 +4368,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 /-! ============================================================
@@ -4550,8 +4550,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 theorem identity_singleton_equals_empty_trajectory
@@ -4570,8 +4570,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 theorem parity_breaking_fold_witness
@@ -4598,8 +4598,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 theorem parity_collision
@@ -4612,8 +4612,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 theorem parity_not_preserved
@@ -4628,8 +4628,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 /-! ============================================================
@@ -4839,8 +4839,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 /-! ============================================================
@@ -4995,8 +4995,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 /-! ============================================================
@@ -5169,8 +5169,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 theorem nontrivialLeftStabilizer_implies_not_rightCancellation
@@ -5186,8 +5186,8 @@ end KernelExprContext
 namespace KernelExprContext
 universe u v w x
 
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort u}
+variable {Location : Sort v}
 
 
 /-! ============================================================
