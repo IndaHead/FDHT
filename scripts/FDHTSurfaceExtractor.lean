@@ -1,5 +1,4 @@
 import Lean
-import Lean.Environment
 
 open Lean
 
@@ -12,36 +11,44 @@ partial def serialiseLevel : Level → String
   | .param n => s!"param({n})"
   | .mvar n => s!"mvar({n.name})"
 
-/-- Simple declaration extractor with Level info -/
-def extractModule (env : Environment) (targetModule : Name) : IO Unit := do
-  let mut decls : Array String := #[]
-  for (n, ci) in env.constants.toList do
-    match env.getModuleIdxFor? n with
-    | some idx =>
-      let modName := env.header.moduleNames[idx]!
-      if modName == targetModule then
-        let category := match ci with
-          | .axiomInfo _ => "axiom"
-          | .defnInfo _ => "def"
-          | .thmInfo _ => "theorem"
-          | .opaqueInfo _ => "opaque"
-          | .inductInfo _ => "inductive"
-          | .ctorInfo _ => "constructor"
-          | .recInfo _ => "recursor"
-          | .quotInfo _ => "quot"
-        let levelParams := ci.levelParams.map (fun x => x.toString) |> String.intercalate ","
-        decls := decls.push s!"{n}|{category}|[{levelParams}]"
-    | none => pure ()
-  -- Sort and print
-  let sorted := decls.qsort (· < ·)
-  for d in sorted do
-    IO.println d
+/-- BinderInfo to string -/
+def binderInfoToString : BinderInfo → String
+  | .default => "default"
+  | .implicit => "implicit"
+  | .strictImplicit => "strictImplicit"
+  | .instImplicit => "instImplicit"
+
+/-- Literal to string -/
+def literalToString : Literal → String
+  | .natVal n => s!"nat({n})"
+  | .strVal s => s!"str({s})"
+
+/-- Structural serialisation of Lean Exprs -/
+partial def serialiseExpr : Expr → String
+  | .bvar idx => s!"bvar({idx})"
+  | .fvar id => s!"fvar({id.name})"
+  | .mvar id => s!"mvar({id.name})"
+  | .sort l => s!"sort({serialiseLevel l})"
+  | .const n ls => s!"const({n},[{",".intercalate (ls.map serialiseLevel)}])"
+  | .app f a => s!"app({serialiseExpr f},{serialiseExpr a})"
+  | .lam _ t b bi => s!"lam({serialiseExpr t},{serialiseExpr b},{binderInfoToString bi})"
+  | .forallE _ t b bi => s!"forall({serialiseExpr t},{serialiseExpr b},{binderInfoToString bi})"
+  | .letE _ t v b nd => s!"let({serialiseExpr t},{serialiseExpr v},{serialiseExpr b},{nd})"
+  | .lit l => s!"lit({literalToString l})"
+  | .mdata _ e => s!"mdata({serialiseExpr e})"
+  | .proj n idx e => s!"proj({n},{idx},{serialiseExpr e})"
 
 def main (args : List String) : IO Unit := do
-  match args with
-  | [modName] =>
-    let env ← importModules #[{module := modName.toName}] {}
-    extractModule env modName.toName
-  | _ =>
-    IO.eprintln "Usage: FDHTSurfaceExtractor <module>"
-    IO.Process.exit 1
+  let moduleName := args.headD "FamilyRotation"
+  let env ← importModules #[{module := moduleName.toName}] {}
+  let decls := env.constants.toList.filter fun (n, _) =>
+    n.toString.startsWith moduleName
+  let sorted := decls.qsort fun (n1, _) (n2, _) => n1.toString < n2.toString
+  for (n, ci) in sorted do
+    let typeStr := match ci with
+      | .defnInfo d => serialiseExpr d.type
+      | .thmInfo t => serialiseExpr t.type
+      | .inductInfo i => serialiseExpr i.type
+      | _ => "other"
+    IO.println s!"{n}|{ci.levelParams}|{typeStr}"
+
