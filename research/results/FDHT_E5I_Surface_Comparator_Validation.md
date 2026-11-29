@@ -255,3 +255,20 @@ LEVEL_EXTRACTOR_PARTIAL
 
 Real-world extraction works for FamilyRotation. F₀/F₀R comparison
 and positional normalisation controls not yet executed.
+
+## Real-World Determinism
+
+### Same-Process Determinism
+
+FamilyRotation extracted from B₀ twice:
+- Run 1 SHA-256: 0e67638c47d58a9141f9aa5f7a9d4baf6e536e8019a4c933ef73cffa11da65b3
+- Run 2 SHA-256: 0e67638c47d58a9141f9aa5f7a9d4baf6e536e8019a4c933ef73cffa11da65b3
+
+PASS — byte-identical output.
+
+### Status
+
+LEVEL_EXTRACTOR_PARTIAL
+
+Real-world determinism established for FamilyRotation.
+F₀/F₀R comparison and positional normalisation controls not yet executed.
