@@ -9,6 +9,7 @@ open KernelExprContext hiding
   foldKernelMonoidEquiv_recovers_projection
   TrajectoryProjectionFirstIso
   LocalMonoidHom
+universe u v
 
 variable {Store : Sort u} {Location : Sort v}
 
