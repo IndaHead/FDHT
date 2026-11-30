@@ -186,3 +186,17 @@ authorised by this measurement.
 
 ## 33. STOP
 E5I-M7N-S COMPLETE — FROZEN PROSPECTIVE SEVEN-MODULE EXPLICIT-UNIVERSE CANDIDATE CONSERVES THE COMPLETE MEASURED B0 SURFACE ACROSS ALL SEVEN MODULES: DECLARATION INVENTORY, CATEGORY, UNIVERSE/LEVEL STRUCTURE, STRUCTURAL ELABORATED TYPE, BINDER STRUCTURE AND EXACT AXIOM FOOTPRINT; RIG SPOT CHECK PASSED; CURRENT TRACKED FDHT SOURCE UNCHANGED; CANDIDATE PROMOTION NOT YET AUTHORISED; STOP.
+
+---
+
+## ADDITIVE NOTE — E5I-M7N-A AXIOM-FOOTPRINT COMPLETION
+
+The original M7N-S body established conservation for inventory, category,
+Level, typeExpr, and binder structure. Exact axiom-footprint collection was
+not separately executed in that task.
+
+E5I-M7N-A completed the missing axiom-footprint measurement. Every owned
+declaration has FOOTPRINT_IDENTICAL between B0 and the frozen candidate.
+Combined complete-surface verdict: PROSPECTIVE_SEVEN_MODULE_COMPLETE_SURFACE_CONSERVED.
+
+The original M7N-S A verdict is not retained as a complete-surface claim.
