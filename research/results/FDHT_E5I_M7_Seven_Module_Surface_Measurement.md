@@ -98,3 +98,13 @@ No repair was attempted.
 
 ## 29. STOP
 E5I-M7 STOPPED — THE EXACT CANDIDATE REPAIR STATE COULD NOT BE ESTABLISHED FROM LOCAL E5I PROVENANCE; SEVEN-MODULE INVENTORY WAS RECOVERED AND FROZEN BUT NOT MEASURED; NO MODULE SET WAS GUESSED; STOP.
+
+---
+
+## ADDITIVE NOTE — M7C RECONSTRUCTION AUDIT
+
+E5I-M7C classification: D — CANDIDATE RECONSTRUCTION AMBIGUOUS
+
+Recoverability gate: SEVEN_MODULE_CANDIDATE_NOT_RECOVERABLE
+
+Reason: local provenance supplies only narrative anchors ("after open", "before variable") and the text `universe u v`. No exact patch, no candidate file hash, no uniquely frozen surrounding context. No dangling object or temporary file supplies the missing bytes. Reconstruction was not attempted. No edit was invented.
