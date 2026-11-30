@@ -72,3 +72,12 @@ Isolated dependency drift is now established.
 Remaining controls require separate execution.
 Axiom subsystem remains validated.
 No FDHT mathematics changed.
+
+---
+
+## ADDITIVE NOTE — BINDER SCOPE CLOSURE (E5I-BVE)
+
+Valid-empty serialised binder gate retired as non-separate.
+Binder-free declarations compare through ordinary typeExpr.
+Binder subsystem closed by scope: BINDER_SURFACE_VALIDATED_WITH_SCOPE_CLOSURE.
+No new binder API introduced.

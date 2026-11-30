@@ -287,3 +287,31 @@ Reason:
 - Gate retired as artificial. Not PASS. Not FAIL.
 - BINDER_SURFACE_PARTIAL retained pending empty-scope decision.
 - No FDHT mathematics changed.
+
+---
+
+## ADDITIVE NOTE — BINDER SCOPE CLOSURE AND RIG STATUS (E5I-BVE)
+
+Valid-empty serialised binder gate: NOT APPLICABLE AS A SEPARATE GATE
+
+Reason:
+- Binder-free declarations produce ordinary structural typeExpr with no binder nodes.
+- Tracked extractor emits no separate binder list or [].
+- Tracked comparator consumes no separate binder list.
+- Natural specimen KernelExprContext.thirdFold_conversion_status has typeExpr const(String,[]).
+- Equivalence carried by ordinary typeExpr equality.
+
+Final binder status: BINDER_SURFACE_VALIDATED_WITH_SCOPE_CLOSURE
+
+Measurement-rig status: SURFACE_COMPARATOR_MEASUREMENT_RIG_READY
+
+Calibrated dimensions:
+- declaration inventory/category
+- structural elaborated type
+- Level/universe representation
+- BinderInfo/dependency structure (via structural Expr)
+- deterministic extraction
+- exact axiom footprint
+
+Seven-module conservation: NOT MEASURED.
+No FDHT mathematics changed.
