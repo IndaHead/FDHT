@@ -4,12 +4,12 @@
 A — EXACT B0 MODULE IDENTITY ESTABLISHED; HARNESS IMPORT CORRECTED
 
 ## 2. START STATE
-- HEAD: b5f5c6484cca7e7d47356155af81b180dc939498
-- parent: 4a3567342c2453e01fb1d015ea9e368586a8889b
+- HEAD: d32233f228ac02b2b35a46133083269a09f5b54f
+- parent: b5f5c6484cca7e7d47356155af81b180dc939498
 - status: clean
 
 ## 3. B0 WORKTREE
-- path: /tmp/FDHT_B0_R2B
+- path: /tmp/FDHT_B0_R2B_NEW
 - HEAD: 0211411fa1df5a798daa576136918372bed709f9
 - status: clean
 
@@ -25,7 +25,7 @@ A — EXACT B0 MODULE IDENTITY ESTABLISHED; HARNESS IMPORT CORRECTED
 - declaration: abbrev TrajectoryBoundary
 
 ## 6. SOURCE NAMESPACE
-- namespace: KernelExprContext (within FDHT.Audit.ArbitraryCollision)
+- namespace: KernelExprContext
 - NAMESPACE != MODULE NAME
 
 ## 7. LAKE LIBRARY CONFIGURATION
@@ -42,7 +42,7 @@ EXACT_MEASURED_MODULE_NAME = FDHT_Audit_ArbitraryCollision
 
 ## 10. MODULE IDENTITY CROSS-CHECK
 MODULE_IDENTITY_CONFIRMED
-- .olean path matches root name
+- .olean path: .lake/build/lib/lean/FDHT_Audit_ArbitraryCollision.olean
 - import probe succeeded
 
 ## 11. ORIGINAL FAILED IMPORT
@@ -62,13 +62,13 @@ MODULE_IDENTITY_CONFIRMED
 - fully qualified name: KernelExprContext.TrajectoryBoundary
 
 ## 14. CONSTANTINFO SUMMARY
-- category: abbrev (visible as Type)
+- category: abbrev
 - levelParams: [u_1, u_2]
 - type: {Store : Sort u_1} {Location : Sort u_2} (resolve : KernelExprContext.KernelExpr → Store → Location) : Type
 
 ## 15. CORRECTED HARNESS
-- path: /tmp/binder_det_r2b_min.lean
-- hash: aac13c5ee8499305a14e2a67c8de1e375a374d0d04e13f050e8062821efc4541
+- path: /tmp/binder_det_r2b.lean
+- hash: 3d81c184cfa50f5531ea42b580ecd828a5a1d52c9efd7496c88bebb4e1e16693
 - exact diff:
 ```
 -import fdht.FDHT_Audit_ArbitraryCollision
@@ -76,12 +76,12 @@ MODULE_IDENTITY_CONFIRMED
 ```
 
 ## 16. CORRECTED HARNESS EXECUTION
-- command: lake env lean --run /tmp/binder_det_r2b_min.lean
+- command: lake env lean --run /tmp/binder_det_r2b.lean
 - exit: 0
 - output:
 ```
-IMPORT_RESOLVED
-KernelExprContext.TrajectoryBoundary visible
+IMPORT_OK
+TARGET: KernelExprContext.TrajectoryBoundary
 ```
 
 ## 17. NEXT BLOCKER
