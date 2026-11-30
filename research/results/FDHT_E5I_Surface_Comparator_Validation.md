@@ -272,3 +272,18 @@ LEVEL_EXTRACTOR_PARTIAL
 
 Real-world determinism established for FamilyRotation.
 F₀/F₀R comparison and positional normalisation controls not yet executed.
+
+---
+
+## ADDITIVE NOTE — MALFORMED BINDER GATE SCOPE (E5I-BVM)
+
+Malformed serialised binder-record validation: NOT APPLICABLE TO CURRENT TRACKED ARCHITECTURE
+
+Reason:
+- No tracked binder-record consumer exists.
+- R3 DECL/BINDER_COUNT/BINDER/END format originated in temporary untracked harnesses.
+- Binder distinctions are carried inside structural Expr type serialisation and compared via typeExpr equality.
+- No concrete downstream consumer pressure for arbitrary persisted binder-record ingestion was found.
+- Gate retired as artificial. Not PASS. Not FAIL.
+- BINDER_SURFACE_PARTIAL retained pending empty-scope decision.
+- No FDHT mathematics changed.
