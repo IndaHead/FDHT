@@ -1,0 +1,124 @@
+# E5I-M7P-D30-R4 Structural Drift Closure
+
+## 1. VERDICT
+
+A — COMPLETE D29 DRIFT CLASSIFICATION CLOSED
+
+## 2. B0 IDENTITY
+
+Commit: 0211411fa1df5a798daa576136918372bed709f9
+Path: /tmp/FDHT_B0_CLEAN
+
+## 3. D28 IDENTITY
+
+Candidate ID: D28_3fe8600dfc8a0f40
+Source-diff SHA-256: 3fe8600dfc8a0f40d908b4f28c6b968cc5c1ef6d4028e35379876135dabb69f0
+Path: /tmp/FDHT_D28_STRICT_CANDIDATE
+
+## 4. D29 RAW DRIFT
+
+TOTAL UNIQUE DRIFT DECLARATIONS: 1120
+
+LEVEL_DRIFT: 810
+BINDER_DRIFT: 1002
+RESULT_TYPE_DRIFT: 533
+TYPEEXPR_DRIFT: 1004
+VALUE_BODY_DRIFT: 1033
+CATEGORY_DRIFT: 0
+AXIOM_FOOTPRINT_DRIFT: 0
+
+## 5. D30-R1 RESULT
+
+REPRESENTATIONAL_ONLY: 236
+NOT_ESTABLISHED: 884
+GENUINE_STRUCTURAL_DRIFT: 0
+
+Level classification closed. Binder classification incomplete.
+
+## 6. D30-R2 RESULT
+
+Of 884 unresolved:
+REPRESENTATIONAL_ONLY: 798
+NOT_ESTABLISHED: 86
+
+## 7. D30-R3 RESULT
+
+Of 86 unresolved:
+REPRESENTATIONAL_ONLY: 76
+NOT_ESTABLISHED: 10
+
+## 8. D30-R4 RESULT
+
+Of 10 unresolved:
+STRICT_EXPLICITISATION_ONLY: 10
+NOT_ESTABLISHED: 0
+
+All 10 cases established:
+- compiler-generated binder hygiene decoration
+- complete binder correspondence
+- explicit D28 resolve mapped to existing B0 elaborated typed dependency
+- no dependency added
+- no dependency removed
+- result types conserved under canonicalisation
+- typeExpr differences fully explained by explicitisation
+- value/body differences fully explained by explicitisation
+
+## 9. FROZEN CANONICALISATION RULES
+
+D30-R1 spec SHA-256: 2c10a48548d76d1bdc0a883f949057b351339507f0a96fc6f6dfa5efe8b220f7
+D30-R2 spec SHA-256: 4d73500ed29738aecf1636885c80347e046831971acd863cfbf2f5d8059c9193
+D30-R3 spec SHA-256: a1f5a17c90cf762e78824ef47dc98b429601c3a0fe767f3d9cadb7a8035f7bda
+D30-R4 spec SHA-256: f073fb7fb843a818da29fc8b3744ddc5b4d01b9a5db3fe754c3876f37fa3df59
+
+## 10. REPRESENTATIONAL-ONLY COUNT
+
+1110
+
+## 11. STRICT-EXPLICITISATION-ONLY COUNT
+
+10
+
+## 12. GENUINE STRUCTURAL DRIFT COUNT
+
+0
+
+## 13. NOT_ESTABLISHED COUNT
+
+0
+
+## 14. DEPENDENCY-CONSERVATION RESULT
+
+DEPENDENCY_CONSERVED for all 10 strict-explicitisation cases.
+No new dependencies introduced.
+No dependencies removed.
+
+## 15. COMPLETE MATRIX PATH/HASH
+
+Path: /tmp/D30_R4/final_1120_matrix.tsv
+SHA-256: 97a2910123e194a1d4bde1edf72ecd00808a5fcaab228f3ddf62e6276429451b
+
+## 16. SOURCE IMMUTABILITY
+
+B0 UNCHANGED
+D28 UNCHANGED
+Tracked fdht/*.lean UNCHANGED
+
+## 17. EXTRACTOR IMMUTABILITY
+
+Frozen extractor SHA-256: bdbec25e3e5c8d500a1874ec2984d18a397a100448142a2442110adc5a993b6b
+EXTRACTOR UNCHANGED
+
+## 18. EXPLICIT NON-CLAIMS
+
+- No claim that D28 is mathematically equivalent to B0 beyond the measured structural surface
+- No claim that promotion is authorised
+- No claim that the explicitisation is semantically neutral beyond the proven dependency conservation
+- Historical D19 unused
+
+## 19. NEXT BOUNDARY
+
+The D29 drift boundary is closed. Any subsequent boundary may consider promotion eligibility under a separate contract. No repair is required.
+
+## 20. STOP
+
+E5I-M7P-D30-R4 COMPLETE — FINAL TEN D29 DRIFT CASES INDIVIDUALLY CLASSIFIED; ONLY PROVEN COMPILER-GENERATED BINDER HYGIENE DECORATION CANONICALISED; EXPLICIT D28 RESOLVE BINDERS MAPPED TO EXISTING B0 ELABORATED TYPED DEPENDENCIES; BINDER, RESULT-TYPE, TYPEEXPR, VALUE/BODY AND DEPENDENCY STRUCTURE CONSERVED UNDER FROZEN RULES; COMPLETE 1120-DECLARATION MATRIX CREATED AND REPRODUCED; ALL ORIGINAL FIELD ACCOUNTING CLOSED; GENUINE STRUCTURAL DRIFT ZERO; NOT_ESTABLISHED ZERO; B0 UNCHANGED; D28 UNCHANGED; FROZEN EXTRACTOR UNCHANGED; NO REPAIR; NO PROMOTION; NO PUSH; STOP.
