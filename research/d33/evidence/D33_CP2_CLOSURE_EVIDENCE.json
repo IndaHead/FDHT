@@ -1,0 +1,14 @@
+{
+  "classification": "A — D33 CP2 FULLY ESTABLISHED",
+  "complete_frontier_sha256": "c9953984b3e44c8cda0f20ef1b4e7d1f08239c74f46af505bbd4f120b912e0df",
+  "d33_constructed": false,
+  "evidence_id": "D33-CP2-CLOSURE",
+  "historical_reconciliation": "PASS",
+  "max_errors_limit_count": 0,
+  "repairs_executed": false,
+  "schema": {
+    "name": "FDHT_D33_CP2_CLOSURE_EVIDENCE",
+    "version": "1.0"
+  },
+  "substantive_count": 670
+}

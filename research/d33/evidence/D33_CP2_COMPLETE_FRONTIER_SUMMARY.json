@@ -1,0 +1,41 @@
+{
+  "b0_identity": "0211411fa1df5a798daa576136918372bed709f9",
+  "b0_mutated": false,
+  "classification": "A — D33 CP2 FULLY ESTABLISHED",
+  "cli_transport": "lean -DmaxErrors=10000 -DautoImplicit=false -DrelaxedAutoImplicit=false",
+  "cp3_authorised": false,
+  "cp3_mapping_performed": false,
+  "d25_manifest_sha256": "4ae14d7861e092874058b97cacde7242eaf576502758ba2824df1e1dc7fd57ac",
+  "d33_constructed": false,
+  "error_class_summary": {
+    "Unknown identifier Location": 335,
+    "Unknown identifier Store": 335
+  },
+  "evidence_id": "D33-CP2B-R",
+  "frontier_identity": true,
+  "historical_records_contained": true,
+  "historical_substantive_count": 100,
+  "instruments_mutated": false,
+  "leanopt_01_commit": "de4cce84f9724214c101c8d912c06bf6ff893195",
+  "module_count": 49,
+  "module_summary": {
+    "FDHT_Audit_ArbitraryCollision": 670
+  },
+  "newly_exposed_count": 570,
+  "promotion_authorised": false,
+  "repairs_executed": false,
+  "run1_canonical_sha256": "c9953984b3e44c8cda0f20ef1b4e7d1f08239c74f46af505bbd4f120b912e0df",
+  "run1_max_errors_limit_count": 0,
+  "run1_substantive_count": 670,
+  "run2_canonical_sha256": "c9953984b3e44c8cda0f20ef1b4e7d1f08239c74f46af505bbd4f120b912e0df",
+  "run2_max_errors_limit_count": 0,
+  "run2_substantive_count": 670,
+  "schema": {
+    "name": "FDHT_D33_CP2_COMPLETE_FRONTIER_SUMMARY",
+    "version": "1.0"
+  },
+  "strict_policy": {
+    "autoImplicit": false,
+    "relaxedAutoImplicit": false
+  }
+}
