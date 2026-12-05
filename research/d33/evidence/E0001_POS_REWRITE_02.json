@@ -1,0 +1,77 @@
+{
+  "contract_class": "PROSPECTIVE_EXPERIMENTAL_AUTHORITY",
+  "d33_establishment_authorised": false,
+  "declared_preservation_consumers": [
+    "C1_DECLARATION_IDENTITY",
+    "C2_ELABORATED_TYPE_STRUCTURE",
+    "C3_UNIVERSE_STRUCTURE (u = w, v = x; no extra successor)",
+    "C4_TYPED_DEPENDENCIES",
+    "C5_TRUST_AXIOM_FOOTPRINT",
+    "C6_BUILD",
+    "C7_STRUCTURAL_CONSERVATION",
+    "C8_PROVENANCE (new experimental edge; historical provenance preserved)"
+  ],
+  "downstream_repairs_authorised": false,
+  "evidence_id": "E0001-POS-REWRITE-02",
+  "execution_authorised": true,
+  "execution_count": "exactly one bounded treatment",
+  "explicitly_forbidden_changes": [
+    "unrelated cleanup",
+    "formatting outside exact replacement",
+    "refactoring",
+    "optimisation",
+    "renamed declarations",
+    "changed proof bodies",
+    "changed imports",
+    "changed dependencies",
+    "changed namespace structure",
+    "changed authority instruments",
+    "changed prior evidence"
+  ],
+  "explicitly_permitted_source_changes": [
+    "source spelling",
+    "exact source bytes",
+    "source-level representative",
+    "provenance state of the new occurrence"
+  ],
+  "historical_e0001_stop_unchanged": true,
+  "historical_gamma0_preserved": true,
+  "mutable_surface": "exact replacement of Type w -> Sort (w + 1) and Type x -> Sort (x + 1) at the frozen target",
+  "notes": [
+    "This is a new prospective grant, not recovered historical authority.",
+    "Historical E0001 STOP remains unchanged.",
+    "R0001 authority is not transferred.",
+    "No source mutation occurs in Phase 1.",
+    "Contract creation does not establish D33, consumer preservation, canonicality, or general source determinism."
+  ],
+  "operation": "FORM_A_TO_FORM_B_REPRESENTATION_REWRITE",
+  "patch_application_authorised": true,
+  "patch_applied": false,
+  "patch_generated": false,
+  "patch_generation_authorised": true,
+  "phase": "PHASE_1_CONTRACT_ONLY",
+  "promotion_authorised": false,
+  "proposal": "tauAB",
+  "r0001_authority_transferred": false,
+  "schema": {
+    "name": "FDHT_E0001_POS_REWRITE_02",
+    "version": "1.0"
+  },
+  "source_after": {
+    "form": "FORM B",
+    "fragment": "universe w x\nvariable {Store : Sort (w + 1)}\nvariable {Location : Sort (x + 1)}",
+    "fragment_sha256": "e97d1f10b32bce58420ce0322d3d2c23f98c809a47b9f7b58bb78f48fbb38082",
+    "note": "corrected direct correspondence u = w, v = x"
+  },
+  "source_before": {
+    "form": "FORM A",
+    "fragment": "universe w x\nvariable {Store : Type w}\nvariable {Location : Type x}",
+    "fragment_sha256": "86403d2d9d77440816260608ed7037c8bc123170df5dab2d16075e11111fb011",
+    "location": "fdht/FDHT_Audit_ArbitraryCollision.lean:469-471"
+  },
+  "source_head": "807d61dcbcea84287a49b735126ad12b6db32d28",
+  "source_mutated": false,
+  "target": "exact Store/Location binder surface in fdht/FDHT_Audit_ArbitraryCollision.lean lines 469-471",
+  "tau_ab_identity": "FORM A -> FORM B representation rewrite",
+  "toolchain": "Lean 4.35.0"
+}
