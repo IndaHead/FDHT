@@ -1,0 +1,48 @@
+{
+  "affected_files": 1,
+  "b0": "0211411fa1df5a798daa576136918372bed709f9",
+  "classification": "A \u2014 D33-R0001 EXECUTION AUTHORISED",
+  "conservation_obligations": {
+    "C10_typed_dependencies": "Store/Location may become explicit representation only",
+    "C11_axiom_footprint": "expected unchanged",
+    "C12_trust": "sorryAx=0, custom axioms=0",
+    "C1_declaration_population": "expected unchanged",
+    "C2_declaration_identity": "expected unchanged",
+    "C3_ownership": "expected unchanged",
+    "C4_category": "expected unchanged",
+    "C5_universe_level": "expected conserved under authorised explicitisation",
+    "C6_binder": "only authorised Store/Location surface may differ",
+    "C7_structural_type": "expected semantically conserved",
+    "C8_result_type": "expected unchanged",
+    "C9_value_body": "expected semantically conserved"
+  },
+  "d25": "4ae14d7861e092874058b97cacde7242eaf576502758ba2824df1e1dc7fd57ac",
+  "d33_constructed": false,
+  "downstream_repairs_authorised": false,
+  "evidence_id": "D33-R0001-AUTH",
+  "frontier_prediction": {
+    "location_remaining": 0,
+    "mapped_frontier_remaining": 0,
+    "store_remaining": 0
+  },
+  "frontier_sha256": "c9953984b3e44c8cda0f20ef1b4e7d1f08239c74f46af505bbd4f120b912e0df",
+  "manifest_sha256": "6cb97ad81ac84be3c608b1e6b8e4e0ea38fd635a593d28144c94f5627984c196",
+  "mapping_sha256": "402076eb434ff3d813bc2ae85c170f2442271615933987b36125f9e6f145aae3",
+  "operation": "ADD_EXPLICIT_BINDER",
+  "overall_build_pass_predicted": false,
+  "promotion_authorised": false,
+  "prospective_patch_sha256": "a60be5bf2b296b39e6015782f6f025864b328fcf070032fa4938b249b04d675c",
+  "r0001_execution_authorised": true,
+  "repair_id": "D33-R0001",
+  "repair_sha256": "527d93b0fa146e7dd78aae18e4b0f53f1b9382e52b878a3c5d5a8eb1eca6d636",
+  "repairs_executed": false,
+  "schema": {
+    "name": "FDHT_D33_R0001_EXECUTION_AUTHORISATION",
+    "version": "1.0"
+  },
+  "source_context_sha256": "13cb852455ce1ed46adabd584ae4ac541f3f1f01db6f448c442e55800451bd31",
+  "source_file": "fdht/FDHT_Audit_ArbitraryCollision.lean",
+  "source_location": "after line 467, before line 469",
+  "target": "Store_Location_PAIR",
+  "transformation_purity": "PASS"
+}
