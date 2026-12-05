@@ -1,0 +1,22 @@
+{
+  "axiom_footprint": "none introduced; pure conjunctive packaging of existing theorems",
+  "canonicality_established": false,
+  "classification": "A \u2014 BOUNDED FOUR-LAYER SEPARATION PACKAGED; NO NEW MATHEMATICS",
+  "compile_result": "PASS",
+  "d33_established": false,
+  "evidence_id": "SRC-EXTRACT-01",
+  "general_source_determinism_established": false,
+  "lean_file": "research/d33/lean/E0001FourLayerSeparation.lean",
+  "lean_file_sha256": "b6a44022216e0e4df09dca010ea69306cbed5786ccf795bac2ed0dfc1a29ef87",
+  "new_mathematical_content": false,
+  "permanent_source_mutated": false,
+  "prior_research_files_mutated": false,
+  "promotion_authorised": false,
+  "schema": {
+    "name": "FDHT_SRC_EXTRACT_01",
+    "version": "1.0"
+  },
+  "source_head": "338c04ad3d2c393d754eecd6f89a0a5c7f143fd1",
+  "theorem_name": "e0001_four_layer_separation",
+  "toolchain": "Lean 4.35.0"
+}
