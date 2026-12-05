@@ -1,0 +1,29 @@
+{
+  "branch": "research/d33-durable-strict-candidate",
+  "check_schema_pass": true,
+  "classification": "A — DRAFT 2020-12 VALIDATOR DEPENDENCY ESTABLISHED",
+  "d32_reconstructed": false,
+  "d33_authorised": false,
+  "d33_constructed": false,
+  "draft202012_validator_available": true,
+  "evidence_id": "D33-DEP-01",
+  "fdht_changed": false,
+  "frozen_schemas_changed": false,
+  "jsonschema_location": "/root/.local/lib/python3.10/site-packages/jsonschema/__init__.py",
+  "jsonschema_version": "4.26.0",
+  "lean_mathematics_changed": false,
+  "negative_smoke_control_rejected": true,
+  "pip_version": "23.0.1",
+  "positive_smoke_control_pass": true,
+  "project_dependency_files_changed": false,
+  "python_version": "3.10.21",
+  "repository": {
+    "name": "FDHT",
+    "owner": "IndaHead"
+  },
+  "schema": {
+    "name": "FDHT_D33_JSONSCHEMA_DEPENDENCY_EVIDENCE",
+    "version": "1.0"
+  },
+  "starting_head": "2aac56f0f5b093ae0dc59f64d055f4e5614eaf7b"
+}
