@@ -1,0 +1,26 @@
+{
+  "auth_erase_implication": "R0001 changes the proposal relative to the E0001 rewrite proposal; it does not supply the same-proposal authority contrast required to reopen AUTH-ERASE-01.",
+  "classification": "A \u2014 BOUNDED R0001 POSITIVE AUTHORITY EXTRACTED; REWRITE SEMANTICS REMAIN OPEN",
+  "d33_established": false,
+  "delegation_boundary": "DelegatesDownstream false for R0001 evidence",
+  "evidence_id": "AUTH-POS-01",
+  "lean_file": "research/d33/lean/PositiveAuthority01.lean",
+  "lean_sha256": "ab2f44f2681636a117a498e78d78facc5faa2c8ade396eabadd3902304e1c4fe",
+  "positive_rewrite_authority_established": false,
+  "positive_witness": {
+    "downstream_repairs_authorised": false,
+    "operation": "ADD_EXPLICIT_BINDER",
+    "r0001_execution_authorised": true,
+    "repair_id": "D33-R0001",
+    "target": "Store_Location_PAIR"
+  },
+  "prior_files_mutated": false,
+  "promotion_authorised": false,
+  "schema": {
+    "name": "FDHT_AUTH_POS_01",
+    "version": "1.0"
+  },
+  "smallest_relation": "AuthorisedR0001(e, op, tgt) := e.operationAuthorised \u2227 op = addExplicitBinder \u2227 tgt = storeLocationPair",
+  "source_head": "a1f44f9d0904a9b9df658d09160bc299ebef3359",
+  "toolchain": "Lean 4.35.0"
+}
