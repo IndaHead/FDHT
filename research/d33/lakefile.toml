@@ -1,0 +1,23 @@
+name = "fdht-research-d33"
+version = "0.1.0"
+defaultTargets = ["research"]
+
+[[lean_lib]]
+name = "research"
+srcDir = "lean"
+roots = [
+  "SourceLayer",
+  "SourceProvenanceLayer",
+  "SourceAuthorityLayer",
+  "E0001RewriteAuthorityWitness",
+  "E0001TauABAuthorityWitness",
+  "AuthorityErase01R2",
+  "E0001TwoChannelSeparation",
+  "E0001CommonSufficiencyIntegration",
+  "E0001FourLayerSeparation",
+  "PositiveAuthority01"
+]
+
+[leanOptions]
+autoImplicit = true
+relaxedAutoImplicit = true
