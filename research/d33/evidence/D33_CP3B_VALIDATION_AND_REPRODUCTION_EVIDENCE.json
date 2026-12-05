@@ -1,0 +1,26 @@
+{
+  "classification": "A \u2014 D33 CP3 VALIDATOR, INDEPENDENT DERIVATION AND FRESH REPRODUCTION ESTABLISHED",
+  "cp3_fully_sealed": true,
+  "d33_constructed": false,
+  "evidence_id": "D33-CP3B",
+  "first_derivation_m1_m43": "PASS",
+  "first_manifest_sha256": "6cb97ad81ac84be3c608b1e6b8e4e0ea38fd635a593d28144c94f5627984c196",
+  "first_mapping_sha256": "402076eb434ff3d813bc2ae85c170f2442271615933987b36125f9e6f145aae3",
+  "first_repair_sha256": "527d93b0fa146e7dd78aae18e4b0f53f1b9382e52b878a3c5d5a8eb1eca6d636",
+  "manifest_identity": true,
+  "mapping_count": 670,
+  "mapping_identity": true,
+  "repair_execution_authorised": false,
+  "repair_identity": true,
+  "repair_unit_count": 1,
+  "repairs_executed": false,
+  "schema": {
+    "name": "FDHT_D33_CP3B_VALIDATION_AND_REPRODUCTION",
+    "version": "1.0"
+  },
+  "second_manifest_sha256": "6cb97ad81ac84be3c608b1e6b8e4e0ea38fd635a593d28144c94f5627984c196",
+  "second_mapping_sha256": "402076eb434ff3d813bc2ae85c170f2442271615933987b36125f9e6f145aae3",
+  "second_repair_sha256": "527d93b0fa146e7dd78aae18e4b0f53f1b9382e52b878a3c5d5a8eb1eca6d636",
+  "validator_post_sha256": "3d9b6bf49d4c10f5d52306b7e22ec9122782c434b929f5d896e8ee0aee950666",
+  "validator_pre_sha256": "34a8689f9d7a011b3a695bc8a1347f3e7f9236ae34e4e6fd2162bfe79bae3d3f"
+}
