@@ -1,0 +1,61 @@
+{
+  "classification": "PASS — REMOTE DURABILITY ESTABLISHED",
+  "established": {
+    "exact_commit_recovery_observed": true,
+    "exact_marker_byte_recovery_observed": true,
+    "independent_remote_recovery_observed": true,
+    "remote_preservation_observed": true,
+    "remote_write_operational": true
+  },
+  "evidence_id": "DUR-00",
+  "execution": {
+    "branch_base_sha": "f0f9983373eec1ca3cf410e839fceaa145403b2b",
+    "starting_branch": "main",
+    "starting_head": "c657979fc81295ad8b02a57ea08c006d674de765",
+    "target_branch": "research/d33-durable-strict-candidate"
+  },
+  "firewalls": {
+    "d32_reconstructed": false,
+    "d33_construction_performed": false,
+    "fdht_changed": false,
+    "lean_mathematics_changed": false,
+    "unexpected_changes": []
+  },
+  "gate": {
+    "d33_authorised_by_this_record": false,
+    "dur00": "PASS — REMOTE DURABILITY ESTABLISHED",
+    "required_next_action": "SEPARATE_CONTINUATION_CONTRACT"
+  },
+  "independent_recovery": {
+    "checkout_status": "SUCCESS",
+    "commit_identity_match": true,
+    "fresh_clone_path": "/tmp/FDHT_DUR00_FRESH",
+    "marker_byte_identity_match": true,
+    "recovered_head": "a7ea73624a719348566e35f7009af760a5198900",
+    "recovered_marker_sha256": "c0906cccd4cf5f24ad4dceb270d9369469e174e355c0a73eae41a7d5aa198375"
+  },
+  "marker": {
+    "path": "research/durability/DUR00_REMOTE_WRITE_PROOF.md",
+    "sha256_before_commit": "c0906cccd4cf5f24ad4dceb270d9369469e174e355c0a73eae41a7d5aa198375"
+  },
+  "not_established": {
+    "d32_historical_reconstruction": true,
+    "d33_candidate_validity": true,
+    "d33_promotion": true,
+    "d33_structural_conservation": true
+  },
+  "remote_preservation": {
+    "commit_sha": "a7ea73624a719348566e35f7009af760a5198900",
+    "push_status": "SUCCESS",
+    "remote_ref": "refs/heads/research/d33-durable-strict-candidate"
+  },
+  "repository": {
+    "name": "FDHT",
+    "origin": "https://github.com/IndaHead/FDHT.git",
+    "owner": "IndaHead"
+  },
+  "schema": {
+    "name": "FDHT_DURABILITY_EVIDENCE",
+    "version": "1.0"
+  }
+}
