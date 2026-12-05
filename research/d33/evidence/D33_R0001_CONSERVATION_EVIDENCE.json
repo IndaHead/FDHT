@@ -1,0 +1,45 @@
+{
+  "axiom_footprint_conservation": "CONSERVED",
+  "b0": "0211411fa1df5a798daa576136918372bed709f9",
+  "binder_conservation": {
+    "authorised_store_location": true,
+    "unexpected_binder_differences": 0
+  },
+  "changed_files": 1,
+  "classification": "A \u2014 D33-R0001 CONSERVATION ESTABLISHED",
+  "d33_established": false,
+  "declaration_conservation": {
+    "ambiguous": 0,
+    "b0_only": 0,
+    "duplicates": 0,
+    "r0001_only": 0,
+    "status": "CONSERVED"
+  },
+  "diff_content": [
+    "universe w x",
+    "variable {Store : Type w}",
+    "variable {Location : Type x}",
+    ""
+  ],
+  "diff_lines": 4,
+  "downstream_repairs_executed": false,
+  "evidence_id": "D33-R0001-CONS",
+  "genuine_structural_drift": 0,
+  "not_established": 0,
+  "patch_sha256": "a60be5bf2b296b39e6015782f6f025864b328fcf070032fa4938b249b04d675c",
+  "promotion_authorised": false,
+  "r0001_checkpoint": "8e03f12815a2ef9a1890c81fde4d8d6ab3651556",
+  "schema": {
+    "name": "FDHT_D33_R0001_CONSERVATION_EVIDENCE",
+    "version": "1.0"
+  },
+  "structural_conservation": {
+    "authorised_explicit_binder": 1,
+    "genuine_structural_drift": 0,
+    "identical": "ALL_EXCEPT_AUTHORISED",
+    "not_established": 0
+  },
+  "trust_result": "PASS",
+  "typed_dependency_conservation": "CONSERVED",
+  "universe_level_conservation": "CONSERVED"
+}
