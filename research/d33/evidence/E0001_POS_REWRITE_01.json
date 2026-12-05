@@ -1,0 +1,41 @@
+{
+  "artefacts_inspected": [
+    "D33_CONSTRUCTION_CONTRACT.json",
+    "D33_R0001_EXECUTION_AUTHORISATION.json",
+    "SRC_AUTH_01.json",
+    "D33_NF1_E0001_CANONICAL_FORM_EVIDENCE.json",
+    "D33_NF1_E0001_POLYMORPHISM_EVIDENCE.json"
+  ],
+  "auth_erase_01_reopening_status": "BLOCKED",
+  "candidate_positive_grant_count": 0,
+  "classification": "C \u2014 POSITIVE SAME-PROPOSAL AUTHORITY WITNESS NOT FOUND",
+  "contract_grounded_authorises_established": false,
+  "d33_established": false,
+  "direct_positive_grant_found": false,
+  "e0001_rewrite_authority_witness_inhabited": false,
+  "evidence_id": "E0001-POS-REWRITE-01",
+  "mutable_surface_result": "mutable surface \u2260 rewrite permission; not treated as authority",
+  "p1_transformation_identity": "FAIL \u2014 no contract authorises rewriteAB",
+  "p2_target_scope": "NOT_ESTABLISHED \u2014 no grant names the FORM A surface for rewrite",
+  "p3_execution_permission": "FAIL \u2014 E0001 execution_authority = false; patch_generated = false; patch_applied = false",
+  "p4_temporal_applicability": "NOT_ESTABLISHED \u2014 no grant applies to the E0001 rewrite stage",
+  "p5_delegation": "FAIL \u2014 R0001 downstream_repairs_authorised = false; no delegation covers rewriteAB",
+  "p6_prohibition_conflict": "NOT_ESTABLISHED \u2014 no explicit prohibition of representation rewrite; absence of authority is not prohibition",
+  "p7_same_proposal": "FAIL \u2014 no evidence authorises rewriteAB itself",
+  "patch_application_authority": "NONE for \u03c4AB",
+  "patch_generation_authority": "NONE for \u03c4AB",
+  "prior_files_mutated": false,
+  "promotion_authorised": false,
+  "r0001_transfer_result": "R0001_NON_TRANSFER_CONFIRMED",
+  "ready_for_authority_erasure_test_proved": false,
+  "schema": {
+    "name": "FDHT_E0001_POS_REWRITE_01",
+    "version": "1.0"
+  },
+  "source_head": "4c2cd4d56e822175c3730033ac578a91fc607602",
+  "strict_explicitisation_containment": "CONTAINMENT_NOT_ESTABLISHED",
+  "strongest_candidate": "R0001",
+  "strongest_candidate_failure": "different operation (ADD_EXPLICIT_BINDER \u2260 rewriteAB); no downstream delegation",
+  "tau_ab": "FORM A \u2192 FORM B representation rewrite (rewriteAB)",
+  "toolchain": "Lean 4.35.0"
+}
