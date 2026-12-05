@@ -16,7 +16,8 @@ roots = [
   "E0001CommonSufficiencyIntegration",
   "E0001FourLayerSeparation",
   "PositiveAuthority01",
-  "E0001Occurrence01"
+  "E0001Occurrence01",
+  "E0001OccurrenceOrigin01"
 ]
 
 [leanOptions]
