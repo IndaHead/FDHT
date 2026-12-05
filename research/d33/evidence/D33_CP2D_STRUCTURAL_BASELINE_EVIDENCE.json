@@ -1,0 +1,14 @@
+{
+  "b0_identity": "0211411fa1df5a798daa576136918372bed709f9",
+  "cp2_fully_closed": true,
+  "determinism": true,
+  "evidence_id": "D33-CP2D-EVIDENCE",
+  "mandatory_not_established_total": 0,
+  "owned_declarations": 2898,
+  "schema": {
+    "name": "FDHT_D33_CP2D_STRUCTURAL_BASELINE_EVIDENCE",
+    "version": "1.0"
+  },
+  "source": "D26-R2 frozen calibration",
+  "structural_records": 2898
+}

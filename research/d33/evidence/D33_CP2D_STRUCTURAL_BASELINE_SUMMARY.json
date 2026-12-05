@@ -1,0 +1,41 @@
+{
+  "b0_identity": "0211411fa1df5a798daa576136918372bed709f9",
+  "b0_mutated": false,
+  "classification": "A — D33 CP2 STRUCTURAL BASELINE AND FULL CP2 CLOSURE ESTABLISHED",
+  "cp2_fully_closed": true,
+  "cp3_authorised": true,
+  "cp3_mapping_performed": false,
+  "d25_manifest_sha256": "4ae14d7861e092874058b97cacde7242eaf576502758ba2824df1e1dc7fd57ac",
+  "d33_constructed": false,
+  "determinism": true,
+  "evidence_id": "D33-CP2D",
+  "instrument": {
+    "calibration_id": "bdbec25e3e5c8d500a1874ec2984d18a397a100448142a2442110adc5a993b6b",
+    "calibration_manifest": "/tmp/D26_R2_frozen_calibration_manifest.txt",
+    "path": "/tmp/FDHT_COMPLETE_STRUCTURAL_EXTRACTOR_FINAL.lean",
+    "sha256": "bdbec25e3e5c8d500a1874ec2984d18a397a100448142a2442110adc5a993b6b"
+  },
+  "instruments_mutated": false,
+  "mandatory_not_established": {
+    "axiom": 0,
+    "binder": 0,
+    "category": 0,
+    "level": 0,
+    "result_type": 0,
+    "typeexpr": 0,
+    "value_body": 0
+  },
+  "module_count": 49,
+  "owned_declaration_count": 2898,
+  "promotion_authorised": false,
+  "repairs_authorised": false,
+  "repairs_executed": false,
+  "run1_structural_sha256": "bdeae35c5db6bafa48caf59129a522e793bdea6bf35760eca2db9bba284e21f5",
+  "run2_structural_sha256": "bdeae35c5db6bafa48caf59129a522e793bdea6bf35760eca2db9bba284e21f5",
+  "schema": {
+    "name": "FDHT_D33_CP2D_STRUCTURAL_BASELINE_SUMMARY",
+    "version": "1.0"
+  },
+  "source": "D26-R2 frozen calibration manifest",
+  "structural_record_count": 2898
+}
