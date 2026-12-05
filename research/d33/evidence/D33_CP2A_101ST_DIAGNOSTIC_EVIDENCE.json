@@ -1,0 +1,34 @@
+{
+  "b0_mutated": false,
+  "canonical_count": 101,
+  "classification": "A — 101ST STRICT DIAGNOSTIC IDENTIFIED",
+  "cp3_mapping_performed": false,
+  "d33_constructed": false,
+  "evidence_id": "D33-CP2A",
+  "exclusion_reason": "summary-generation omission: maxErrors limit message is not an identifier-unknown diagnostic and was not captured by the Store/Location identifier-class summary",
+  "frontier_identity_changed": false,
+  "instruments_mutated": false,
+  "location_count": 50,
+  "other_count": 1,
+  "other_record": {
+    "canonical_text": "error: fdht/FDHT_Audit_ArbitraryCollision.lean:1160:28: maximum number of errors (100; from option `maxErrors`) reached, exiting",
+    "column": 28,
+    "declaration_context": null,
+    "diagnostic_class": "MAX_ERRORS_LIMIT",
+    "diagnostic_sha256": "bc66f82f702dec14056abceee7f33e7bc4c164f19a9e130ce91962706b3cd742",
+    "frontier_record_id": "101",
+    "line": 1160,
+    "referenced_identifiers": [],
+    "source_module": "FDHT_Audit_ArbitraryCollision",
+    "source_path": "fdht/FDHT_Audit_ArbitraryCollision.lean"
+  },
+  "reconciled_count": "50 + 50 + 1 = 101",
+  "repairs_executed": false,
+  "schema": {
+    "name": "FDHT_D33_CP2A_101ST_DIAGNOSTIC_EVIDENCE",
+    "version": "1.0"
+  },
+  "source_cp2_commit": "9aaa9850844012a444e1196d98e167dfa8e9dc64",
+  "source_frontier_sha256": "dd8f8f71eaa539ae837131fc4113762c1912682af218f32c950460cfda9749fd",
+  "store_count": 50
+}
