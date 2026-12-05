@@ -1,0 +1,26 @@
+{
+  "authority_encoded": false,
+  "classification": "B \u2014 PROVENANCE COLLISION FORMALISED; REFINED OBSERVATION RESTORES BOUNDED SUFFICIENCY",
+  "d33_established": false,
+  "erasure_recovers_elaborated": true,
+  "evidence_boundary": "finite model of SRC-PROV-01 repository evidence",
+  "evidence_id": "SRC-PROV-LAYER-01",
+  "form_a_mapping": "formA \u2192 r0001PatchOrigin",
+  "form_b_mapping": "formB \u2192 polyAnalyticalOrigin",
+  "lean_file": "research/d33/lean/SourceProvenanceLayer.lean",
+  "lean_file_sha256": "caa05cd3d0bec76f66b66e4244efe857bc762945cc6dec1b1036436481909716",
+  "not_sufficient_for_origin": true,
+  "permanent_source_mutated": false,
+  "promotion_authorised": false,
+  "provenance_carrier": "inductive E0001Origin | r0001PatchOrigin | polyAnalyticalOrigin",
+  "provenance_consumer": "sourceOrigin : E0001Source \u2192 E0001Origin",
+  "provenance_observable_loss": true,
+  "refined_origin_sufficient": true,
+  "schema": {
+    "name": "FDHT_SRC_PROV_LAYER_01",
+    "version": "1.0"
+  },
+  "source_head": "52437e42480d82e16f420b53e10915e1f7884294",
+  "source_layer_unchanged": true,
+  "toolchain": "Lean 4.35.0"
+}
