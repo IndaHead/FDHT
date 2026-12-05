@@ -1,0 +1,45 @@
+{
+  "auth_erase_reopening_status": "BLOCKED",
+  "authorised_source_transformations_inspected": [
+    "D33-R0001 (ADD_EXPLICIT_BINDER)",
+    "D33-NF1-E0001..E0005 (ALIGN_UNIVERSE_LEVELS, prospective only)"
+  ],
+  "candidate_positive_controls": 1,
+  "classification": "B \u2014 R0001 IS A POSITIVE REPRESENTATION-CHANGE CONTROL; SECOND CONTROL NOT FOUND",
+  "contract_grounded_authorises_for_tau_ab": false,
+  "d33_established": false,
+  "e0001_comparison": {
+    "derivation_edge": "ABSENT for \u03c4AB",
+    "execution_permission": "MISMATCH (E0001 execution_authority = false)",
+    "operation": "MISMATCH (ADD_EXPLICIT_BINDER \u2260 rewriteAB)",
+    "preservation_obligation": "NOT_ESTABLISHED for \u03c4AB",
+    "target": "MISMATCH"
+  },
+  "e0001_witness_inhabited": false,
+  "evidence_id": "AUTH-POS-SEARCH-02",
+  "exact_remaining_missing_coordinate": "positive execution authority for the exact \u03c4AB proposal",
+  "positive_tau_ab_authority_recovered": false,
+  "prior_files_mutated": false,
+  "promotion_authorised": false,
+  "r0001_execution": "authorised and executed; conservation established",
+  "r0001_preservation_consumer": "declaration identity, structural type, typed dependencies, axiom footprint (conservation obligations)",
+  "r0001_raw_change": "implicit Store/Location \u2192 explicit binder",
+  "r0001_structural_classification": "REPRESENTATION_CHANGE_WITH_CONSUMER_PRESERVATION",
+  "schema": {
+    "name": "FDHT_AUTH_POS_SEARCH_02",
+    "version": "1.0"
+  },
+  "search_scope": "D33 contracts, R0001 execution/conservation, NF1 execution units, CP3 mapping, E0001 evidence",
+  "second_positive_control": null,
+  "shared_positive_authority_semantics": [
+    "explicit operation",
+    "exact target",
+    "execution permission",
+    "declared preservation obligations",
+    "provenance-bearing derivation edge"
+  ],
+  "source_head": "b26e01e547be9ce6a3584a417311ede0286b213a",
+  "strict_explicitisation_positive_control": "R0001 is an instance of STRICT_EXPLICITISATION; no second executed instance recovered",
+  "tau_ab_authority_class_membership": "CLASS_MEMBERSHIP_NOT_ESTABLISHED",
+  "toolchain": "Lean 4.35.0"
+}
