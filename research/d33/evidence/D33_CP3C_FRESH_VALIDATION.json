@@ -1,0 +1,27 @@
+{
+  "artefacts": {
+    "manifest": "6cb97ad81ac84be3c608b1e6b8e4e0ea38fd635a593d28144c94f5627984c196",
+    "mapping": "402076eb434ff3d813bc2ae85c170f2442271615933987b36125f9e6f145aae3",
+    "repair": "527d93b0fa146e7dd78aae18e4b0f53f1b9382e52b878a3c5d5a8eb1eca6d636",
+    "validator": "3d9b6bf49d4c10f5d52306b7e22ec9122782c434b929f5d896e8ee0aee950666"
+  },
+  "classification": "A \u2014 D33 CP3 FULLY SEALED BY FRESH-CLONE VALIDATION",
+  "cp3_fully_sealed": true,
+  "d33_constructed": false,
+  "evidence_id": "D33-CP3C",
+  "fresh_clone_clean": true,
+  "fresh_clone_path": "/tmp/FDHT_CP3C_FRESH",
+  "fresh_recovered_head": "898eb3555199eabc4d4e02bba46cab1e295dbe32",
+  "fresh_validation": "PASS",
+  "location_count": 335,
+  "mapping_count": 670,
+  "repair_execution_authorised": false,
+  "repair_id": "D33-R0001",
+  "repair_unit_count": 1,
+  "repairs_executed": false,
+  "schema": {
+    "name": "FDHT_D33_CP3C_FRESH_VALIDATION",
+    "version": "1.0"
+  },
+  "store_count": 335
+}
