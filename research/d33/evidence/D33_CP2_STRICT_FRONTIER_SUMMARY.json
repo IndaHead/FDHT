@@ -1,0 +1,39 @@
+{
+  "b0_build": "PASS",
+  "b0_identity": "0211411fa1df5a798daa576136918372bed709f9",
+  "b0_mutated": false,
+  "canonical_match": true,
+  "classification": "A — D33 CP2 BASELINE AND STRICT FRONTIER ESTABLISHED",
+  "cp3_authorised": false,
+  "d25_manifest_sha256": "4ae14d7861e092874058b97cacde7242eaf576502758ba2824df1e1dc7fd57ac",
+  "d32_reconstructed": false,
+  "d33_constructed": false,
+  "error_class_summary": {
+    "Unknown identifier Location": 50,
+    "Unknown identifier Store": 50
+  },
+  "evidence_id": "D33-CP2",
+  "historical_102_comparison": "DIFFERENT",
+  "instruments_mutated": false,
+  "module_count": 49,
+  "module_summary": {
+    "FDHT_Audit_ArbitraryCollision": 101
+  },
+  "promotion_authorised": false,
+  "repairs_executed": false,
+  "run1_canonical_sha256": "dd8f8f71eaa539ae837131fc4113762c1912682af218f32c950460cfda9749fd",
+  "run1_error_count": 101,
+  "run1_raw_sha256": "88b89726aeeed67f1748c01678ab5c1fb7c690a9dde557d0ed70616d5935eedc",
+  "run2_canonical_sha256": "dd8f8f71eaa539ae837131fc4113762c1912682af218f32c950460cfda9749fd",
+  "run2_error_count": 101,
+  "run2_raw_sha256": "75f1a5949c1c59c48b5738972fb3c60a501c50f8ea276d2bb38f04fb99db6dc7",
+  "schema": {
+    "name": "FDHT_D33_CP2_STRICT_FRONTIER_SUMMARY",
+    "version": "1.0"
+  },
+  "strict_diff_sha256": "28cb81da41fa1fc2bacbe64e3e263b72bf677b7d1ccc6ef9b41ad43418072be4",
+  "strict_policy": {
+    "autoImplicit": false,
+    "relaxedAutoImplicit": false
+  }
+}
