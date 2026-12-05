@@ -1,0 +1,33 @@
+{
+  "classification": "B \u2014 PROVENANCE DISTINGUISHES FORMS; AUTHORITY DOES NOT SELECT",
+  "consumer_provenance_sensitivity": "NOT_ESTABLISHED",
+  "d33_established": false,
+  "evidence_id": "SRC-PROV-01",
+  "form_a": {
+    "authority": "execution-authorised repair; not canonical-source authority",
+    "operation": "ADD_EXPLICIT_BINDER (authorised R0001)",
+    "origin": "R0001 patch applied to fdht/FDHT_Audit_ArbitraryCollision.lean",
+    "origin_commit": "8e03f12815a2ef9a1890c81fde4d8d6ab3651556",
+    "status": "HISTORICAL_OCCURRENCE_IN_AUTHORISED_PATCH"
+  },
+  "form_b": {
+    "authority": "analytical proposal only; no source authority",
+    "operation": "candidate representation for universe-alignment analysis",
+    "origin": "introduced in D33-NF1-E0001-POLY analytical probe",
+    "origin_commit": "91ff99457d55bfe76ba42e1a925775972aab589d",
+    "status": "ANALYTICAL_CANDIDATE_NOT_HISTORICAL_SOURCE"
+  },
+  "instruments_mutated": false,
+  "original_evidence_mutated": false,
+  "peer_candidate_status": "PEER_STATUS_NOT_ESTABLISHED",
+  "promotion_authorised": false,
+  "provenance_equality": "NOT_EQUAL",
+  "schema": {
+    "name": "FDHT_SRC_PROV_01",
+    "version": "1.0"
+  },
+  "source_head": "a427db7cd9bfdb95c18a66738edd1aeea1be2239",
+  "source_mutated": false,
+  "src_suff_01_impact": "collision remains valid for provenance-erased representations",
+  "surviving_admissible_set": "NOT_ESTABLISHED"
+}
