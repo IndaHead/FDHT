@@ -1,0 +1,19 @@
+{
+  "classification": "UNIQUE_POLYMORPHIC_ALIGNMENT",
+  "conservation_compatibility": "CONSERVATION_COMPATIBLE",
+  "evidence_id": "D33-NF1-E0001-POLY",
+  "execution_authority": false,
+  "lean_version": "4.35.0",
+  "patch_applied": false,
+  "predecessor_commit": "035a64a6af515b27e9b2b1a13a4667450070095a",
+  "rationale": "Type w = Sort (Level.succ w); Type x = Sort (Level.succ x). Synthetic specimen elaborates under this substitution. Direct equality u=w / v=x is incompatible with Type expectation.",
+  "schema": {
+    "name": "FDHT_D33_NF1_E0001_POLYMORPHISM_EVIDENCE",
+    "version": "1.0"
+  },
+  "source_mutated": false,
+  "unique_alignment": {
+    "u": "Level.succ w",
+    "v": "Level.succ x"
+  }
+}
