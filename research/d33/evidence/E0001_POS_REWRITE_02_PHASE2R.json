@@ -1,0 +1,49 @@
+{
+  "auth_erase_reopening": "BLOCKED",
+  "baseline_head": "d5083578d53d5efc30e2f77d9a8b434a6983dbd2",
+  "c1_declaration_identity": "PASS at count level \u2014 435/435; only authorised two-line delta",
+  "c2_elaborated_type_structure": "NOT_ESTABLISHED \u2014 full structural extractor not run",
+  "c3_universe_structure": "PASS \u2014 FORM B surface verified; no extra successor",
+  "c4_typed_dependencies": "NOT_ESTABLISHED \u2014 full structural extractor not run",
+  "c5_trust_axiom_footprint": "NOT_ESTABLISHED \u2014 axiom extractor not run",
+  "c6r_baseline_relative": "PASS \u2014 prior TAU-AB-NF1-MAP-01 evidence; F1 \\ F0 = empty",
+  "c7_structural_conservation": "NOT_ESTABLISHED \u2014 full structural extractor not run",
+  "c8_provenance": "NOT_ESTABLISHED \u2014 append-only derivation edge not yet recorded",
+  "classification": "D \u2014 PHASE-2R STOPPED ON NOT_ESTABLISHED C2/C4/C5/C7; NO REPAIR",
+  "d33_established": false,
+  "evidence_id": "E0001-POS-REWRITE-02-PHASE2R",
+  "first_unestablished": "C2",
+  "historical_c6": "FAIL \u2014 preserved unchanged",
+  "mandatory_not_established": [
+    "C2",
+    "C4",
+    "C5",
+    "C7",
+    "C8"
+  ],
+  "mandatory_pass": [
+    "C1_count",
+    "C3",
+    "C6R"
+  ],
+  "no_rerun": true,
+  "notes": [
+    "Declaration count identical and only authorised delta present.",
+    "Full structural/axiom extraction not performed in this session.",
+    "C6R established by prior causality audit.",
+    "No repair. No rerun. Historical C6 preserved."
+  ],
+  "phase2_classification_preserved": true,
+  "positive_treatment_established": false,
+  "promotion_authorised": false,
+  "schema": {
+    "name": "FDHT_E0001_POS_REWRITE_02_PHASE2R",
+    "version": "1.0"
+  },
+  "source_head": "1935d7d7dcfb2220faa3e03ed5ae1afffb2b3abf",
+  "source_mutated": false,
+  "tau_ab_nf1_map_preserved": true,
+  "toolchain": "Lean 4.35.0",
+  "treatment_head": "5bd6b7d28ae2a5aeafb1a389f296a16a0064a1f8",
+  "witness_inhabited": false
+}
