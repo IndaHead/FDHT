@@ -1,0 +1,19 @@
+{
+  "classification": "CANONICAL_FORM_NOT_ESTABLISHED",
+  "evidence_id": "D33-NF1-E0001-CANON",
+  "execution_authority": false,
+  "explicit_governance_rules_found": 0,
+  "explicitly_authorised_criteria": 0,
+  "form_a": "universe w x\nvariable {Store : Type w} {Location : Type x}",
+  "form_b": "universe u v\nvariable {Store : Sort (Level.succ u)} {Location : Sort (Level.succ v)}",
+  "patch_applied": false,
+  "patch_generated": false,
+  "polymorphism_evidence_sha256": "aa26ab3a25fc6779eee90dd04881e725f5ea55344576485dee2266babff89e3c",
+  "reason": "No pre-existing explicit governing rule, authorised criterion, or normative programme precedent uniquely selects FORM A or FORM B. Frequency, local style, and R0001 similarity are not authoritative under the frozen hierarchy.",
+  "schema": {
+    "name": "FDHT_D33_NF1_E0001_CANONICAL_FORM_EVIDENCE",
+    "version": "1.0"
+  },
+  "source_head": "91ff99457d55bfe76ba42e1a925775972aab589d",
+  "source_mutated": false
+}
