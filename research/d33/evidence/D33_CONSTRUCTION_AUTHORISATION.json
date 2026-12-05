@@ -1,0 +1,143 @@
+{
+  "acceptance_ruler": {
+    "criteria": [
+      "exact_identity_PASS",
+      "authorised_transformation_purity_PASS",
+      "clean_build_PASS",
+      "declaration_conservation_PASS",
+      "structural_conservation_PASS",
+      "trust_conservation_PASS",
+      "deterministic_measurement_PASS",
+      "durability_PASS",
+      "exact_independent_reconstruction_PASS",
+      "reconstructed_build_PASS",
+      "independent_decisive_measurement_reproduction_PASS",
+      "provenance_closure_PASS",
+      "negative_history_compliance_PASS",
+      "baseline_instrument_immutability_PASS",
+      "genuine_structural_drift_ZERO",
+      "mandatory_NOT_ESTABLISHED_ZERO",
+      "ambiguous_ZERO",
+      "unclassified_ZERO"
+    ],
+    "override": false,
+    "scoring": false,
+    "status": "FROZEN",
+    "waiver": false
+  },
+  "authorised_transformation_class": "STRICT_EXPLICITISATION",
+  "baseline": {
+    "commit": "0211411fa1df5a798daa576136918372bed709f9",
+    "module_count": 49,
+    "note": "exact clean B0"
+  },
+  "branch": "research/d33-durable-strict-candidate",
+  "checkpoint_policy": {
+    "local_only_acceptance_bearing_state": "FORBIDDEN",
+    "pattern": "authorised_repair_unit -> measure -> commit -> push -> remote_identity -> next_unit",
+    "status": "FROZEN"
+  },
+  "classification": "A — D33 CONSTRUCTION AUTHORISED",
+  "d33_construction_authorised": true,
+  "evidence_id": "D33-C0",
+  "forbidden_transformations": [
+    "NEW_THEOREM",
+    "THEOREM_STATEMENT_CHANGE",
+    "DEFINITION_SEMANTIC_CHANGE",
+    "NEW_AXIOM",
+    "FOUNDATIONAL_ABSTRACTION",
+    "DEPENDENCY_SUBSTITUTION",
+    "UNRELATED_CLEANUP",
+    "OPTIMISATION_REFACTOR",
+    "GOALPOST_MOVEMENT"
+  ],
+  "instruments": {
+    "jsonschema_version": "4.26.0",
+    "schema_bundle_count": 18,
+    "validator": {
+      "path": "research/d33/tools/validate_d33_evidence.py",
+      "sha256": "34a8689f9d7a011b3a695bc8a1347f3e7f9236ae34e4e6fd2162bfe79bae3d3f"
+    }
+  },
+  "origin": "https://github.com/IndaHead/FDHT.git",
+  "prerequisites": {
+    "D30-R4": {
+      "note": "structural-drift closure: 1110 representational-only, 10 strict-explicitisation-only, genuine drift=0, NOT_ESTABLISHED=0",
+      "status": "PRESENT"
+    },
+    "D33-DEP-01": {
+      "commit": "415176479388edede2fca766be9765867689d15f",
+      "status": "PRESENT"
+    },
+    "D33-SCHEMA": {
+      "schema_count": 18,
+      "status": "PRESENT"
+    },
+    "D33-SCHEMA-V2": {
+      "commit": "ea6d27bdb55d2cc1f10943d166af654485a9f7b8",
+      "status": "PRESENT"
+    },
+    "DUR-00": {
+      "commit": "a7ea73624a719348566e35f7009af760a5198900",
+      "status": "PRESENT"
+    },
+    "DUR-00-MR": {
+      "status": "PRESENT"
+    },
+    "OWN-01": {
+      "commit": "17edd5e83c445f6d0b6d2dadee598193c9e8671a",
+      "status": "PRESENT"
+    },
+    "R1": {
+      "commit": "cfed59267150d3ae137c234566d0f4f339b27268",
+      "status": "PRESENT"
+    },
+    "R2": {
+      "commit": "eec8caf7d438cbdba5c4b85cef6592a2d65f2526",
+      "status": "PRESENT"
+    },
+    "R3": {
+      "commit": "606fdf9ecd40ec10aadbbe0e2c995c6c4aaf90ae",
+      "status": "PRESENT"
+    }
+  },
+  "promotion_authorised": false,
+  "reconstruction_obligation": {
+    "historical_d19": "FORBIDDEN",
+    "historical_d32": "FORBIDDEN",
+    "requirement": "final candidate must be reconstructable from remotely preserved state without D19/D32-style guessed reconstruction",
+    "status": "FROZEN"
+  },
+  "repository": {
+    "name": "FDHT",
+    "owner": "IndaHead"
+  },
+  "schema": {
+    "name": "FDHT_D33_CONSTRUCTION_AUTHORISATION",
+    "version": "1.0"
+  },
+  "source_population": {
+    "manifest_sha256": "4ae14d7861e092874058b97cacde7242eaf576502758ba2824df1e1dc7fd57ac",
+    "manifest_source": "/tmp/D25_frozen_manifest.txt",
+    "module_count": 49,
+    "note": "exact 49-module surface from frozen D25 manifest"
+  },
+  "source_remote_head": "ea6d27bdb55d2cc1f10943d166af654485a9f7b8",
+  "stop_conditions": [
+    "identity_mismatch",
+    "durability_failure",
+    "scope_escape",
+    "genuine_structural_drift",
+    "trust_footprint_expansion",
+    "unexplained_build_failure_outside_authorised_repair",
+    "ambiguity_mandatory_NOT_ESTABLISHED",
+    "instrument_failure",
+    "baseline_mutation",
+    "unauthorised_cascading_repair",
+    "consumer_requirement_drift",
+    "negative_history_suppression",
+    "reconstruction_failure",
+    "final_conservation_failure"
+  ],
+  "unresolved_mandatory_prerequisites": 0
+}
