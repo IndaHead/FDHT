@@ -1,0 +1,196 @@
+{
+  "all_controls_classified": true,
+  "controls": [
+    {
+      "acceptance_criticality": "CRITICAL",
+      "control_id": "C1",
+      "draft202012_expressibility": "YES",
+      "escaped_state": "disposition=COMMON, candidate_present=false",
+      "external_semantics_required": false,
+      "intended_invariant": "COMMON implies baseline_present=true AND candidate_present=true",
+      "local_data_sufficient": true,
+      "owner": "INSTANCE_SCHEMA",
+      "rationale": "Pure same-instance implication. Both fields coexist in one record. Draft 2020-12 if/then can enforce it. No external data required. Making COMMON with a missing presence boolean structurally impossible does not prevent representing legitimate BASELINE_ONLY or CANDIDATE_ONLY states.",
+      "redundancy_justified": false,
+      "schema": "D33_DECLARATION_INVENTORY_RECORD",
+      "schema_owned_component": "if disposition=COMMON then both presence booleans must be true (if/then)",
+      "source_evidence": [
+        "research/d33/schemas/D33_DECLARATION_INVENTORY_RECORD.schema.json",
+        "research/d33/schema_fixtures/D33_DECLARATION_INVENTORY_RECORD/invalid.control.json"
+      ],
+      "validator_owned_component": null
+    },
+    {
+      "acceptance_criticality": "CRITICAL",
+      "control_id": "C2",
+      "draft202012_expressibility": "PARTIAL",
+      "escaped_state": "sorry_ax_present=true",
+      "external_semantics_required": false,
+      "intended_invariant": "acceptance-compatible axiom-footprint record must not contain sorryAx",
+      "local_data_sufficient": true,
+      "owner": "SEMANTIC_VALIDATOR",
+      "rationale": "The axiom-footprint record is a measurement artefact. It must be able to faithfully record bad candidates (sorry_ax_present=true). Encoding the prohibition in the schema would make legitimate failure evidence unrepresentable. The acceptance semantic layer owns the prohibition. Record validity != acceptance validity.",
+      "redundancy_justified": false,
+      "schema": "D33_AXIOM_FOOTPRINT_RECORD",
+      "schema_owned_component": null,
+      "source_evidence": [
+        "research/d33/schemas/D33_AXIOM_FOOTPRINT_RECORD.schema.json",
+        "research/d33/schema_fixtures/D33_AXIOM_FOOTPRINT_RECORD/invalid.control.json"
+      ],
+      "validator_owned_component": "acceptance gate must reject any record with sorry_ax_present=true; schema must remain capable of recording measured failure states"
+    },
+    {
+      "acceptance_criticality": "CRITICAL",
+      "control_id": "C3",
+      "draft202012_expressibility": "YES",
+      "escaped_state": "typed_dependency_conserved=false with authorised strict-explicitisation classification",
+      "external_semantics_required": true,
+      "intended_invariant": "AUTHORISED_STRICT_EXPLICITISATION requires typed_dependency_conserved=true",
+      "local_data_sufficient": true,
+      "owner": "BOTH",
+      "rationale": "Local structural implication is expressible and should be impossible to encode inconsistently. However, whether the classification is true and whether conservation actually holds under the measured dependency sets requires semantic comparison. Both layers own distinct parts. Redundancy is justified because the invariant is acceptance-critical.",
+      "redundancy_justified": true,
+      "schema": "D33_DEPENDENCY_CONSERVATION_RECORD",
+      "schema_owned_component": "if classification=AUTHORISED_STRICT_EXPLICITISATION then typed_dependency_conserved must be true (local if/then)",
+      "source_evidence": [
+        "research/d33/schemas/D33_DEPENDENCY_CONSERVATION_RECORD.schema.json",
+        "research/d33/schema_fixtures/D33_DEPENDENCY_CONSERVATION_RECORD/invalid.control.json"
+      ],
+      "validator_owned_component": "verify the classification is actually correct against the dependency sets; verify conservation holds under the frozen explicitisation rules"
+    },
+    {
+      "acceptance_criticality": "CRITICAL",
+      "control_id": "C4",
+      "draft202012_expressibility": "YES",
+      "escaped_state": "classification=NOT_ESTABLISHED, resolved=true",
+      "external_semantics_required": false,
+      "intended_invariant": "NOT_ESTABLISHED cannot simultaneously be resolved",
+      "local_data_sufficient": true,
+      "owner": "INSTANCE_SCHEMA",
+      "rationale": "Pure same-instance implication. A record cannot simultaneously claim to be unresolved and resolved. Draft 2020-12 if/then enforces it. No external semantics required. Does not prevent representing legitimate NOT_ESTABLISHED+resolved=false or other classification+resolved combinations.",
+      "redundancy_justified": false,
+      "schema": "D33_DRIFT_LEDGER_RECORD",
+      "schema_owned_component": "if classification=NOT_ESTABLISHED then resolved must be false (if/then)",
+      "source_evidence": [
+        "research/d33/schemas/D33_DRIFT_LEDGER_RECORD.schema.json",
+        "research/d33/schema_fixtures/D33_DRIFT_LEDGER_RECORD/invalid.control.json"
+      ],
+      "validator_owned_component": null
+    },
+    {
+      "acceptance_criticality": "CRITICAL",
+      "control_id": "C5",
+      "draft202012_expressibility": "NO",
+      "escaped_state": "exact_reconstruction=true but expected and reconstructed digests differ",
+      "external_semantics_required": true,
+      "intended_invariant": "exact_reconstruction=true requires equality of all frozen candidate identity digests",
+      "local_data_sufficient": true,
+      "owner": "SEMANTIC_VALIDATOR",
+      "rationale": "Both digest values coexist in one instance, but JSON Schema cannot express equality between two independently supplied arbitrary string values (no const possible without knowing the values in advance). The equality check is pure semantic comparison. Schema can require the fields exist; the validator must enforce their equality when exact_reconstruction is claimed.",
+      "redundancy_justified": false,
+      "schema": "D33_RECONSTRUCTION_EVIDENCE",
+      "schema_owned_component": null,
+      "source_evidence": [
+        "research/d33/schemas/D33_RECONSTRUCTION_EVIDENCE.schema.json",
+        "research/d33/schema_fixtures/D33_RECONSTRUCTION_EVIDENCE/invalid.control.json"
+      ],
+      "validator_owned_component": "compare expected_candidate digests against reconstructed_candidate digests; reject if exact_reconstruction=true but any digest differs"
+    },
+    {
+      "acceptance_criticality": "CRITICAL",
+      "control_id": "C6",
+      "draft202012_expressibility": "YES",
+      "escaped_state": "final_reproduction_status=PASS, genuine_structural_drift_count>0",
+      "external_semantics_required": true,
+      "intended_invariant": "PASS requires all decisive failure counts at the frozen zero boundary",
+      "local_data_sufficient": true,
+      "owner": "BOTH",
+      "rationale": "Local structural implication is expressible. Schema should make PASS+nonzero-drift structurally impossible. Validator must still verify the counts are true against the measured surface and equal expected results. Both layers own distinct responsibilities. Acceptance-critical.",
+      "redundancy_justified": true,
+      "schema": "D33_REPRODUCTION_EVIDENCE",
+      "schema_owned_component": "if final_reproduction_status=PASS then genuine_structural_drift_count=0 and other decisive counts=0 (if/then)",
+      "source_evidence": [
+        "research/d33/schemas/D33_REPRODUCTION_EVIDENCE.schema.json",
+        "research/d33/schema_fixtures/D33_REPRODUCTION_EVIDENCE/invalid.control.json"
+      ],
+      "validator_owned_component": "verify the counts match the actual measurement results and equal the expected results from independent evidence"
+    },
+    {
+      "acceptance_criticality": "CRITICAL",
+      "control_id": "C7",
+      "draft202012_expressibility": "YES",
+      "escaped_state": "disposition=ACCEPTANCE_BEARING, remote_ref=null",
+      "external_semantics_required": true,
+      "intended_invariant": "ACCEPTANCE_BEARING requires durable remote provenance (non-null remote_ref)",
+      "local_data_sufficient": true,
+      "owner": "BOTH",
+      "rationale": "Local structural implication is expressible and should be impossible to encode inconsistently. Whether the remote_ref genuinely exists and contains the artefact is external Git/remote state. Both layers own distinct parts. Acceptance-critical for durability claims.",
+      "redundancy_justified": true,
+      "schema": "D33_PROVENANCE_LEDGER_RECORD",
+      "schema_owned_component": "if disposition=ACCEPTANCE_BEARING then remote_ref must be non-null (if/then)",
+      "source_evidence": [
+        "research/d33/schemas/D33_PROVENANCE_LEDGER_RECORD.schema.json",
+        "research/d33/schema_fixtures/D33_PROVENANCE_LEDGER_RECORD/invalid.control.json"
+      ],
+      "validator_owned_component": "verify the remote_ref actually resolves to a durable remote object containing the artefact"
+    },
+    {
+      "acceptance_criticality": "CRITICAL",
+      "control_id": "C8",
+      "draft202012_expressibility": "YES",
+      "escaped_state": "classification=A with at least one mandatory criterion=FAIL",
+      "external_semantics_required": true,
+      "intended_invariant": "classification A requires every mandatory criterion PASS and all decisive failure counts at zero",
+      "local_data_sufficient": true,
+      "owner": "BOTH",
+      "rationale": "Local structural implication is expressible. Schema should make classification A with any criterion FAIL structurally impossible. Validator must still verify the evidence references close and the criterion claims are true. Both layers own distinct responsibilities. This is the acceptance certificate itself.",
+      "redundancy_justified": true,
+      "schema": "D33_ACCEPTANCE_EVIDENCE",
+      "schema_owned_component": "if classification=A then all criterion dispositions must be PASS and all decisive counts must be 0 (if/then)",
+      "source_evidence": [
+        "research/d33/schemas/D33_ACCEPTANCE_EVIDENCE.schema.json",
+        "research/d33/schema_fixtures/D33_ACCEPTANCE_EVIDENCE/invalid.control.json"
+      ],
+      "validator_owned_component": "verify every evidence reference resolves; verify each criterion disposition is true against its referenced evidence; verify counts match the measured surface"
+    },
+    {
+      "acceptance_criticality": "CRITICAL",
+      "control_id": "C9",
+      "draft202012_expressibility": "PARTIAL",
+      "escaped_state": "complete=true, artifacts=[]",
+      "external_semantics_required": true,
+      "intended_invariant": "complete=true requires non-empty artifacts and ultimately the exact required evidence population",
+      "local_data_sufficient": true,
+      "owner": "BOTH",
+      "rationale": "Local structural implication (complete implies non-empty) is expressible. Completeness against the frozen required population is external comparison against the contract. Both layers own distinct parts. Acceptance-critical for evidence closure.",
+      "redundancy_justified": true,
+      "schema": "D33_EVIDENCE_MANIFEST",
+      "schema_owned_component": "if complete=true then artifacts must be non-empty (if/then + minItems)",
+      "source_evidence": [
+        "research/d33/schemas/D33_EVIDENCE_MANIFEST.schema.json",
+        "research/d33/schema_fixtures/D33_EVIDENCE_MANIFEST/invalid.control.json"
+      ],
+      "validator_owned_component": "verify the exact required evidence population from the frozen contract appears exactly once; verify every path exists and every SHA-256 matches"
+    }
+  ],
+  "d33_authorised": false,
+  "evidence_id": "D33-SCHEMA-OWN-01",
+  "owner_counts": {
+    "BOTH": 5,
+    "INSTANCE_SCHEMA": 2,
+    "NOT_ESTABLISHED": 0,
+    "SEMANTIC_VALIDATOR": 2
+  },
+  "promotion_authorised": false,
+  "schema": {
+    "name": "FDHT_D33_SCHEMA_INVARIANT_OWNER_MATRIX",
+    "version": "1.0"
+  },
+  "schema_repairs_authorised": false,
+  "source_result": {
+    "classification": "F — NEGATIVE CONTROL ESCAPE / SCHEMA_CONTROL_GAP",
+    "escaped_control_count": 9,
+    "source_commit": "4157c7ead9c7e13bd8b21fa1e9db18015613dbf4"
+  },
+  "validator_repairs_authorised": false
+}
