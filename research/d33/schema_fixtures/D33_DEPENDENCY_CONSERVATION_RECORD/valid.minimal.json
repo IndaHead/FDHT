@@ -1,0 +1,20 @@
+{
+  "added_dependencies": [],
+  "baseline_dependencies": [
+    {
+      "declaration_name": "X",
+      "dependency_kind": "TYPE",
+      "type_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "candidate_dependencies": [],
+  "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "classification": "AUTHORISED_STRICT_EXPLICITISATION",
+  "declaration_name": "D",
+  "record_id": "r1",
+  "removed_dependencies": [],
+  "schema_version": "1.0",
+  "transformation_entry_ids": [],
+  "typed_dependency_conserved": true
+}

@@ -1,0 +1,27 @@
+{
+  "artifact": {
+    "media_type": "application/json",
+    "path": "a.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "commit": "0000000000000000000000000000000000000000",
+  "consumer": "acceptance",
+  "contract_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "disposition": "ACCEPTANCE_BEARING",
+  "input_identities": [
+    {
+      "artifact_path": "i.json",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record_id": null
+    }
+  ],
+  "output_identity": {
+    "path": "o.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "size_bytes": 0
+  },
+  "producer_step": "synth",
+  "provenance_id": "p1",
+  "remote_ref": null,
+  "schema_version": "1.0"
+}

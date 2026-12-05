@@ -1,0 +1,16 @@
+{
+  "added_axioms": [],
+  "baseline_axioms": [],
+  "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "candidate_axioms": [],
+  "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "classification": "IDENTICAL",
+  "declaration_name": "D",
+  "record_id": "r1",
+  "removed_axioms": [],
+  "schema_version": "1.0",
+  "sorry_ax_present": true,
+  "unauthorised_user_axiom_present": false,
+  "unexpected_expansion": false,
+  "unexpected_substitution": false
+}

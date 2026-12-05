@@ -1,0 +1,16 @@
+{
+  "ambiguous": false,
+  "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "baseline_present": true,
+  "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "candidate_present": true,
+  "category": "THEOREM",
+  "declaration_name": "D",
+  "disposition": "COMMON",
+  "duplicate_count_baseline": 0,
+  "duplicate_count_candidate": 0,
+  "module": "M",
+  "owner": "O",
+  "record_id": "r1",
+  "schema_version": "1.0"
+}

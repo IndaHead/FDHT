@@ -1,0 +1,21 @@
+{
+  "candidate_commit": "0000000000000000000000000000000000000000",
+  "candidate_id": "D33",
+  "contract_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "evidence_id": "D33-SOURCE-MANIFEST",
+  "files": [
+    {
+      "baseline_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "path": "fdht/X.lean",
+      "role": "UNMODIFIED_SOURCE",
+      "size_bytes": 0,
+      "transformation_entry_ids": []
+    }
+  ],
+  "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "schema": {
+    "name": "D33_SOURCE_MANIFEST",
+    "version": "1.0"
+  },
+  "total_files": 1
+}

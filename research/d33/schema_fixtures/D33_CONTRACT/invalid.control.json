@@ -1,0 +1,50 @@
+{
+  "acceptance_criteria": [
+    "build"
+  ],
+  "authorised_paths": [
+    "fdht/"
+  ],
+  "baseline": {
+    "commit_sha": "0000000000000000000000000000000000000000"
+  },
+  "branch": "research/d33-durable-strict-candidate",
+  "candidate_id": "D33",
+  "contract_id": "D33-CONTRACT",
+  "declaration_manifest": {
+    "path": "research/d33/y.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "size_bytes": 0
+  },
+  "forbidden_operations": [
+    "NEW_THEOREM"
+  ],
+  "instruments": [
+    {
+      "name": "synth"
+    }
+  ],
+  "promotion_authorised": true,
+  "reference_candidate": {
+    "commit_sha": "0000000000000000000000000000000000000000"
+  },
+  "repository": {
+    "name": "FDHT",
+    "owner": "IndaHead"
+  },
+  "required_evidence_artifacts": [
+    "research/d33/evidence.json"
+  ],
+  "schema": {
+    "name": "D33_CONTRACT",
+    "version": "1.0"
+  },
+  "stop_conditions": [
+    "error"
+  ],
+  "transformation_manifest": {
+    "path": "research/d33/x.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "size_bytes": 0
+  }
+}

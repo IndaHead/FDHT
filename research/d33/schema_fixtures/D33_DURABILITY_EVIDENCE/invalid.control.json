@@ -1,0 +1,36 @@
+{
+  "d33_promotion_authorised": true,
+  "evidence_id": "D33-DURABILITY-EVIDENCE",
+  "exact_artifacts_recovered": true,
+  "exact_commit_recovered": true,
+  "fdht_changed": false,
+  "fresh_clone": {
+    "checkout_status": "SUCCESS",
+    "path": "/tmp/f",
+    "recovered_artifacts": [
+      {
+        "byte_identity_match": true,
+        "expected_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "path": "a.json",
+        "recovered_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "recovered_head": "0000000000000000000000000000000000000000"
+  },
+  "lean_mathematics_changed": false,
+  "preserved_artifacts": [
+    {
+      "path": "a.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size_bytes": 0
+    }
+  ],
+  "push_status": "SUCCESS",
+  "remote_ref": "refs/heads/research/d33-durable-strict-candidate",
+  "schema": {
+    "name": "D33_DURABILITY_EVIDENCE",
+    "version": "1.0"
+  },
+  "source_commit": "0000000000000000000000000000000000000000",
+  "target_branch": "research/d33-durable-strict-candidate"
+}

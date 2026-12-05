@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "commit_sha": "000000000000000000000000000000000000000"
+  },
+  "declaration_manifest": {
+    "path": "m.json",
+    "record_count": 0,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "evidence_id": "D33-BASELINE-IDENTITY",
+  "immutable": true,
+  "instruments": [
+    {
+      "name": "ext",
+      "path": "e.lean",
+      "role": "measure",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "repository": {
+    "name": "FDHT",
+    "owner": "IndaHead"
+  },
+  "schema": {
+    "name": "D33_BASELINE_IDENTITY",
+    "version": "1.0"
+  },
+  "strict_reference": {
+    "commit_sha": "0000000000000000000000000000000000000000"
+  },
+  "toolchain": {
+    "lake_version": "4.0",
+    "lakefile_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "lean_toolchain_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "lean_version": "4.0"
+  }
+}

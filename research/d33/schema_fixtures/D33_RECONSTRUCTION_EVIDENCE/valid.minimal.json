@@ -1,0 +1,31 @@
+{
+  "build": {
+    "status": "PASS"
+  },
+  "candidate_id": "D33",
+  "evidence_id": "D33-RECONSTRUCTION-EVIDENCE",
+  "exact_reconstruction": true,
+  "expected_candidate": {
+    "candidate_package_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "tree_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "preservation_package": {
+    "path": "pkg",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "size_bytes": 0
+  },
+  "reconstructed_candidate": {
+    "candidate_package_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "tree_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reconstruction_environment": {},
+  "reconstruction_procedure": {},
+  "schema": {
+    "name": "D33_RECONSTRUCTION_EVIDENCE",
+    "version": "1.0"
+  },
+  "source_commit": "0000000000000000000000000000000000000000",
+  "unresolved_inputs": []
+}

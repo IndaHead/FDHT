@@ -1,0 +1,14 @@
+{
+  "artifacts": [],
+  "candidate_commit": "0000000000000000000000000000000000000000",
+  "candidate_id": "D33",
+  "complete": true,
+  "contract_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "evidence_id": "D33-EVIDENCE-MANIFEST",
+  "manifest_generation_tool": "synth",
+  "schema": {
+    "name": "D33_EVIDENCE_MANIFEST",
+    "version": "1.0"
+  },
+  "total_artifacts": 1
+}

@@ -1,0 +1,188 @@
+{
+  "candidate_commit": "0000000000000000000000000000000000000000",
+  "candidate_id": "D33",
+  "classification": "A \u2014 D33 STRICT CANDIDATE ESTABLISHED",
+  "contract_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "counts": {
+    "ambiguous": 0,
+    "baseline_only": 0,
+    "candidate_only": 0,
+    "duplicates": 0,
+    "genuine_structural_drift": 0,
+    "mandatory_not_established": 0,
+    "unclassified": 0
+  },
+  "criteria": {
+    "baseline_immutability": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "build": {
+      "disposition": "FAIL",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "declaration_conservation": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "deterministic_measurement": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "durability": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "exact_reconstruction": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "identity": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "independent_reproduction": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "instrument_immutability": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "negative_history_compliance": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "no_mandatory_unknowns": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "provenance_closure": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "reconstruction_build": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "structural_conservation": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "transformation_purity": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    },
+    "trust_conservation": {
+      "disposition": "PASS",
+      "evidence_references": [
+        {
+          "artifact_path": "a.json",
+          "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_id": null
+        }
+      ]
+    }
+  },
+  "derivation": {
+    "program": "synth",
+    "program_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "evidence_id": "D33-ACCEPTANCE-EVIDENCE",
+  "evidence_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "promotion_authorised": false,
+  "schema": {
+    "name": "D33_ACCEPTANCE_EVIDENCE",
+    "version": "1.0"
+  }
+}

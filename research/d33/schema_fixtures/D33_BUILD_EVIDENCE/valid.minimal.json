@@ -1,0 +1,24 @@
+{
+  "build_status": "PASS",
+  "candidate_commit": "0000000000000000000000000000000000000000",
+  "candidate_id": "D33",
+  "commands": [
+    {
+      "command": "lake build",
+      "exit_code": 0,
+      "working_directory": "/tmp"
+    }
+  ],
+  "environment": {},
+  "evidence_id": "D33-BUILD-EVIDENCE",
+  "fdht_changed_outside_manifest": false,
+  "lean_mathematics_changed_outside_contract": false,
+  "schema": {
+    "name": "D33_BUILD_EVIDENCE",
+    "version": "1.0"
+  },
+  "source_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "toolchain": {},
+  "worktree_clean_after": true,
+  "worktree_clean_before": true
+}

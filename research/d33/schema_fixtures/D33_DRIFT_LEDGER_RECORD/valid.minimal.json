@@ -1,0 +1,28 @@
+{
+  "changed_dimensions": [
+    "levels"
+  ],
+  "classification": "REPRESENTATIONAL_ONLY",
+  "declaration_name": "D",
+  "drift_id": "d1",
+  "mandatory": false,
+  "module": "M",
+  "rationale": "synth",
+  "resolved": true,
+  "schema_version": "1.0",
+  "source_diff_references": [
+    {
+      "artifact_path": "a.json",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record_id": null
+    }
+  ],
+  "structural_evidence_references": [
+    {
+      "artifact_path": "b.json",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record_id": null
+    }
+  ],
+  "transformation_entry_ids": []
+}

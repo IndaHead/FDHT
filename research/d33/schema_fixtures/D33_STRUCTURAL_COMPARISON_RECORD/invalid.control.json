@@ -1,0 +1,74 @@
+{
+  "baseline_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "candidate_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "declaration_name": "D",
+  "dimensions": {
+    "axiom_footprint": {
+      "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "classification": "IDENTICAL",
+      "detail": "ok",
+      "equal": true
+    },
+    "binder_dependencies": {
+      "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "classification": "IDENTICAL",
+      "detail": "ok",
+      "equal": true
+    },
+    "binders": {
+      "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "classification": "IDENTICAL",
+      "detail": "ok",
+      "equal": true
+    },
+    "elaborated_type": {
+      "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "classification": "IDENTICAL",
+      "detail": "ok",
+      "equal": true
+    },
+    "levels": {
+      "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "classification": "IDENTICAL",
+      "detail": "ok",
+      "equal": true
+    },
+    "result_type": {
+      "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "classification": "IDENTICAL",
+      "detail": "ok",
+      "equal": true
+    },
+    "typed_dependencies": {
+      "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "classification": "IDENTICAL",
+      "detail": "ok",
+      "equal": true
+    },
+    "value_body": {
+      "baseline_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "candidate_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "classification": "IDENTICAL",
+      "detail": "ok",
+      "equal": true
+    }
+  },
+  "evidence_references": [
+    {
+      "artifact_path": "a.json",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record_id": null
+    }
+  ],
+  "module": "M",
+  "overall_classification": "IDENTICAL",
+  "record_id": "r1",
+  "schema_version": "1.0"
+}

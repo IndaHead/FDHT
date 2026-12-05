@@ -1,0 +1,44 @@
+{
+  "branch": "research/d33-durable-strict-candidate",
+  "classification": "F — NEGATIVE CONTROL ESCAPE / SCHEMA_CONTROL_GAP",
+  "d32_reconstructed": false,
+  "d33_authorised": false,
+  "d33_constructed": false,
+  "deterministic_output_match": false,
+  "deterministic_run_count": 0,
+  "duplicate_schema_id_count": 0,
+  "evidence_id": "D33-SCHEMA-V1",
+  "fdht_changed": false,
+  "invalid_control_rejection_count": 8,
+  "invalid_control_total": 17,
+  "lean_mathematics_changed": false,
+  "meta_schema_failures": 0,
+  "note": "Frozen schemas do not structurally reject several intended load-bearing negative controls. Per contract: SCHEMA_CONTROL_GAP; do not weaken controls; do not modify schemas; STOP.",
+  "repository": {
+    "name": "FDHT",
+    "owner": "IndaHead"
+  },
+  "schema": {
+    "name": "FDHT_D33_SCHEMA_VALIDATION_EVIDENCE",
+    "version": "1.0"
+  },
+  "schema_control_gaps": [
+    "D33_DECLARATION_INVENTORY_RECORD: COMMON with candidate_present=false accepted",
+    "D33_AXIOM_FOOTPRINT_RECORD: sorry_ax_present=true accepted",
+    "D33_DEPENDENCY_CONSERVATION_RECORD: typed_dependency_conserved=false accepted",
+    "D33_DRIFT_LEDGER_RECORD: NOT_ESTABLISHED + resolved=true accepted",
+    "D33_RECONSTRUCTION_EVIDENCE: mismatched digest with exact_reconstruction=true accepted",
+    "D33_REPRODUCTION_EVIDENCE: PASS with genuine_structural_drift_count>0 accepted",
+    "D33_PROVENANCE_LEDGER_RECORD: ACCEPTANCE_BEARING with remote_ref=null accepted",
+    "D33_ACCEPTANCE_EVIDENCE: classification A with criterion FAIL accepted",
+    "D33_EVIDENCE_MANIFEST: complete=true with empty artifacts accepted"
+  ],
+  "schema_count": 18,
+  "schema_parse_failures": 0,
+  "starting_head": "415176479388edede2fca766be9765867689d15f",
+  "unresolved_reference_count": 0,
+  "valid_fixture_pass_count": 17,
+  "valid_fixture_total": 17,
+  "validator_self_control_pass_count": 0,
+  "validator_self_control_total": 0
+}

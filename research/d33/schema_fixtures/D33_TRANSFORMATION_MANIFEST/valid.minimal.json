@@ -1,0 +1,26 @@
+{
+  "candidate_id": "D33",
+  "contract_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "entries": [
+    {
+      "entry_id": "e1",
+      "expected_conservation": true,
+      "operation": "ADD_EXPLICIT_UNIVERSE_DECLARATION",
+      "path": "fdht/X.lean",
+      "permitted_change": true,
+      "rationale": "synth",
+      "status": "AUTHORISED_NOT_EXECUTED",
+      "target_identity": "X"
+    }
+  ],
+  "evidence_id": "D33-TRANSFORMATION-MANIFEST",
+  "forbidden_classes": [
+    "NEW_THEOREM"
+  ],
+  "frozen": true,
+  "schema": {
+    "name": "D33_TRANSFORMATION_MANIFEST",
+    "version": "1.0"
+  },
+  "transformation_class": "STRICT"
+}

@@ -1,0 +1,15 @@
+{
+  "bundle_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "evidence_id": "D33-SCHEMA-BUNDLE",
+  "schema": {
+    "name": "D33_SCHEMA_BUNDLE",
+    "version": "1.0"
+  },
+  "schemas": [
+    {
+      "path": "missing",
+      "sha256": "not-a-sha",
+      "size_bytes": 0
+    }
+  ]
+}

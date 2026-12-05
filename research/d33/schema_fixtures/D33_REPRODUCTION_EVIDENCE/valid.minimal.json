@@ -1,0 +1,24 @@
+{
+  "candidate_id": "D33",
+  "comparisons": [],
+  "evidence_id": "D33-REPRODUCTION-EVIDENCE",
+  "expected_results": {},
+  "final_reproduction_status": "PASS",
+  "instruments": [],
+  "reconstructed_commit": "0000000000000000000000000000000000000000",
+  "reproduced_results": {
+    "ambiguous_count": 0,
+    "baseline_only_count": 0,
+    "candidate_only_count": 0,
+    "common_count": 0,
+    "declaration_count": 0,
+    "duplicate_count": 0,
+    "genuine_structural_drift_count": 0,
+    "mandatory_not_established_count": 0,
+    "unclassified_count": 0
+  },
+  "schema": {
+    "name": "D33_REPRODUCTION_EVIDENCE",
+    "version": "1.0"
+  }
+}
