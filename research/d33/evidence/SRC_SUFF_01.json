@@ -1,0 +1,34 @@
+{
+  "classification": "B \u2014 SOURCE-RECONSTRUCTION INSUFFICIENCY WITNESS ESTABLISHED; POSITIVE SUFFICIENCY REMAINS BOUNDED",
+  "collision": {
+    "C_exact_byte": "distinct SHA-256",
+    "C_source_spelling": "Type w \u2260 Sort (w + 1)",
+    "T_elaborated": "identical pretty-printed elaborated type",
+    "disposition": "REFUTED_BY_COLLISION for C3 and C4 relative to elaborated/kernel representation"
+  },
+  "d33_established": false,
+  "domain_X": "{FORM A, FORM B} under corrected correspondence u = w, v = x",
+  "elaborated_pretty_print_both": "Store : Type w ; Location : Type x",
+  "evidence_id": "SRC-SUFF-01",
+  "form_a_sha256": "95b957f693e9ffdbbcac327faf32644492ebc7fe5b497b822848b7da867dd888",
+  "form_a_source": "universe w x\nvariable {Store : Type w} {Location : Type x}",
+  "form_b_sha256": "79165d55dd5ef801647584fb3f4ae7279bd58c652b9df5ded50e714a239bafdc",
+  "form_b_source": "universe w x\nvariable {Store : Sort (w + 1)} {Location : Sort (x + 1)}",
+  "instruments_mutated": false,
+  "original_evidence_mutated": false,
+  "promotion_authorised": false,
+  "schema": {
+    "name": "FDHT_SRC_SUFF_01",
+    "version": "1.0"
+  },
+  "source_head": "8d7918e52014446ceb602ff515b19b641dcf1189",
+  "source_mutated": false,
+  "sufficiency_status": {
+    "D28_package_for_exact_reconstruction": "ESTABLISHED (prior verified result)",
+    "elaborated_structure_for_exact_bytes": "REFUTED_BY_COLLISION",
+    "elaborated_structure_for_source_spelling": "REFUTED_BY_COLLISION",
+    "elaborated_structure_for_type_checking": "SUPPORTED_BOUNDED",
+    "exact_source_bytes_for_exact_bytes": "ESTABLISHED (trivial)"
+  },
+  "toolchain": "Lean 4.35.0"
+}
