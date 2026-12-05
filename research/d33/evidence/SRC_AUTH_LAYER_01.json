@@ -1,0 +1,33 @@
+{
+  "authority_encoded_in_provenance": false,
+  "classification": "A \u2014 BOUNDED AUTHORITY GATE FORMALISED; A\u2192B RECEIVES STOP; PRESERVE RECEIVES ADMIT",
+  "d33_established": false,
+  "elaboration_does_not_override_gate": true,
+  "evidence_id": "SRC-AUTH-LAYER-01",
+  "gate_result_type": "inductive E0001GateResult | admit | reject | stop",
+  "lean_file": "research/d33/lean/SourceAuthorityLayer.lean",
+  "lean_file_sha256": "420b6f7fb88bf2c258cdd0f531d090a1fc47034fe64b674ab1303b7ba9dfef3f",
+  "permanent_source_mutated": false,
+  "preserve_result": "admit",
+  "promotion_authorised": false,
+  "provenance_does_not_alter_context": true,
+  "provenance_layer_unchanged": true,
+  "recovered_context": {
+    "authorisedTransformation": "preserveExisting",
+    "downstreamRepairsAuthorised": false,
+    "executionAuthority": false
+  },
+  "reject_used": false,
+  "rewrite_AB_result": "stop",
+  "schema": {
+    "name": "FDHT_SRC_AUTH_LAYER_01",
+    "version": "1.0"
+  },
+  "source_head": "a474ee06d7242652e3e9a711c55e1ae8c11fe6c4",
+  "source_inequality_does_not_decide": true,
+  "source_layer_unchanged": true,
+  "stop_rationale": "No explicit prohibition recovered; authority not recovered for A\u2192B. STOP distinguishes absence of authority from explicit rejection.",
+  "synthetic_control_label": "SYNTHETIC \u2014 NOT HISTORICAL EVIDENCE",
+  "synthetic_control_used": true,
+  "toolchain": "Lean 4.35.0"
+}
