@@ -1,0 +1,19 @@
+{
+  "classification": "SYNTHETIC ADMIT CONTROL NOT REPRESENTABLE",
+  "d33_established": false,
+  "evidence_id": "AUTH-ERASE-01",
+  "gate_admit_condition": "proposal.transformation = preserveExisting \u2227 proposal.before = proposal.after",
+  "gate_inspected": "authorityGate",
+  "historical_rewrite_result": "STOP",
+  "prior_files_mutated": false,
+  "promotion_authorised": false,
+  "reason": "Existing authorityGate returns STOP for every representationRewrite proposal, independent of authority context fields. No context expressible by the model yields ADMIT for rewriteABProposal.",
+  "rewrite_always_stop": true,
+  "schema": {
+    "name": "FDHT_AUTH_ERASE_01",
+    "version": "1.0"
+  },
+  "source_head": "f553f74b6a38533322eb7509073918222990cfdf",
+  "synthetic_admit_representable": false,
+  "toolchain": "Lean 4.35.0"
+}
