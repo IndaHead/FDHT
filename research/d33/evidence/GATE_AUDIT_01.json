@@ -1,0 +1,22 @@
+{
+  "auth_erase_01_reopening": "REOPEN_BLOCKED_BY_MISSING_AUTHORITY_SEMANTICS",
+  "candidate_gate_created": false,
+  "counterfactual_rewrite_authority_expressible": false,
+  "d33_established": false,
+  "evidence_id": "GATE-AUDIT-01",
+  "existing_gate_disposition": "HISTORICALLY_VALID_BUT_COUNTERFACTUALLY_INCOMPLETE",
+  "historical_adequacy": "PASS",
+  "historical_preserve": "ADMIT",
+  "historical_rewrite": "STOP",
+  "overfitting_disposition": "CONSISTENT_WITH_HISTORY_BUT_TOO_STRONG",
+  "prior_files_mutated": false,
+  "promotion_authorised": false,
+  "reason": "Recovered contracts establish absence of A\u2192B authority. They do not define the authority conditions under which a representation rewrite would be admissible. Creating an authority-sensitive gate would require inventing those conditions.",
+  "representation_rewrite_branch": "always STOP, independent of authority fields",
+  "schema": {
+    "name": "FDHT_GATE_AUDIT_01",
+    "version": "1.0"
+  },
+  "source_head": "73f73b9a2f8037d0481a73119d4179a8eb43f41e",
+  "toolchain": "Lean 4.35.0"
+}
