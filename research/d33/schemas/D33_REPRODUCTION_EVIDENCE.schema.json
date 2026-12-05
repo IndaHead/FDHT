@@ -154,6 +154,49 @@
   "$id": "https://github.com/IndaHead/FDHT/raw/research/d33-durable-strict-candidate/research/d33/schemas/D33_REPRODUCTION_EVIDENCE.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "final_reproduction_status": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "final_reproduction_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reproduced_results": {
+            "properties": {
+              "ambiguous_count": {
+                "const": 0
+              },
+              "baseline_only_count": {
+                "const": 0
+              },
+              "candidate_only_count": {
+                "const": 0
+              },
+              "duplicate_count": {
+                "const": 0
+              },
+              "genuine_structural_drift_count": {
+                "const": 0
+              },
+              "mandatory_not_established_count": {
+                "const": 0
+              },
+              "unclassified_count": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "properties": {
     "candidate_id": {
       "const": "D33"

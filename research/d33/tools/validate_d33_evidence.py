@@ -96,17 +96,78 @@ def semantic_c5_reconstruction(record: dict) -> dict:
     }
 
 
+
+def semantic_c3_conservation(record: dict) -> dict:
+    """C3: authorised strict explicitisation requires typed dependency conservation."""
+    cls = record.get("classification")
+    conserved = record.get("typed_dependency_conserved", False)
+    if cls == "AUTHORISED_STRICT_EXPLICITISATION" and not conserved:
+        return {"invariant_id": "C3", "evidence_type": "D33_DEPENDENCY_CONSERVATION_RECORD", "semantic_status": "FAIL", "reason_code": "TYPED_DEPENDENCY_NOT_CONSERVED", "acceptance_eligible": False}
+    return {"invariant_id": "C3", "evidence_type": "D33_DEPENDENCY_CONSERVATION_RECORD", "semantic_status": "PASS", "reason_code": None, "acceptance_eligible": True}
+
+
+def semantic_c6_reproduction(record: dict) -> dict:
+    """C6: PASS requires all decisive counts zero."""
+    status = record.get("final_reproduction_status")
+    results = record.get("reproduced_results", {})
+    decisive = ["baseline_only_count", "candidate_only_count", "duplicate_count", "ambiguous_count", "genuine_structural_drift_count", "mandatory_not_established_count", "unclassified_count"]
+    if status == "PASS" and any(results.get(k, 0) != 0 for k in decisive):
+        return {"invariant_id": "C6", "evidence_type": "D33_REPRODUCTION_EVIDENCE", "semantic_status": "FAIL", "reason_code": "REPRODUCTION_DECISIVE_COUNT_NONZERO", "acceptance_eligible": False}
+    return {"invariant_id": "C6", "evidence_type": "D33_REPRODUCTION_EVIDENCE", "semantic_status": "PASS", "reason_code": None, "acceptance_eligible": True}
+
+
+def semantic_c7_provenance(record: dict) -> dict:
+    """C7: ACCEPTANCE_BEARING requires non-null remote_ref."""
+    disp = record.get("disposition")
+    ref = record.get("remote_ref")
+    if disp == "ACCEPTANCE_BEARING" and not ref:
+        return {"invariant_id": "C7", "evidence_type": "D33_PROVENANCE_LEDGER_RECORD", "semantic_status": "FAIL", "reason_code": "ACCEPTANCE_BEARING_MISSING_REMOTE_REF", "acceptance_eligible": False}
+    return {"invariant_id": "C7", "evidence_type": "D33_PROVENANCE_LEDGER_RECORD", "semantic_status": "PASS", "reason_code": None, "acceptance_eligible": True}
+
+
+def semantic_c8_acceptance(record: dict) -> dict:
+    """C8: classification A requires all criteria PASS."""
+    cls = record.get("classification")
+    criteria = record.get("criteria", {})
+    if cls == "A — D33 STRICT CANDIDATE ESTABLISHED":
+        for k, v in criteria.items():
+            if isinstance(v, dict) and v.get("disposition") != "PASS":
+                return {"invariant_id": "C8", "evidence_type": "D33_ACCEPTANCE_EVIDENCE", "semantic_status": "FAIL", "reason_code": "ACCEPTANCE_CRITERION_FAIL", "acceptance_eligible": False}
+    return {"invariant_id": "C8", "evidence_type": "D33_ACCEPTANCE_EVIDENCE", "semantic_status": "PASS", "reason_code": None, "acceptance_eligible": True}
+
+
+def semantic_c9_manifest(record: dict) -> dict:
+    """C9: complete=true requires non-empty artifacts."""
+    complete = record.get("complete", False)
+    artifacts = record.get("artifacts", [])
+    if complete and len(artifacts) == 0:
+        return {"invariant_id": "C9", "evidence_type": "D33_EVIDENCE_MANIFEST", "semantic_status": "FAIL", "reason_code": "COMPLETE_MANIFEST_EMPTY", "acceptance_eligible": False}
+    return {"invariant_id": "C9", "evidence_type": "D33_EVIDENCE_MANIFEST", "semantic_status": "PASS", "reason_code": None, "acceptance_eligible": True}
+
 def run_semantic_controls() -> dict:
-    """Run C2 and C5 semantic controls against frozen fixtures. Deterministic."""
+    """Run C2/C5 and C3/C6/C7/C8/C9 semantic controls. Deterministic."""
     results = []
-    c2_valid = json.loads((FIXTURE_DIR / "D33_AXIOM_FOOTPRINT_RECORD" / "valid.minimal.json").read_text())
-    results.append(semantic_c2_trust(c2_valid))
-    c2_invalid = json.loads((FIXTURE_DIR / "D33_AXIOM_FOOTPRINT_RECORD" / "invalid.control.json").read_text())
-    results.append(semantic_c2_trust(c2_invalid))
-    c5_valid = json.loads((FIXTURE_DIR / "D33_RECONSTRUCTION_EVIDENCE" / "valid.minimal.json").read_text())
-    results.append(semantic_c5_reconstruction(c5_valid))
-    c5_invalid = json.loads((FIXTURE_DIR / "D33_RECONSTRUCTION_EVIDENCE" / "invalid.control.json").read_text())
-    results.append(semantic_c5_reconstruction(c5_invalid))
+    # C2
+    results.append(semantic_c2_trust(json.loads((FIXTURE_DIR / "D33_AXIOM_FOOTPRINT_RECORD" / "valid.minimal.json").read_text())))
+    results.append(semantic_c2_trust(json.loads((FIXTURE_DIR / "D33_AXIOM_FOOTPRINT_RECORD" / "invalid.control.json").read_text())))
+    # C5
+    results.append(semantic_c5_reconstruction(json.loads((FIXTURE_DIR / "D33_RECONSTRUCTION_EVIDENCE" / "valid.minimal.json").read_text())))
+    results.append(semantic_c5_reconstruction(json.loads((FIXTURE_DIR / "D33_RECONSTRUCTION_EVIDENCE" / "invalid.control.json").read_text())))
+    # C3
+    results.append(semantic_c3_conservation(json.loads((FIXTURE_DIR / "D33_DEPENDENCY_CONSERVATION_RECORD" / "valid.minimal.json").read_text())))
+    results.append(semantic_c3_conservation(json.loads((FIXTURE_DIR / "D33_DEPENDENCY_CONSERVATION_RECORD" / "invalid.control.json").read_text())))
+    # C6
+    results.append(semantic_c6_reproduction(json.loads((FIXTURE_DIR / "D33_REPRODUCTION_EVIDENCE" / "valid.minimal.json").read_text())))
+    results.append(semantic_c6_reproduction(json.loads((FIXTURE_DIR / "D33_REPRODUCTION_EVIDENCE" / "invalid.control.json").read_text())))
+    # C7
+    results.append(semantic_c7_provenance(json.loads((FIXTURE_DIR / "D33_PROVENANCE_LEDGER_RECORD" / "valid.minimal.json").read_text())))
+    results.append(semantic_c7_provenance(json.loads((FIXTURE_DIR / "D33_PROVENANCE_LEDGER_RECORD" / "invalid.control.json").read_text())))
+    # C8
+    results.append(semantic_c8_acceptance(json.loads((FIXTURE_DIR / "D33_ACCEPTANCE_EVIDENCE" / "valid.minimal.json").read_text())))
+    results.append(semantic_c8_acceptance(json.loads((FIXTURE_DIR / "D33_ACCEPTANCE_EVIDENCE" / "invalid.control.json").read_text())))
+    # C9
+    results.append(semantic_c9_manifest(json.loads((FIXTURE_DIR / "D33_EVIDENCE_MANIFEST" / "valid.minimal.json").read_text())))
+    results.append(semantic_c9_manifest(json.loads((FIXTURE_DIR / "D33_EVIDENCE_MANIFEST" / "invalid.control.json").read_text())))
     return {"semantic_controls": results}
 
 

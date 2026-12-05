@@ -154,6 +154,143 @@
   "$id": "https://github.com/IndaHead/FDHT/raw/research/d33-durable-strict-candidate/research/d33/schemas/D33_ACCEPTANCE_EVIDENCE.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "A — D33 STRICT CANDIDATE ESTABLISHED"
+          }
+        },
+        "required": [
+          "classification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "properties": {
+              "baseline_immutability": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "build": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "declaration_conservation": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "deterministic_measurement": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "durability": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "exact_reconstruction": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "identity": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "independent_reproduction": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "instrument_immutability": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "negative_history_compliance": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "no_mandatory_unknowns": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "provenance_closure": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "reconstruction_build": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "structural_conservation": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "transformation_purity": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              },
+              "trust_conservation": {
+                "properties": {
+                  "disposition": {
+                    "const": "PASS"
+                  }
+                }
+              }
+            }
+          },
+          "promotion_authorised": {
+            "const": false
+          }
+        }
+      }
+    }
+  ],
   "properties": {
     "candidate_commit": {
       "$ref": "#/$defs/gitSha"

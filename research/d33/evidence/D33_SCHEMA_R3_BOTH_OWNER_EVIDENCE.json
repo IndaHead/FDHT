@@ -1,0 +1,54 @@
+{
+  "c1_c4_regression": "REJECTED",
+  "c2_c5_regression": "schema-valid + semantic FAIL",
+  "classification": "A — C3/C6/C7/C8/C9 BOTH-OWNER CLOSURE ESTABLISHED",
+  "controls_completed": [
+    "C3",
+    "C6",
+    "C7",
+    "C8",
+    "C9"
+  ],
+  "d32_reconstructed": false,
+  "d33_authorised": false,
+  "d33_constructed": false,
+  "deterministic": true,
+  "evidence_id": "D33-SCHEMA-R3",
+  "fdht_changed": false,
+  "input_mutation": false,
+  "lean_mathematics_changed": false,
+  "per_control": {
+    "C3": {
+      "reason": "TYPED_DEPENDENCY_NOT_CONSERVED",
+      "schema_negative": "REJECTED",
+      "semantic_negative": "FAIL"
+    },
+    "C6": {
+      "reason": "REPRODUCTION_DECISIVE_COUNT_NONZERO",
+      "schema_negative": "REJECTED",
+      "semantic_negative": "FAIL"
+    },
+    "C7": {
+      "reason": "ACCEPTANCE_BEARING_MISSING_REMOTE_REF",
+      "schema_negative": "REJECTED",
+      "semantic_negative": "FAIL"
+    },
+    "C8": {
+      "reason": "ACCEPTANCE_CRITERION_FAIL",
+      "schema_negative": "REJECTED",
+      "semantic_negative": "FAIL"
+    },
+    "C9": {
+      "reason": "COMPLETE_MANIFEST_EMPTY",
+      "schema_negative": "REJECTED",
+      "semantic_negative": "FAIL"
+    }
+  },
+  "promotion_authorised": false,
+  "schema": {
+    "name": "FDHT_D33_SCHEMA_R3_BOTH_OWNER_EVIDENCE",
+    "version": "1.0"
+  },
+  "starting_head": "eec8caf7d438cbdba5c4b85cef6592a2d65f2526",
+  "valid_fixture_regression": "17/17 PASS"
+}

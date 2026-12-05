@@ -154,6 +154,27 @@
   "$id": "https://github.com/IndaHead/FDHT/raw/research/d33-durable-strict-candidate/research/d33/schemas/D33_DEPENDENCY_CONSERVATION_RECORD.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "AUTHORISED_STRICT_EXPLICITISATION"
+          }
+        },
+        "required": [
+          "classification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "typed_dependency_conserved": {
+            "const": true
+          }
+        }
+      }
+    }
+  ],
   "properties": {
     "added_dependencies": {
       "items": {
