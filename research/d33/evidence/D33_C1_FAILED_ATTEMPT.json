@@ -1,0 +1,15 @@
+{
+  "classification": "F — D33 AMBIGUOUS OR NOT ESTABLISHED",
+  "d32_reconstructed": false,
+  "d33_constructed": false,
+  "dirty_worktree": "/tmp/FDHT_D33_CANDIDATE",
+  "dirty_worktree_head": "0211411fa1df5a798daa576136918372bed709f9",
+  "dirty_worktree_status": "DIRTY",
+  "evidence_id": "D33-C1-FAILED",
+  "note": "Dirty candidate is preserved as historical evidence only. It is NOT a construction input. Repaired bytes are NOT to be recovered from it.",
+  "schema": {
+    "name": "FDHT_D33_C1_FAILED_ATTEMPT",
+    "version": "1.0"
+  },
+  "source_commit": "5775d800c2acbaa32479b849337da40d0f767fe3"
+}
