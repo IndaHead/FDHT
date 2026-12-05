@@ -1,0 +1,20 @@
+{
+  "dependency_cycles": 0,
+  "diagnostic_coverage": 37,
+  "evidence_id": "D33-NF1-R0001-REPRO",
+  "execution_authority": false,
+  "frozen_unit_sha256": "a64af93979489655dc693177ec1da2a15764efed041b56fb6c4571ce72b338e7",
+  "omitted_diagnostics": 0,
+  "r1_r20_result": "PASS",
+  "repairs_executed": false,
+  "run1_run2_identity": true,
+  "run2_atomicity": "DECOMPOSABLE",
+  "run2_discovered_units": 5,
+  "run2_unit_sha256": "a64af93979489655dc693177ec1da2a15764efed041b56fb6c4571ce72b338e7",
+  "schema": {
+    "name": "FDHT_D33_NF1_R0001_REPRODUCTION_EVIDENCE",
+    "version": "1.0"
+  },
+  "source_decomposition_commit": "a56ed00822f9114b47bb39dcc0d331deaf4a8d2f",
+  "source_mutated": false
+}
