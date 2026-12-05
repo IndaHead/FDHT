@@ -1,0 +1,61 @@
+{
+  "acceptance_ruler": "FROZEN_CONJUNCTIVE",
+  "authorised_transformation_class": "STRICT_EXPLICITISATION",
+  "baseline": {
+    "commit": "0211411fa1df5a798daa576136918372bed709f9",
+    "manifest_sha256": "4ae14d7861e092874058b97cacde7242eaf576502758ba2824df1e1dc7fd57ac",
+    "module_count": 49
+  },
+  "checkpoint_sequence": [
+    "CP0",
+    "CP1",
+    "CP2",
+    "CP3",
+    "CPn",
+    "CPn+1",
+    "CPn+2",
+    "CPn+3",
+    "CPn+4",
+    "CPn+5",
+    "CPn+6",
+    "CPn+7",
+    "CPn+8",
+    "CPn+9",
+    "CPn+10",
+    "CPn+11"
+  ],
+  "contract_id": "D33-C1",
+  "forbidden": [
+    "NEW_THEOREM",
+    "THEOREM_STATEMENT_CHANGE",
+    "DEFINITION_SEMANTIC_CHANGE",
+    "NEW_AXIOM",
+    "FOUNDATIONAL_ABSTRACTION",
+    "DEPENDENCY_SUBSTITUTION",
+    "UNRELATED_CLEANUP",
+    "OPTIMISATION_REFACTOR",
+    "GOALPOST_MOVEMENT"
+  ],
+  "instruments": {
+    "schema_count": 18,
+    "validator_sha256": "34a8689f9d7a011b3a695bc8a1347f3e7f9236ae34e4e6fd2162bfe79bae3d3f"
+  },
+  "promotion_authorised": false,
+  "reconstruction_obligation": "REMOTE_ONLY",
+  "schema": {
+    "name": "FDHT_D33_CONSTRUCTION_CONTRACT",
+    "version": "1.0"
+  },
+  "stop_conditions": [
+    "identity_mismatch",
+    "durability_failure",
+    "scope_escape",
+    "genuine_structural_drift",
+    "trust_footprint_expansion",
+    "unexplained_build_failure",
+    "mandatory_NOT_ESTABLISHED",
+    "instrument_failure",
+    "baseline_mutation",
+    "reconstruction_failure"
+  ]
+}
