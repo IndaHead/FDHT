@@ -1,0 +1,152 @@
+{
+  "$id": "https://fdht.local/schemas/D33_CP3_MAPPING_MANIFEST.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "d33_constructed": {
+          "const": false
+        },
+        "repair_execution_authorised": {
+          "const": false
+        },
+        "repairs_executed": {
+          "const": false
+        }
+      },
+      "required": [
+        "repairs_executed",
+        "repair_execution_authorised",
+        "d33_constructed"
+      ],
+      "type": "object"
+    },
+    "coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "coverage_complete": {
+          "type": "boolean"
+        },
+        "mapped_frontier_records": {
+          "type": "integer"
+        },
+        "multiply_unjustified_records": {
+          "type": "integer"
+        },
+        "unmapped_frontier_records": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mapped_frontier_records",
+        "unmapped_frontier_records",
+        "multiply_unjustified_records",
+        "coverage_complete"
+      ],
+      "type": "object"
+    },
+    "evidence_id": {
+      "const": "D33-CP3"
+    },
+    "mapping_records": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "type": "integer"
+        },
+        "ambiguous": {
+          "type": "integer"
+        },
+        "expected": {
+          "const": 670
+        },
+        "mapped_unique": {
+          "type": "integer"
+        },
+        "not_established": {
+          "type": "integer"
+        },
+        "out_of_scope": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expected",
+        "actual",
+        "mapped_unique",
+        "ambiguous",
+        "out_of_scope",
+        "not_established"
+      ],
+      "type": "object"
+    },
+    "repair_units": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "dependency_cycles": {
+          "type": "integer"
+        },
+        "duplicate_canonical_identities": {
+          "type": "integer"
+        },
+        "duplicate_ids": {
+          "type": "integer"
+        },
+        "orphan_units": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "count",
+        "duplicate_ids",
+        "duplicate_canonical_identities",
+        "orphan_units",
+        "dependency_cycles"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source_frontier": {
+      "additionalProperties": false,
+      "properties": {
+        "location_count": {
+          "const": 335
+        },
+        "record_count": {
+          "const": 670
+        },
+        "sha256": {
+          "const": "c9953984b3e44c8cda0f20ef1b4e7d1f08239c74f46af505bbd4f120b912e0df"
+        },
+        "store_count": {
+          "const": 335
+        }
+      },
+      "required": [
+        "sha256",
+        "record_count",
+        "store_count",
+        "location_count"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "source_frontier",
+    "mapping_records",
+    "repair_units",
+    "coverage",
+    "authority"
+  ],
+  "title": "D33_CP3_MAPPING_MANIFEST",
+  "type": "object"
+}

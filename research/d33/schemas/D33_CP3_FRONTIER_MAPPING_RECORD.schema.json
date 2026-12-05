@@ -1,0 +1,186 @@
+{
+  "$id": "https://fdht.local/schemas/D33_CP3_FRONTIER_MAPPING_RECORD.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mapping": {
+            "properties": {
+              "status": {
+                "const": "MAPPED_UNIQUE"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mapping": {
+            "properties": {
+              "prospective_repair_unit_ids": {
+                "minItems": 1
+              },
+              "transformation_class": {
+                "const": "STRICT_EXPLICITISATION"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mapping": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "AMBIGUOUS",
+                  "OUT_OF_SCOPE",
+                  "NOT_ESTABLISHED"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mapping": {
+            "properties": {
+              "prospective_repair_unit_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_digest": {
+          "type": "string"
+        },
+        "class": {
+          "const": "UNKNOWN_IDENTIFIER"
+        },
+        "identifier": {
+          "enum": [
+            "Store",
+            "Location"
+          ]
+        }
+      },
+      "required": [
+        "class",
+        "identifier",
+        "canonical_digest"
+      ],
+      "type": "object"
+    },
+    "frontier_record_id": {
+      "maximum": 670,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "frontier_sha256": {
+      "const": "c9953984b3e44c8cda0f20ef1b4e7d1f08239c74f46af505bbd4f120b912e0df"
+    },
+    "mapping": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "prospective_repair_unit_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "MAPPED_UNIQUE",
+            "AMBIGUOUS",
+            "OUT_OF_SCOPE",
+            "NOT_ESTABLISHED"
+          ]
+        },
+        "transformation_class": {
+          "enum": [
+            "STRICT_EXPLICITISATION",
+            "NONE"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "transformation_class",
+        "prospective_repair_unit_ids",
+        "rationale",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "repair_authority": {
+      "const": false
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "type": "integer"
+        },
+        "declaration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "line": {
+          "type": "integer"
+        },
+        "module": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "module",
+        "path",
+        "line",
+        "column"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "frontier_record_id",
+    "frontier_sha256",
+    "diagnostic",
+    "source",
+    "mapping",
+    "repair_authority"
+  ],
+  "title": "D33_CP3_FRONTIER_MAPPING_RECORD",
+  "type": "object"
+}

@@ -1,0 +1,132 @@
+{
+  "$id": "https://fdht.local/schemas/D33_CP3_REPAIR_UNIT_RECORD.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "discharges_frontier_records": {
+      "items": {
+        "maximum": 670,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "expected_conservation": {
+      "additionalProperties": false,
+      "properties": {
+        "axiom_footprint": {
+          "const": true
+        },
+        "declaration_identity": {
+          "const": true
+        },
+        "structural_type": {
+          "const": true
+        },
+        "typed_dependencies": {
+          "const": true
+        }
+      },
+      "required": [
+        "declaration_identity",
+        "typed_dependencies",
+        "structural_type",
+        "axiom_footprint"
+      ],
+      "type": "object"
+    },
+    "operation": {
+      "enum": [
+        "ADD_EXPLICIT_UNIVERSE_DECLARATION",
+        "ADD_EXPLICIT_BINDER",
+        "QUALIFY_EXISTING_NAME",
+        "AUTHORISED_REPRESENTATIONAL_EXPLICITISATION"
+      ]
+    },
+    "predecessor_required": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repair_authority": {
+      "const": false
+    },
+    "repair_id": {
+      "pattern": "^D33-R[0-9]{4}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "module": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "module",
+        "path"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "const": "AUTHORISED_NOT_EXECUTED"
+    },
+    "target": {
+      "additionalProperties": false,
+      "properties": {
+        "identifier": {
+          "enum": [
+            "Store",
+            "Location",
+            "Store_Location_PAIR"
+          ]
+        },
+        "prospective_location": {
+          "type": "string"
+        },
+        "scope_identity": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope_identity",
+        "prospective_location",
+        "identifier"
+      ],
+      "type": "object"
+    },
+    "transformation_class": {
+      "const": "STRICT_EXPLICITISATION"
+    }
+  },
+  "required": [
+    "schema_version",
+    "repair_id",
+    "transformation_class",
+    "operation",
+    "source",
+    "target",
+    "discharges_frontier_records",
+    "predecessor_required",
+    "expected_conservation",
+    "status",
+    "repair_authority"
+  ],
+  "title": "D33_CP3_REPAIR_UNIT_RECORD",
+  "type": "object"
+}

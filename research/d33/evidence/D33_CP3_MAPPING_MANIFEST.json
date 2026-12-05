@@ -1,0 +1,36 @@
+{
+  "authority": {
+    "d33_constructed": false,
+    "repair_execution_authorised": false,
+    "repairs_executed": false
+  },
+  "coverage": {
+    "coverage_complete": true,
+    "mapped_frontier_records": 670,
+    "multiply_unjustified_records": 0,
+    "unmapped_frontier_records": 0
+  },
+  "evidence_id": "D33-CP3",
+  "mapping_records": {
+    "actual": 670,
+    "ambiguous": 0,
+    "expected": 670,
+    "mapped_unique": 670,
+    "not_established": 0,
+    "out_of_scope": 0
+  },
+  "repair_units": {
+    "count": 1,
+    "dependency_cycles": 0,
+    "duplicate_canonical_identities": 0,
+    "duplicate_ids": 0,
+    "orphan_units": 0
+  },
+  "schema_version": "1.0",
+  "source_frontier": {
+    "location_count": 335,
+    "record_count": 670,
+    "sha256": "c9953984b3e44c8cda0f20ef1b4e7d1f08239c74f46af505bbd4f120b912e0df",
+    "store_count": 335
+  }
+}
