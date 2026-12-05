@@ -1,0 +1,48 @@
+{
+  "c1_regression_status": "REJECTED",
+  "c2": {
+    "input_mutated": false,
+    "invalid_schema_status": "PASS",
+    "invalid_semantic_status": "FAIL",
+    "semantic_reason_code": "TRUST_SORRY_AXIOM_PRESENT",
+    "valid_schema_status": "PASS",
+    "valid_semantic_status": "PASS"
+  },
+  "c4_regression_status": "REJECTED",
+  "c5": {
+    "input_mutated": false,
+    "invalid_schema_status": "PASS",
+    "invalid_semantic_status": "FAIL",
+    "mismatched_fields": [
+      "tree_digest"
+    ],
+    "semantic_reason_code": "EXACT_RECONSTRUCTION_IDENTITY_MISMATCH",
+    "valid_schema_status": "PASS",
+    "valid_semantic_status": "PASS"
+  },
+  "classification": "A — C2/C5 SEMANTIC-VALIDATOR REPAIR ESTABLISHED",
+  "d32_reconstructed": false,
+  "d33_authorised": false,
+  "d33_constructed": false,
+  "deterministic_output_match": true,
+  "deterministic_output_sha256": "108dade7ab879dc3f72356c998acdb4ab69f446d95ad40292f3affdf2a288f88",
+  "deterministic_run_count": 3,
+  "evidence_id": "D33-SCHEMA-R2",
+  "fdht_changed": false,
+  "frozen_schema_count": 18,
+  "frozen_schemas_modified": false,
+  "input_mutation_detected": false,
+  "lean_mathematics_changed": false,
+  "owner_matrix_source_commit": "17edd5e83c445f6d0b6d2dadee598193c9e8671a",
+  "promotion_authorised": false,
+  "r1_source_commit": "cfed59267150d3ae137c234566d0f4f339b27268",
+  "schema": {
+    "name": "FDHT_D33_SCHEMA_R2_SEMANTIC_VALIDATOR_EVIDENCE",
+    "version": "1.0"
+  },
+  "starting_head": "cfed59267150d3ae137c234566d0f4f339b27268",
+  "valid_fixture_regression_pass_count": 17,
+  "valid_fixture_regression_total": 17,
+  "validator_post_repair_sha256": "2827c7f7c26a4729cab08c395d8d7d5d7b2f4813584f1cc32a7d113e9a250872",
+  "validator_pre_repair_sha256": "8ac1d70449f25cbc58d6cd698ecfe1db9a7e8c60ef3a17f29660ec63a0179f04"
+}
