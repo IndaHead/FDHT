@@ -1,0 +1,40 @@
+{
+  "a_to_b_rewrite_authority": false,
+  "admissible_set": "{FORM A}",
+  "antecedent_commit": "8e03f12815a2ef9a1890c81fde4d8d6ab3651556",
+  "antecedent_form": "FORM A (Type w / Type x) in fdht/FDHT_Audit_ArbitraryCollision.lean",
+  "classification": "A \u2014 A\u2192B REWRITE NOT AUTHORISED; FORM A IS UNIQUE BOUNDED CONTINUATION",
+  "contract_silence": "SILENT_UNDEFINED on general preservation-by-default",
+  "d33_contract": {
+    "authorised_transformation_class": "STRICT_EXPLICITISATION",
+    "forbidden_includes": "UNRELATED_CLEANUP / OPTIMISATION_REFACTOR"
+  },
+  "d33_established": false,
+  "e0001_authority": {
+    "classification": "CANONICAL_FORM_NOT_ESTABLISHED",
+    "execution_authority": false,
+    "patch_applied": false,
+    "patch_generated": false
+  },
+  "evidence_id": "SRC-AUTH-01",
+  "form_b_legal_entry": "B_AUTHORITY_NOT_ESTABLISHED",
+  "instruments_mutated": false,
+  "original_evidence_mutated": false,
+  "peer_status": "PEER_STATUS_REFUTED",
+  "preservation_authority_explicit": false,
+  "preservation_by_default": "DERIVED_FROM_BOUNDED_MUTABLE_SURFACE",
+  "promotion_authorised": false,
+  "r0001_authority": {
+    "d33_constructed": false,
+    "downstream_repairs_authorised": false,
+    "execution_authorised": true,
+    "operation": "ADD_EXPLICIT_BINDER"
+  },
+  "schema": {
+    "name": "FDHT_SRC_AUTH_01",
+    "version": "1.0"
+  },
+  "source_head": "ddcf8610b90e4fe3f863fa924077504ebe2ce468",
+  "source_mutated": false,
+  "src_suff_01_impact": "VALID_BUT_NOT_DECISIVE_FOR_ACTUAL_CONSUMER"
+}
