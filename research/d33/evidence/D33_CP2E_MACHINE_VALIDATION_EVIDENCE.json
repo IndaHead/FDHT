@@ -1,0 +1,41 @@
+{
+  "b0_modified": false,
+  "classification": "A — D33 CP2 MACHINE EVIDENCE AND FRESH RECOVERY ESTABLISHED",
+  "cp2_fully_sealed": true,
+  "cp2_structural_evidence_validation_closed": true,
+  "cp2_structural_fresh_recovery_closed": true,
+  "cp2d_artefacts": {
+    "D33_CP2D_STRUCTURAL_BASELINE_EVIDENCE": {
+      "schema_mapping": "NON_ACCEPTANCE_BEARING_AUDIT_ARTEFACT",
+      "sha256": "83dda9f202f0da23f7c2ece87746c8442a14e233ab4b6788c2f97593d3edd446"
+    },
+    "D33_CP2D_STRUCTURAL_BASELINE_SUMMARY": {
+      "schema_mapping": "NON_ACCEPTANCE_BEARING_AUDIT_ARTEFACT",
+      "sha256": "352fa86cbf8afaeb58f29f1751a61ec3778ffebfdadfaf7833080cf9f6f0ef62"
+    }
+  },
+  "cp3_authorised": true,
+  "cp3_mapping_performed": false,
+  "d32_reconstructed": false,
+  "d33_constructed": false,
+  "evidence_id": "D33-CP2E",
+  "fresh_artefact_identity": true,
+  "fresh_clone_clean": true,
+  "fresh_clone_path": "/tmp/FDHT_CP2E_FRESH",
+  "fresh_recovered_head": "b2427fc5f19ec0c8500b5983865f99c7a1506ce6",
+  "input_mutation": false,
+  "instruments_modified": false,
+  "mandatory_unresolved": 0,
+  "promotion_authorised": false,
+  "repairs_authorised": false,
+  "repairs_executed": false,
+  "schema": {
+    "name": "FDHT_D33_CP2E_MACHINE_VALIDATION_EVIDENCE",
+    "version": "1.0"
+  },
+  "schema_validation": "NON_ACCEPTANCE_BEARING",
+  "schemas_modified": false,
+  "semantic_validation": "PASS",
+  "source_cp2d_commit": "b2427fc5f19ec0c8500b5983865f99c7a1506ce6",
+  "validator_modified": false
+}
