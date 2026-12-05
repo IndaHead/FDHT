@@ -1,0 +1,30 @@
+{
+  "atomic_distinctions": [
+    "operation_authority (R0001 ADD_EXPLICIT_BINDER authorised)",
+    "downstream_repair_authority (explicitly false for R0001)",
+    "transformation_class_authority (STRICT_EXPLICITISATION authorised; unrelated cleanup/refactor forbidden)",
+    "execution_authority (false for E0001)",
+    "observational_authority (E0001 observational only)",
+    "promotion_authority (false throughout)"
+  ],
+  "auth_erase_reopening_criterion": "Reopen only if authority semantics can express both (same proposal + \u03930 \u2192 unauthorised) and (same proposal + \u03931 \u2192 authorised) without altering source, provenance, elaboration or proposal.",
+  "auth_erase_reopening_status": "BLOCKED",
+  "authority_side_channel_status": "CANDIDATE_BLOCKED \u2014 no independently varying positive authority witness available",
+  "classification": "B \u2014 AUTHORITY DISTINCTIONS PARTIALLY RECOVERED; POSITIVE REWRITE SEMANTICS REMAIN OPEN",
+  "d33_established": false,
+  "evidence_id": "AUTH-SEM-01",
+  "existing_context_adequacy": "PARTIALLY_SUFFICIENT \u2014 records historical negative boundaries; cannot express positive rewrite authority without new semantics",
+  "positive_rewrite_authority_expressible": false,
+  "prior_files_mutated": false,
+  "promotion_authorised": false,
+  "provenance_side_channel_status": "ESTABLISHED_BOUNDED",
+  "reason": "Contracts establish absence of A\u2192B authority. They do not define the evidence that would suffice to authorise a representation rewrite.",
+  "relational_hypothesis": "SUPPORTED_BOUNDED \u2014 authority attaches to evidence + proposed transition, not to source state intrinsically",
+  "schema": {
+    "name": "FDHT_AUTH_SEM_01",
+    "version": "1.0"
+  },
+  "source_head": "3519645eea13da1a52084f167de6a57a88c09f46",
+  "toolchain": "Lean 4.35.0",
+  "two_side_channel_disposition": "NOT_ESTABLISHED"
+}
