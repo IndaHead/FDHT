@@ -1,0 +1,263 @@
+{
+  "$defs": {
+    "artifactIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/repoPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "type": "object"
+    },
+    "branchName": {
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "classification": {
+      "enum": [
+        "IDENTICAL",
+        "REPRESENTATIONAL_ONLY",
+        "AUTHORISED_STRICT_EXPLICITISATION",
+        "GENUINE_STRUCTURAL_DRIFT",
+        "NOT_ESTABLISHED"
+      ],
+      "type": "string"
+    },
+    "commandEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "stderr_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stdout_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_directory": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "required": [
+        "command",
+        "working_directory",
+        "exit_code"
+      ],
+      "type": "object"
+    },
+    "criterionDisposition": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_ESTABLISHED",
+        "NOT_APPLICABLE"
+      ],
+      "type": "string"
+    },
+    "gitSha": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "nonEmptyString": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "provenanceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_path": {
+          "$ref": "#/$defs/repoPath"
+        },
+        "artifact_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "record_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "artifact_path",
+        "artifact_sha256"
+      ],
+      "type": "object"
+    },
+    "remoteRef": {
+      "pattern": "^refs/heads/[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "repoPath": {
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$",
+      "type": "string"
+    },
+    "schemaHeader": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://github.com/IndaHead/FDHT/raw/research/d33-durable-strict-candidate/research/d33/schemas/D33_EVIDENCE_MANIFEST.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptance_role": {
+            "enum": [
+              "CONTRACT",
+              "IDENTITY",
+              "TRANSFORMATION",
+              "SOURCE",
+              "BUILD",
+              "DECLARATION",
+              "STRUCTURAL",
+              "TRUST",
+              "DEPENDENCY",
+              "DRIFT",
+              "DURABILITY",
+              "RECONSTRUCTION",
+              "REPRODUCTION",
+              "PROVENANCE",
+              "ACCEPTANCE",
+              "CHECKSUM"
+            ]
+          },
+          "media_type": {
+            "enum": [
+              "application/json",
+              "application/jsonl",
+              "text/plain"
+            ]
+          },
+          "path": {
+            "$ref": "#/$defs/repoPath"
+          },
+          "record_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "schema_path": {
+            "$ref": "#/$defs/repoPath"
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "schema_path",
+          "media_type",
+          "sha256",
+          "size_bytes",
+          "record_count",
+          "acceptance_role",
+          "required"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "candidate_commit": {
+      "$ref": "#/$defs/gitSha"
+    },
+    "candidate_id": {
+      "const": "D33"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "contract_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "evidence_id": {
+      "const": "D33-EVIDENCE-MANIFEST"
+    },
+    "manifest_generation_tool": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "schema": {
+      "$ref": "#/$defs/schemaHeader"
+    },
+    "total_artifacts": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema",
+    "evidence_id",
+    "candidate_id",
+    "candidate_commit",
+    "contract_sha256",
+    "artifacts",
+    "total_artifacts",
+    "complete",
+    "manifest_generation_tool"
+  ],
+  "title": "FDHT D33 Evidence Manifest",
+  "type": "object"
+}

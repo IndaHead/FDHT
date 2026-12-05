@@ -1,0 +1,251 @@
+{
+  "$defs": {
+    "artifactIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/repoPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "type": "object"
+    },
+    "branchName": {
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "classification": {
+      "enum": [
+        "IDENTICAL",
+        "REPRESENTATIONAL_ONLY",
+        "AUTHORISED_STRICT_EXPLICITISATION",
+        "GENUINE_STRUCTURAL_DRIFT",
+        "NOT_ESTABLISHED"
+      ],
+      "type": "string"
+    },
+    "commandEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "stderr_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stdout_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_directory": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "required": [
+        "command",
+        "working_directory",
+        "exit_code"
+      ],
+      "type": "object"
+    },
+    "criterionDisposition": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_ESTABLISHED",
+        "NOT_APPLICABLE"
+      ],
+      "type": "string"
+    },
+    "gitSha": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "nonEmptyString": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "provenanceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_path": {
+          "$ref": "#/$defs/repoPath"
+        },
+        "artifact_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "record_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "artifact_path",
+        "artifact_sha256"
+      ],
+      "type": "object"
+    },
+    "remoteRef": {
+      "pattern": "^refs/heads/[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "repoPath": {
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$",
+      "type": "string"
+    },
+    "schemaHeader": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://github.com/IndaHead/FDHT/raw/research/d33-durable-strict-candidate/research/d33/schemas/D33_DECLARATION_INVENTORY_RECORD.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ambiguous": {
+      "type": "boolean"
+    },
+    "baseline_digest": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "baseline_present": {
+      "type": "boolean"
+    },
+    "candidate_digest": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "candidate_present": {
+      "type": "boolean"
+    },
+    "category": {
+      "enum": [
+        "AXIOM",
+        "DEFINITION",
+        "THEOREM",
+        "OPAQUE",
+        "ABBREV",
+        "INDUCTIVE",
+        "CONSTRUCTOR",
+        "RECURSOR",
+        "OTHER"
+      ]
+    },
+    "declaration_name": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "disposition": {
+      "enum": [
+        "COMMON",
+        "BASELINE_ONLY",
+        "CANDIDATE_ONLY",
+        "DUPLICATE",
+        "AMBIGUOUS"
+      ]
+    },
+    "duplicate_count_baseline": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "duplicate_count_candidate": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "module": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "owner": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "record_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "schema_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "module",
+    "declaration_name",
+    "owner",
+    "category",
+    "baseline_present",
+    "candidate_present",
+    "baseline_digest",
+    "candidate_digest",
+    "duplicate_count_baseline",
+    "duplicate_count_candidate",
+    "ambiguous",
+    "disposition"
+  ],
+  "title": "FDHT D33 Declaration Inventory Record",
+  "type": "object"
+}
