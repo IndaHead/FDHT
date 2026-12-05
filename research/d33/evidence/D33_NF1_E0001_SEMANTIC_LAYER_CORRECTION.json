@@ -1,0 +1,25 @@
+{
+  "authoritative_identity": "Type w elaborates to Sort (w + 1) = Sort (Level.succ w)",
+  "classification": "PREVIOUS RELATION COMPARED DIFFERENT SEMANTIC LAYERS",
+  "corrected_direct_parameter_relation": "u = w ; v = x",
+  "d33_established": false,
+  "evidence_id": "D33-NF1-E0001-LAYER-CORRECTION",
+  "execution_authority": false,
+  "first_collapse_point": "OPEN / NOT ESTABLISHED \u2014 exact inference step in POLY pipeline not recovered",
+  "form_a_sort_levels": "Store : Sort (w + 1) ; Location : Sort (x + 1)",
+  "form_b_under_h1": "Store : Sort (Level.succ w) = Sort (w + 1) ; Location : Sort (x + 1)",
+  "form_b_under_h2": "Store : Sort (w + 2) ; Location : Sort (x + 2)",
+  "historical_relation": "u = Level.succ w ; v = Level.succ x",
+  "note": "Append-only correction. Original artefacts unchanged. This record does not select a canonical form or authorise any patch.",
+  "original_e0001_sha256": "d529f04fb5d6d31c7905a2addae9b2f68dba26c73382729ca4ad5d1d452e0345",
+  "original_evidence_preserved": true,
+  "original_poly_sha256": "aa26ab3a25fc6779eee90dd04881e725f5ea55344576485dee2266babff89e3c",
+  "patch_generated": false,
+  "promotion_authorised": false,
+  "schema": {
+    "name": "FDHT_D33_NF1_E0001_SEMANTIC_LAYER_CORRECTION",
+    "version": "1.0"
+  },
+  "source_head": "b712f5b114f79664af749e58496f7b3e0a1507c9",
+  "source_mutated": false
+}
