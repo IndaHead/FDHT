@@ -1,0 +1,40 @@
+{
+  "b0_changed": false,
+  "classification": "A — LEAN maxErrors OPTION TRANSPORT ESTABLISHED",
+  "configured_high_maxErrors": 10000,
+  "cp3_mapping_performed": false,
+  "d33_constructed": false,
+  "default": {
+    "invocation": "lean probe.lean",
+    "limit_value": 100,
+    "max_errors_limit_observed": true,
+    "substantive_error_count": 100
+  },
+  "established_mechanism": "CLI",
+  "evidence_id": "D33-LEANOPT-01",
+  "exact_high_invocation": "lean -DmaxErrors=10000 probe.lean",
+  "fdht_source_changed": false,
+  "fixture": {
+    "intended_error_count": 150,
+    "path": "/tmp/leanopt_probe/probe.lean",
+    "sha256": "f3672a44881d0c48e81964066d481b24e07e9065dfe161a908030a9e50cd1afb"
+  },
+  "high_run_1_sha256": "cb02d36b5f0d6ed3afcbf4c2d8758db3b21c34eb02ba1e868613bde2122622f8",
+  "high_run_2_sha256": "cb02d36b5f0d6ed3afcbf4c2d8758db3b21c34eb02ba1e868613bde2122622f8",
+  "high_run_deterministic": true,
+  "high_run_max_errors_limit_observed": false,
+  "high_run_substantive_count": 150,
+  "low_control_configured_value": 10,
+  "low_control_observed_limit": 10,
+  "schema": {
+    "name": "FDHT_D33_LEANOPT_01_MAXERRORS_TRANSPORT",
+    "version": "1.0"
+  },
+  "toolchain": {
+    "lake_version": "5.0.0-src+eb6cafb",
+    "lean_path": "/root/.elan/bin/lean",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "lean_toolchain_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lean_version": "4.35.0"
+  }
+}
