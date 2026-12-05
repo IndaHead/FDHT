@@ -467,8 +467,8 @@ theorem observational_equivalence_not_future_safe :
 end FutureContextCountermodel
 
 universe w x
-variable {Store : Type w}
-variable {Location : Type x}
+variable {Store : Sort (w + 1)}
+variable {Location : Sort (x + 1)}
 
 namespace KernelExprContext
 

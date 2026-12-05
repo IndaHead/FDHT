@@ -1,0 +1,37 @@
+{
+  "c1_c2_c4_c7": "NOT_ESTABLISHED \u2014 full structural extractor not run; scoped module elaborates",
+  "c3_universe": "PASS \u2014 surface is exactly FORM B with Sort (w + 1) / Sort (x + 1)",
+  "c5_trust": "NOT_ESTABLISHED \u2014 axiom extractor not run",
+  "c6_full_build": "FAIL \u2014 pre-existing NF1 failures in FDHTThreadCore, ThreadTripleWitness, ThreadQuadWitness, Clean, FDHTTrajectoryAPI",
+  "c6_scoped_module": "PASS \u2014 lean fdht/FDHT_Audit_ArbitraryCollision.lean EXIT 0",
+  "c8_provenance": "NOT_ESTABLISHED \u2014 no new derivation edge recorded yet",
+  "classification": "C \u2014 \u03c4AB TREATMENT FAILED C6 (FULL BUILD); SCOPED MODULE ELABORATES",
+  "d33_established": false,
+  "downstream_repair_authorised": false,
+  "evidence_id": "E0001-POS-REWRITE-02-PHASE2",
+  "execution_count": 1,
+  "historical_gamma0_unchanged": true,
+  "notes": [
+    "Full lake build failures are pre-existing NF1 frontier from R0001, not introduced by \u03c4AB.",
+    "Treated module FDHT_Audit_ArbitraryCollision elaborates successfully in isolation.",
+    "No repair attempted.",
+    "Historical \u0393\u2080 unchanged.",
+    "R0001 non-transfer preserved."
+  ],
+  "patch_scope": "PASS \u2014 only two authorised replacements at lines 469-471",
+  "patch_sha256": "c2f3976ecb9bd9f9f493944de2c329cd171494a0d3cf67e46c68eb102385f2ea",
+  "patch_touched_files": 1,
+  "phase1_contract_sha256": "3bd7b9440b48dda6c637091db47c03dccf64147a069847fecffc1a35560925d3",
+  "promotion_authorised": false,
+  "r0001_non_transfer": true,
+  "repair_attempted": false,
+  "rerun_attempted": false,
+  "schema": {
+    "name": "FDHT_E0001_POS_REWRITE_02_PHASE2",
+    "version": "1.0"
+  },
+  "source_head_before": "d5083578d53d5efc30e2f77d9a8b434a6983dbd2",
+  "target_file_sha256_after": "35d935dd0c97668a6646b90c051215487d969a6c4f2105583052b28daff643c4",
+  "target_file_sha256_before": "32a98d725988e2886fdc740a0a177c33ae728c6874e7d9ff04a2972e9c865599",
+  "toolchain": "Lean 4.35.0"
+}
