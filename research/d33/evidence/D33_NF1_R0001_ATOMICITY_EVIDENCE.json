@@ -1,0 +1,17 @@
+{
+  "atomicity_classification": "DECOMPOSABLE",
+  "coverage_complete": true,
+  "d33_established": false,
+  "dependency_cycles": 0,
+  "diagnostics_inspected": 37,
+  "evidence_id": "D33-NF1-R0001-DECOMP",
+  "execution_authority": false,
+  "execution_units": 5,
+  "prospective_unit": "D33-NF1-R0001",
+  "rationale": "Five modules have independent Store/Location variable declarations with different universe levels. Each module requires independent scope propagation.",
+  "repairs_executed": false,
+  "schema": {
+    "name": "FDHT_D33_NF1_R0001_ATOMICITY_EVIDENCE",
+    "version": "1.0"
+  }
+}
