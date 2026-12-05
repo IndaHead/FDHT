@@ -1,0 +1,190 @@
+{
+  "contract": "PHASE-2R-C8",
+  "classification": "A — C8 APPEND-ONLY PROVENANCE PASS; PHASE-2R ALL MANDATORY CONSUMERS CLOSED",
+  "record_type": "APPEND_ONLY_PROVENANCE",
+  "append_only": true,
+  "prior_evidence_mutated": false,
+
+  "nodes": {
+    "B0_FORM_A": {
+      "commit": "d5083578d53d5efc30e2f77d9a8b434a6983dbd2",
+      "representation": "FORM_A",
+      "target_file": "fdht/FDHT_Audit_ArbitraryCollision.lean",
+      "target_sha256": "32a98d725988e2886fdc740a0a177c33ae728c6874e7d9ff04a2972e9c865599",
+      "source_spelling": "universe w x\nvariable {Store : Type w}\nvariable {Location : Type x}",
+      "occurrence_identity": "HISTORICAL_FORM_A_AT_B0",
+      "provenance": "R0001_AUTHORISED_PATCH",
+      "authority_level": "HISTORICAL"
+    },
+    "GAMMA1_AUTHORITY_CONTRACT": {
+      "commit": "d5083578d53d5efc30e2f77d9a8b434a6983dbd2",
+      "evidence_path": "research/d33/evidence/E0001_POS_REWRITE_02.json",
+      "evidence_sha256": "3bd7b9440b48dda6c637091db47c03dccf64147a069847fecffc1a35560925d3",
+      "class": "PROSPECTIVE_EXPERIMENTAL_AUTHORITY",
+      "execution_authorised": true,
+      "downstream_authorised": false,
+      "promotion_authorised": false,
+      "d33_authorised": false,
+      "authority_level": "PROSPECTIVE"
+    },
+    "TAUAB_EXECUTION": {
+      "operation": "FORM_A_TO_FORM_B_REPRESENTATION_REWRITE",
+      "patch_sha256": "c2f3976ecb9bd9f9f493944de2c329cd171494a0d3cf67e46c68eb102385f2ea",
+      "execution_count": 1,
+      "treatment_commit": "5bd6b7d28ae2a5aeafb1a389f296a16a0064a1f8",
+      "treatment_evidence": "research/d33/evidence/E0001_POS_REWRITE_02_PHASE2.json",
+      "treatment_evidence_sha256": "f05fc2a6869bc5422fe04fa219ad96119585e1b4fcd065f94bb8a248e5b17d6f",
+      "authority_level": "PROSPECTIVE_EXPERIMENTAL"
+    },
+    "B1_EXPERIMENTAL_FORM_B": {
+      "commit": "5bd6b7d28ae2a5aeafb1a389f296a16a0064a1f8",
+      "representation": "FORM_B",
+      "target_file": "fdht/FDHT_Audit_ArbitraryCollision.lean",
+      "target_sha256": "35d935dd0c97668a6646b90c051215487d969a6c4f2105583052b28daff643c4",
+      "source_spelling": "universe w x\nvariable {Store : Sort (w + 1)}\nvariable {Location : Sort (x + 1)}",
+      "occurrence_identity": "EXPERIMENTAL_FORM_B_AT_B1",
+      "provenance": "TAUAB_ONE_SHOT_TREATMENT",
+      "authority_level": "EXPERIMENTAL"
+    }
+  },
+
+  "edges": [
+    {
+      "from": "B0_FORM_A",
+      "to": "GAMMA1_AUTHORITY_CONTRACT",
+      "relation": "AUTHORITY_CONTEXT_ATTACHMENT",
+      "note": "Γ₁ contract attaches prospective authority context to existing B₀ FORM A state; not a derivation edge"
+    },
+    {
+      "from": "GAMMA1_AUTHORITY_CONTRACT",
+      "to": "TAUAB_EXECUTION",
+      "relation": "AUTHORISED_EXECUTION",
+      "note": "Γ₁ authorises exactly one τAB execution"
+    },
+    {
+      "from": "TAUAB_EXECUTION",
+      "to": "B1_EXPERIMENTAL_FORM_B",
+      "relation": "DERIVATION",
+      "note": "one-shot τAB patch produces experimental FORM B at B₁"
+    }
+  ],
+
+  "parallel_histories": {
+    "analytical_form_b": {
+      "occurrence_identity": "POLY_ANALYTICAL_FORM_B",
+      "evidence_path": "research/d33/evidence/D33_NF1_E0001_POLYMORPHISM_EVIDENCE.json",
+      "evidence_sha256": "aa26ab3a25fc6779eee90dd04881e725f5ea55344576485dee2266babff89e3c",
+      "provenance": "POLY_PROBE_ANALYTICAL_CANDIDATE",
+      "authority_level": "ANALYTICAL",
+      "distinct_from_experimental_b1": true
+    },
+    "experimental_form_b": {
+      "occurrence_identity": "EXPERIMENTAL_FORM_B_AT_B1",
+      "provenance": "TAUAB_ONE_SHOT_TREATMENT",
+      "authority_level": "EXPERIMENTAL"
+    },
+    "note": "analytical FORM B and experimental FORM B are distinct provenance-bearing occurrences even where source bytes coincide"
+  },
+
+  "gamma0_gamma1_distinction": {
+    "gamma0": {
+      "context": "HISTORICAL_E0001",
+      "result": "STOP",
+      "meaning": "absence of positive rewrite authority; not semantic refutation",
+      "evidence": "authorityGate recoveredContext rewriteABProposal = .stop",
+      "preserved": true
+    },
+    "gamma1": {
+      "context": "PROSPECTIVE_EXPERIMENTAL",
+      "result": "AUTHORISED",
+      "evidence_sha256": "3bd7b9440b48dda6c637091db47c03dccf64147a069847fecffc1a35560925d3",
+      "preserved": true
+    },
+    "note": "Γ₀ and Γ₁ remain distinct; Γ₁ does not rewrite Γ₀"
+  },
+
+  "c6_c6r_distinction": {
+    "historical_c6": {
+      "disposition": "FAIL",
+      "meaning": "absolute full lake build failed",
+      "preserved": true,
+      "not_overwritten": true
+    },
+    "c6r": {
+      "disposition": "PASS",
+      "meaning": "baseline-relative failure-set conservation; F1 \\ F0 = empty",
+      "evidence_sha256": "d14e3fa318f8d501b6d8ab8ef7985af46761d1eab17d603260859e365bee6377",
+      "preserved_separately": true
+    },
+    "note": "C6R does not retroactively correct historical C6"
+  },
+
+  "structural_measurement_link": {
+    "evidence_path": "research/d33/evidence/PHASE2R_MEASURE_01.json",
+    "evidence_sha256": "90402cc4c47c1eb2ec95c017bdf0c425187390347d6c0da24386e15ce6e1c5ee",
+    "extractor_sha256": "bdbec25e3e5c8d500a1874ec2984d18a397a100448142a2442110adc5a993b6b",
+    "raw_comparison_sha256": "599b02e0b9c94b0c741775d7aa750fb736b96b7974432e96f9585396299491cb",
+    "c2_c4_c5_c7": "PASS",
+    "linked_to": "B1_EXPERIMENTAL_FORM_B"
+  },
+
+  "historical_trajectories_preserved": {
+    "H1_R0001_FORM_A": true,
+    "H2_POLY_ANALYTICAL_FORM_B": true,
+    "H3_GAMMA0_STOP": true,
+    "H4_GAMMA1_CONTRACT": true,
+    "H5_TAUAB_B1": true,
+    "H6_PHASE2_C6_FAIL": true,
+    "H7_NF1_MAP_C6R": true,
+    "H8_STRUCTURAL_MEASUREMENT": true
+  },
+
+  "p1_p15_status": {
+    "P1_B0_identity": "PASS",
+    "P2_gamma1_identity": "PASS",
+    "P3_tauab_patch_identity": "PASS",
+    "P4_B1_identity": "PASS",
+    "P5_direction": "PASS",
+    "P6_execution_count_one": "PASS",
+    "P7_gamma0_independently_addressable": "PASS",
+    "P8_R0001_form_a_independently_addressable": "PASS",
+    "P9_analytical_form_b_distinct": "PASS",
+    "P10_historical_c6_fail_preserved": "PASS",
+    "P11_c6r_pass_separately_preserved": "PASS",
+    "P12_structural_evidence_separately_preserved": "PASS",
+    "P13_no_chronology_only_edges": "PASS",
+    "P14_every_edge_cited": "PASS",
+    "P15_no_historical_artefact_mutated": "PASS"
+  },
+
+  "phase2r_completion": {
+    "c1": "PASS",
+    "c2": "PASS",
+    "c3": "PASS",
+    "c4": "PASS",
+    "c5": "PASS",
+    "c6r": "PASS",
+    "c7": "PASS",
+    "c8": "PASS",
+    "positive_same_proposal_treatment_established": true,
+    "historical_phase2_classification_preserved": true
+  },
+
+  "authority_witness_boundary": {
+    "evidence_prerequisites_complete": true,
+    "formalisation_status": "AUTHORITY-WITNESS FORMALISATION READY",
+    "witness_inhabited": false,
+    "ready_for_authority_erasure_test_proved": false,
+    "auth_erase_reopening": "BLOCKED",
+    "note": "formalisation of AuthorisesTauAB remains a separate boundary; not executed here"
+  },
+
+  "controls": {
+    "source_mutated": false,
+    "treatment_rerun": false,
+    "nf1_repaired": false,
+    "prior_evidence_mutated": false,
+    "d33_established": false,
+    "promotion_authorised": false
+  }
+}
