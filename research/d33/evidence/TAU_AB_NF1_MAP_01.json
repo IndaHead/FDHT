@@ -1,0 +1,52 @@
+{
+  "auth_erase_reopening": "BLOCKED",
+  "authorised_delta_isolated": true,
+  "baseline_build_exit": 1,
+  "baseline_error_count": 37,
+  "baseline_head": "d5083578d53d5efc30e2f77d9a8b434a6983dbd2",
+  "baseline_inherited_failure": true,
+  "baseline_log_sha256": "bfcdc5bb79701f6d5708d924a3930567d7bd4900435f4fcbf0d3f9fa3af1a160",
+  "c6_discriminating_power": "NON_DISCRIMINATING_IN_THIS_BASELINE",
+  "candidate_c6r": "C6R \u2014 BUILD FAILURE-SET CONSERVATION (F1 \\ F0 = empty)",
+  "classification": "A \u2014 \u03c4AB INTRODUCED NO NEW BUILD FAILURES; C6 NON-DISCRIMINATING UNDER NF1 BASELINE",
+  "common_failures": 37,
+  "d33_established": false,
+  "diagnostic_identity": "IDENTICAL",
+  "direct_import_map": {
+    "Clean": "imports FDHT_Audit_ArbitraryCollision",
+    "FDHTThreadCore": "imports FDHT_Audit_ArbitraryCollision",
+    "FDHTTrajectoryAPI": "imports FDHT_Audit_ArbitraryCollision",
+    "ThreadQuadWitness": "imports FDHT_Audit_ArbitraryCollision",
+    "ThreadTripleWitness": "imports FDHT_Audit_ArbitraryCollision"
+  },
+  "evidence_id": "TAU-AB-NF1-MAP-01",
+  "failing_nf1_modules": [
+    "FDHTThreadCore",
+    "ThreadTripleWitness",
+    "ThreadQuadWitness",
+    "Clean",
+    "FDHTTrajectoryAPI"
+  ],
+  "failure_set_delta": "EMPTY \u2014 identical error texts",
+  "new_failures": [],
+  "phase2_classification_preserved": true,
+  "phase2r_justified": true,
+  "positive_treatment_established": false,
+  "prior_evidence_mutated": false,
+  "promotion_authorised": false,
+  "removed_failures": [],
+  "schema": {
+    "name": "FDHT_TAU_AB_NF1_MAP_01",
+    "version": "1.0"
+  },
+  "source_mutated": false,
+  "source_tree_delta": "only authorised \u03c4AB replacements in FDHT_Audit_ArbitraryCollision.lean",
+  "tau_ab_dependent_nf1_failures": "NONE DEMONSTRATED \u2014 failure set unchanged",
+  "toolchain": "Lean 4.35.0",
+  "treatment_build_exit": 1,
+  "treatment_caused_regression": false,
+  "treatment_error_count": 37,
+  "treatment_head": "5bd6b7d28ae2a5aeafb1a389f296a16a0064a1f8",
+  "treatment_log_sha256": "0eb288f620d9915c4c1bf85fc776e4443117160923f892ea38088ca80afb3dfc",
+  "witness_inhabited": false
+}
