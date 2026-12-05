@@ -1,0 +1,27 @@
+{
+  "classification": "D \u2014 PIPELINE PRESERVED THE DISTINCTION; FIRST INTERPRETATION ERROR LOCATED",
+  "connecting_transformation": "Interpretive step that produced the POLY evidence record from the probe observation 'Type w = Sort (Level.succ w)'",
+  "correction_sha256": "7f8f788d19c7e348621d5a96541b3458c044aa2f240bf88f34e260bc98a996f7",
+  "e0001_sha256": "d529f04fb5d6d31c7905a2addae9b2f68dba26c73382729ca4ad5d1d452e0345",
+  "evidence_id": "D33-NF1-E0001-LAYER-LOCALISATION",
+  "failure_mode": "INTERPRETATION_ERROR",
+  "field_mislabel": "NOT ESTABLISHED",
+  "first_incorrect_field": "unique_alignment.u / unique_alignment.v and rationale",
+  "first_incorrect_state": "research/d33/evidence/D33_NF1_E0001_POLYMORPHISM_EVIDENCE.json (commit 91ff994...)",
+  "instruments_mutated": false,
+  "interpretation_only_error": "YES",
+  "last_correct_state": "NOT_ESTABLISHED \u2014 no earlier intermediate artefact recovered that correctly separated source parameter from resulting sort level",
+  "lossy_transformation": "NOT ESTABLISHED",
+  "note": "The probe correctly observed the abbreviation. The subsequent interpretation incorrectly treated the resulting sort level as the required source-parameter value for FORM B. No earlier lossy extractor output was recovered.",
+  "original_evidence_mutated": false,
+  "poly_commit": "91ff99457d55bfe76ba42e1a925775972aab589d",
+  "poly_sha256": "aa26ab3a25fc6779eee90dd04881e725f5ea55344576485dee2266babff89e3c",
+  "rationale_excerpt": "Type w = Sort (Level.succ w); ... Direct equality u=w / v=x is incompatible with Type expectation.",
+  "schema": {
+    "name": "FDHT_D33_NF1_E0001_LAYER_COLLAPSE_LOCALISATION",
+    "version": "1.0"
+  },
+  "source_head": "f86f29081f3f6fad97e233c1aec0661f0917e716",
+  "source_mutated": false,
+  "wrong_field_comparison": "NOT ESTABLISHED"
+}
