@@ -154,6 +154,30 @@
   "$id": "https://github.com/IndaHead/FDHT/raw/research/d33-durable-strict-candidate/research/d33/schemas/D33_DECLARATION_INVENTORY_RECORD.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "COMMON"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "baseline_present": {
+            "const": true
+          },
+          "candidate_present": {
+            "const": true
+          }
+        }
+      }
+    }
+  ],
   "properties": {
     "ambiguous": {
       "type": "boolean"

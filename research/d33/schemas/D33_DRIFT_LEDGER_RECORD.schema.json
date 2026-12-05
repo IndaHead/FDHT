@@ -154,6 +154,27 @@
   "$id": "https://github.com/IndaHead/FDHT/raw/research/d33-durable-strict-candidate/research/d33/schemas/D33_DRIFT_LEDGER_RECORD.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "NOT_ESTABLISHED"
+          }
+        },
+        "required": [
+          "classification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "resolved": {
+            "const": false
+          }
+        }
+      }
+    }
+  ],
   "properties": {
     "changed_dimensions": {
       "items": {

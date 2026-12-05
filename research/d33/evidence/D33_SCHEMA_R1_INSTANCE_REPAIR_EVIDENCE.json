@@ -1,0 +1,44 @@
+{
+  "c1": {
+    "invalid_baseline": "ACCEPTED",
+    "invalid_post_repair": "REJECTED",
+    "post_repair_sha256": "c785c2de2adf9aecdefefe28c9e4462eab3decfe1d5da8665f31c1f91251b8c4",
+    "pre_repair_sha256": "42c4e209d5c7b4be9b0786dc502e052b28b68a9585e337ba520456fa2247f0b0",
+    "schema": "D33_DECLARATION_INVENTORY_RECORD",
+    "valid_baseline": "PASS",
+    "valid_post_repair": "PASS"
+  },
+  "c4": {
+    "invalid_baseline": "ACCEPTED",
+    "invalid_post_repair": "REJECTED",
+    "post_repair_sha256": "49d20c6189e77ac79bc22baff1d933b2941e1447fdd22616b0de096ac22f9e9c",
+    "pre_repair_sha256": "993af0fb516635435ffd493edeee5ea84547e5c18947f17e7ab91adef2dc500c",
+    "schema": "D33_DRIFT_LEDGER_RECORD",
+    "valid_baseline": "PASS",
+    "valid_post_repair": "PASS"
+  },
+  "classification": "A — C1/C4 INSTANCE-SCHEMA REPAIR ESTABLISHED",
+  "d32_reconstructed": false,
+  "d33_authorised": false,
+  "d33_constructed": false,
+  "evidence_id": "D33-SCHEMA-R1",
+  "fdht_changed": false,
+  "lean_mathematics_changed": false,
+  "meta_schema_status": "PASS",
+  "modified_schemas": [
+    "research/d33/schemas/D33_DECLARATION_INVENTORY_RECORD.schema.json",
+    "research/d33/schemas/D33_DRIFT_LEDGER_RECORD.schema.json"
+  ],
+  "offline_reference_status": "PASS",
+  "other_seven_controls_repaired": false,
+  "owner_matrix_source_commit": "17edd5e83c445f6d0b6d2dadee598193c9e8671a",
+  "promotion_authorised": false,
+  "schema": {
+    "name": "FDHT_D33_SCHEMA_R1_INSTANCE_REPAIR_EVIDENCE",
+    "version": "1.0"
+  },
+  "starting_head": "17edd5e83c445f6d0b6d2dadee598193c9e8671a",
+  "valid_fixture_regression_pass_count": 17,
+  "valid_fixture_regression_total": 17,
+  "validator_modified": false
+}
