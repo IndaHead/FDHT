@@ -1,0 +1,23 @@
+{
+  "auth_erase_reopening_criterion": "Current evidence supplies an inhabitant of E0001RewriteAuthorityWitness Authorises for a contract-grounded authority relation over rewriteABProposal.",
+  "auth_erase_reopening_status": "BLOCKED",
+  "classification": "A \u2014 MISSING E0001 REWRITE-WITNESS TYPE FORMALISED; CURRENT WITNESS NOT INHABITED",
+  "current_e0001_witness_inhabited": false,
+  "current_negative_half_formalised": false,
+  "current_positive_half_formalised": false,
+  "d33_established": false,
+  "evidence_id": "E0001-REWRITE-WITNESS-01",
+  "generic_consequences_verified": true,
+  "lean_file": "research/d33/lean/E0001RewriteAuthorityWitness.lean",
+  "lean_sha256": "7c65d7416c80c98a7d5b65b74e965b06cbd4a631e551a82a7488b78f990cad6c",
+  "prior_files_mutated": false,
+  "promotion_authorised": false,
+  "r0001_supplies_e0001_positive_half": false,
+  "schema": {
+    "name": "FDHT_E0001_REWRITE_WITNESS_01",
+    "version": "1.0"
+  },
+  "source_head": "d160101d692b9be6b20cd113c89b1466674e4d1a",
+  "toolchain": "Lean 4.35.0",
+  "witness_type_well_formed": true
+}
