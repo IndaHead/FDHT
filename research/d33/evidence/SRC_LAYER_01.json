@@ -1,0 +1,27 @@
+{
+  "authority_formalised": false,
+  "bytes_observable_loss": true,
+  "classification": "B \u2014 BOUNDED SOURCE COLLISION FORMALISED; GENERIC SOURCE LAYER NOT JUSTIFIED",
+  "compiler_evidence_boundary": "elaborated_eq := rfl records the verified fact; it is not a replacement elaborator",
+  "d33_established": false,
+  "elaborated_observation": "finite model recording externally verified compiler equality",
+  "evidence_id": "SRC-LAYER-01",
+  "instruments_mutated": false,
+  "lean_file": "research/d33/lean/SourceLayer.lean",
+  "lean_file_sha256": "2eaeba7973b888c46e10c2273089df8691c0d7ee7deb141334e791eb2ec651cc",
+  "not_sufficient_for_bytes": true,
+  "not_sufficient_for_spelling": true,
+  "promotion_authorised": false,
+  "provenance_formalised": false,
+  "refined_bytes_sufficient": true,
+  "refined_spelling_sufficient": true,
+  "schema": {
+    "name": "FDHT_SRC_LAYER_01",
+    "version": "1.0"
+  },
+  "source_carrier": "inductive E0001Source | formA | formB",
+  "source_head": "8f3cf3f14b9760cf6e877c2fad1dce618a8ac3e6",
+  "source_mutated": false,
+  "spelling_observable_loss": true,
+  "toolchain": "Lean 4.35.0"
+}
