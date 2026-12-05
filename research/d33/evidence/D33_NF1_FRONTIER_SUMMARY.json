@@ -1,0 +1,39 @@
+{
+  "conservation_checkpoint": "035a64a6af515b27e9b2b1a13a4667450070095a",
+  "d33_established": false,
+  "evidence_id": "D33-NF1",
+  "historical_module_comparison": "EXACT_MATCH",
+  "mapping_performed": false,
+  "new_frontier": {
+    "classes": {
+      "Application_type_mismatch": 17,
+      "Other": 10,
+      "Unknown_identifier": 10
+    },
+    "identifiers": {
+      "projectThreadFamily": 2,
+      "projectThreadPair": 2,
+      "projectThreadQuad": 3,
+      "projectThreadTriple": 3
+    },
+    "max_errors_limit": 0,
+    "modules": {
+      "Clean": 1,
+      "FDHTThreadCore": 6,
+      "FDHTTrajectoryAPI": 19,
+      "ThreadQuadWitness": 5,
+      "ThreadTripleWitness": 5
+    },
+    "substantive_count": 37,
+    "unique_count": 37
+  },
+  "original_location_remaining": 0,
+  "original_mapped_frontier_remaining": 0,
+  "original_store_remaining": 0,
+  "r0001_checkpoint": "8e03f12815a2ef9a1890c81fde4d8d6ab3651556",
+  "repairs_executed_after_r0001": false,
+  "schema": {
+    "name": "FDHT_D33_NF1_FRONTIER_SUMMARY",
+    "version": "1.0"
+  }
+}
