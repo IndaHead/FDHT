@@ -67,8 +67,8 @@ theorem noninjective_compression_blocks_exact_decoder
   exact hNonInjective
     (exact_decoder_implies_injective compress hDecoder)
 
-variable {Store : Sort u}
-variable {Location : Sort v}
+variable {Store : Type w}
+variable {Location : Type x}
 
 def ResolutionInvariant
     (resolve : Address → Store → Location) : Prop :=
@@ -466,12 +466,11 @@ theorem observational_equivalence_not_future_safe :
 
 end FutureContextCountermodel
 
+universe w x
+variable {Store : Type w}
+variable {Location : Type x}
+
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 inductive KernelExpr where
   | hole | left | right | exposedLeft | exposedRight
@@ -3906,11 +3905,6 @@ theorem certified_fold_chain_cannot_restore_raw_history
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 /-! ============================================================
     Return characterisation on the trajectory boundary
@@ -4101,11 +4095,6 @@ theorem identity_class_implies_return
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 /-! ============================================================
     Transport-generated folded position
@@ -4179,11 +4168,6 @@ theorem traversal_count_not_determined_by_position
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 /-! ============================================================
     Packaging of generated-position invariants
@@ -4366,11 +4350,6 @@ theorem generated_position_distinctions
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 /-! ============================================================
     Explicit open-boundary packaging
@@ -4548,11 +4527,6 @@ def fdhtOpenBoundaries
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 theorem identity_singleton_equals_empty_trajectory
     (resolve : KernelExpr → Store → Location) :
@@ -4568,11 +4542,6 @@ theorem identity_singleton_equals_empty_trajectory
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 theorem parity_breaking_fold_witness
     (resolve : KernelExpr → Store → Location) :
@@ -4596,11 +4565,6 @@ theorem parity_breaking_fold_witness
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 theorem parity_collision
     (resolve : KernelExpr → Store → Location) :
@@ -4610,11 +4574,6 @@ theorem parity_collision
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 theorem parity_not_preserved
     (resolve : KernelExpr → Store → Location) :
@@ -4626,11 +4585,6 @@ theorem parity_not_preserved
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 /-! ============================================================
     Modulo-k classification via singleton identity collision
@@ -4837,11 +4791,6 @@ def moduloClassification
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 /-! ============================================================
     Cancellation / return boundary
@@ -4993,11 +4942,6 @@ def returnCancellationBoundary
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 /-! ============================================================
     Nontrivial stabilizer countermodel propositions
@@ -5167,11 +5111,6 @@ def stabilizerCountermodelDependencies
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 theorem nontrivialLeftStabilizer_implies_not_rightCancellation
     (resolve : KernelExpr → Store → Location) :
@@ -5184,11 +5123,6 @@ theorem nontrivialLeftStabilizer_implies_not_rightCancellation
 end KernelExprContext
 
 namespace KernelExprContext
-universe u v w x
-
-variable {Store : Sort u}
-variable {Location : Sort v}
-
 
 /-! ============================================================
     Stabilizer / cancellation symmetry packaging

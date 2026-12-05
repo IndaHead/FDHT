@@ -1,0 +1,43 @@
+{
+  "authorisation_sha256": "63bfaba420444509c2de6ef42915ba0a1879b8e870b01f41917421f115f43442",
+  "b0": "0211411fa1df5a798daa576136918372bed709f9",
+  "changed_file": "fdht/FDHT_Audit_ArbitraryCollision.lean",
+  "changed_files": 1,
+  "classification": "B \u2014 R0001 DISCHARGED MAPPED FRONTIER; NEW FRONTIER EXPOSED",
+  "clean_build_disposition": "FAIL",
+  "d33_established": false,
+  "downstream_repairs_authorised": false,
+  "downstream_repairs_executed": false,
+  "evidence_id": "D33-R0001-EXEC",
+  "frozen_patch_sha256": "a60be5bf2b296b39e6015782f6f025864b328fcf070032fa4938b249b04d675c",
+  "mapped_frontier_remaining": 0,
+  "new_frontier": {
+    "count": "NEW_MODULES_EXPOSED",
+    "modules": [
+      "FDHTThreadCore",
+      "ThreadTripleWitness",
+      "ThreadQuadWitness",
+      "Clean",
+      "FDHTTrajectoryAPI"
+    ]
+  },
+  "original_frontier": {
+    "after": 0,
+    "before": 670,
+    "location_after": 0,
+    "location_before": 335,
+    "store_after": 0,
+    "store_before": 335
+  },
+  "post_edit_target_sha256": "32a98d725988e2886fdc740a0a177c33ae728c6874e7d9ff04a2972e9c865599",
+  "pre_edit_target_sha256": "0321b0fa986cf25fcd0d296d9a91ef6f412acb55ce18d8fdeefc8f7d54242425",
+  "promotion_authorised": false,
+  "repairs_executed": [
+    "D33-R0001"
+  ],
+  "schema": {
+    "name": "FDHT_D33_R0001_EXECUTION_EVIDENCE",
+    "version": "1.0"
+  },
+  "strict_compile_disposition": "PASS_FOR_TARGET_MODULE"
+}
