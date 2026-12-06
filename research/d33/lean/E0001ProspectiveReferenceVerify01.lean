@@ -110,56 +110,110 @@ theorem allocated_consistent_across_evidence :
 theorem allocated_occurrence_unambiguous :
     UnambiguousFor AllocatedCorresponds refinedOccurrenceConsumer := by
   intro e₁ e₂ x y r h₁ h₂
-  cases e₁ <;> cases e₂ <;> simp [AllocatedCorresponds] at h₁ h₂
+  cases e₁ <;> cases e₂ <;> simp only [AllocatedCorresponds] at h₁ h₂
   case historicalFormAAllocation.historicalFormAAllocation =>
-    rcases h₁ with ⟨ho₁, _⟩; rcases h₂ with ⟨ho₂, _⟩; rw [ho₁, ho₂]; rfl
+    rcases h₁ with ⟨hx, _⟩; rcases h₂ with ⟨hy, _⟩; rw [hx, hy]
   case polyAnalyticalFormBAllocation.polyAnalyticalFormBAllocation =>
-    rcases h₁ with ⟨ho₁, _⟩; rcases h₂ with ⟨ho₂, _⟩; rw [ho₁, ho₂]; rfl
+    rcases h₁ with ⟨hx, _⟩; rcases h₂ with ⟨hy, _⟩; rw [hx, hy]
   case experimentalFormBAllocation.experimentalFormBAllocation =>
-    rcases h₁ with ⟨ho₁, _⟩; rcases h₂ with ⟨ho₂, _⟩; rw [ho₁, ho₂]; rfl
-  all_goals
-    rcases h₁ with ⟨_, hr₁⟩
-    rcases h₂ with ⟨_, hr₂⟩
-    have : r = r := rfl
-    rw [hr₁] at this
-    rw [hr₂] at this
-    exact False.elim (by decide)
+    rcases h₁ with ⟨hx, _⟩; rcases h₂ with ⟨hy, _⟩; rw [hx, hy]
+  case historicalFormAAllocation.polyAnalyticalFormBAllocation =>
+    rcases h₁ with ⟨_, hrH⟩; rcases h₂ with ⟨_, hrP⟩
+    have hBad : "HISTORICAL_FORM_A_AT_B0" = "POLY_ANALYTICAL_FORM_B" := hrH.symm.trans hrP
+    simp at hBad
+  case historicalFormAAllocation.experimentalFormBAllocation =>
+    rcases h₁ with ⟨_, hrH⟩; rcases h₂ with ⟨_, hrE⟩
+    have hBad : "HISTORICAL_FORM_A_AT_B0" = "EXPERIMENTAL_FORM_B_AT_B1" := hrH.symm.trans hrE
+    simp at hBad
+  case polyAnalyticalFormBAllocation.historicalFormAAllocation =>
+    rcases h₁ with ⟨_, hrP⟩; rcases h₂ with ⟨_, hrH⟩
+    have hBad : "POLY_ANALYTICAL_FORM_B" = "HISTORICAL_FORM_A_AT_B0" := hrP.symm.trans hrH
+    simp at hBad
+  case polyAnalyticalFormBAllocation.experimentalFormBAllocation =>
+    rcases h₁ with ⟨_, hrP⟩; rcases h₂ with ⟨_, hrE⟩
+    have hBad : "POLY_ANALYTICAL_FORM_B" = "EXPERIMENTAL_FORM_B_AT_B1" := hrP.symm.trans hrE
+    simp at hBad
+  case experimentalFormBAllocation.historicalFormAAllocation =>
+    rcases h₁ with ⟨_, hrE⟩; rcases h₂ with ⟨_, hrH⟩
+    have hBad : "EXPERIMENTAL_FORM_B_AT_B1" = "HISTORICAL_FORM_A_AT_B0" := hrE.symm.trans hrH
+    simp at hBad
+  case experimentalFormBAllocation.polyAnalyticalFormBAllocation =>
+    rcases h₁ with ⟨_, hrE⟩; rcases h₂ with ⟨_, hrP⟩
+    have hBad : "EXPERIMENTAL_FORM_B_AT_B1" = "POLY_ANALYTICAL_FORM_B" := hrE.symm.trans hrP
+    simp at hBad
+
 
 theorem allocated_artefact_unambiguous :
     UnambiguousFor AllocatedCorresponds refinedArtefactConsumer := by
   intro e₁ e₂ x y r h₁ h₂
-  cases e₁ <;> cases e₂ <;> simp [AllocatedCorresponds] at h₁ h₂
+  cases e₁ <;> cases e₂ <;> simp only [AllocatedCorresponds] at h₁ h₂
   case historicalFormAAllocation.historicalFormAAllocation =>
-    rcases h₁ with ⟨ho₁, _⟩; rcases h₂ with ⟨ho₂, _⟩; rw [ho₁, ho₂]; rfl
+    rcases h₁ with ⟨hx, _⟩; rcases h₂ with ⟨hy, _⟩; rw [hx, hy]
   case polyAnalyticalFormBAllocation.polyAnalyticalFormBAllocation =>
-    rcases h₁ with ⟨ho₁, _⟩; rcases h₂ with ⟨ho₂, _⟩; rw [ho₁, ho₂]; rfl
+    rcases h₁ with ⟨hx, _⟩; rcases h₂ with ⟨hy, _⟩; rw [hx, hy]
   case experimentalFormBAllocation.experimentalFormBAllocation =>
-    rcases h₁ with ⟨ho₁, _⟩; rcases h₂ with ⟨ho₂, _⟩; rw [ho₁, ho₂]; rfl
-  all_goals
-    rcases h₁ with ⟨_, hr₁⟩
-    rcases h₂ with ⟨_, hr₂⟩
-    have : r = r := rfl
-    rw [hr₁] at this
-    rw [hr₂] at this
-    exact False.elim (by decide)
+    rcases h₁ with ⟨hx, _⟩; rcases h₂ with ⟨hy, _⟩; rw [hx, hy]
+  case historicalFormAAllocation.polyAnalyticalFormBAllocation =>
+    rcases h₁ with ⟨_, hrH⟩; rcases h₂ with ⟨_, hrP⟩
+    have hBad : "HISTORICAL_FORM_A_AT_B0" = "POLY_ANALYTICAL_FORM_B" := hrH.symm.trans hrP
+    simp at hBad
+  case historicalFormAAllocation.experimentalFormBAllocation =>
+    rcases h₁ with ⟨_, hrH⟩; rcases h₂ with ⟨_, hrE⟩
+    have hBad : "HISTORICAL_FORM_A_AT_B0" = "EXPERIMENTAL_FORM_B_AT_B1" := hrH.symm.trans hrE
+    simp at hBad
+  case polyAnalyticalFormBAllocation.historicalFormAAllocation =>
+    rcases h₁ with ⟨_, hrP⟩; rcases h₂ with ⟨_, hrH⟩
+    have hBad : "POLY_ANALYTICAL_FORM_B" = "HISTORICAL_FORM_A_AT_B0" := hrP.symm.trans hrH
+    simp at hBad
+  case polyAnalyticalFormBAllocation.experimentalFormBAllocation =>
+    rcases h₁ with ⟨_, hrP⟩; rcases h₂ with ⟨_, hrE⟩
+    have hBad : "POLY_ANALYTICAL_FORM_B" = "EXPERIMENTAL_FORM_B_AT_B1" := hrP.symm.trans hrE
+    simp at hBad
+  case experimentalFormBAllocation.historicalFormAAllocation =>
+    rcases h₁ with ⟨_, hrE⟩; rcases h₂ with ⟨_, hrH⟩
+    have hBad : "EXPERIMENTAL_FORM_B_AT_B1" = "HISTORICAL_FORM_A_AT_B0" := hrE.symm.trans hrH
+    simp at hBad
+  case experimentalFormBAllocation.polyAnalyticalFormBAllocation =>
+    rcases h₁ with ⟨_, hrE⟩; rcases h₂ with ⟨_, hrP⟩
+    have hBad : "EXPERIMENTAL_FORM_B_AT_B1" = "POLY_ANALYTICAL_FORM_B" := hrE.symm.trans hrP
+    simp at hBad
+
 
 theorem allocated_origin_unambiguous :
     UnambiguousFor AllocatedCorresponds originConsumer := by
   intro e₁ e₂ x y r h₁ h₂
-  cases e₁ <;> cases e₂ <;> simp [AllocatedCorresponds] at h₁ h₂
+  cases e₁ <;> cases e₂ <;> simp only [AllocatedCorresponds] at h₁ h₂
   case historicalFormAAllocation.historicalFormAAllocation =>
-    rcases h₁ with ⟨ho₁, _⟩; rcases h₂ with ⟨ho₂, _⟩; rw [ho₁, ho₂]; rfl
+    rcases h₁ with ⟨hx, _⟩; rcases h₂ with ⟨hy, _⟩; rw [hx, hy]
   case polyAnalyticalFormBAllocation.polyAnalyticalFormBAllocation =>
-    rcases h₁ with ⟨ho₁, _⟩; rcases h₂ with ⟨ho₂, _⟩; rw [ho₁, ho₂]; rfl
+    rcases h₁ with ⟨hx, _⟩; rcases h₂ with ⟨hy, _⟩; rw [hx, hy]
   case experimentalFormBAllocation.experimentalFormBAllocation =>
-    rcases h₁ with ⟨ho₁, _⟩; rcases h₂ with ⟨ho₂, _⟩; rw [ho₁, ho₂]; rfl
-  all_goals
-    rcases h₁ with ⟨_, hr₁⟩
-    rcases h₂ with ⟨_, hr₂⟩
-    have : r = r := rfl
-    rw [hr₁] at this
-    rw [hr₂] at this
-    exact False.elim (by decide)
+    rcases h₁ with ⟨hx, _⟩; rcases h₂ with ⟨hy, _⟩; rw [hx, hy]
+  case historicalFormAAllocation.polyAnalyticalFormBAllocation =>
+    rcases h₁ with ⟨_, hrH⟩; rcases h₂ with ⟨_, hrP⟩
+    have hBad : "HISTORICAL_FORM_A_AT_B0" = "POLY_ANALYTICAL_FORM_B" := hrH.symm.trans hrP
+    simp at hBad
+  case historicalFormAAllocation.experimentalFormBAllocation =>
+    rcases h₁ with ⟨_, hrH⟩; rcases h₂ with ⟨_, hrE⟩
+    have hBad : "HISTORICAL_FORM_A_AT_B0" = "EXPERIMENTAL_FORM_B_AT_B1" := hrH.symm.trans hrE
+    simp at hBad
+  case polyAnalyticalFormBAllocation.historicalFormAAllocation =>
+    rcases h₁ with ⟨_, hrP⟩; rcases h₂ with ⟨_, hrH⟩
+    have hBad : "POLY_ANALYTICAL_FORM_B" = "HISTORICAL_FORM_A_AT_B0" := hrP.symm.trans hrH
+    simp at hBad
+  case polyAnalyticalFormBAllocation.experimentalFormBAllocation =>
+    rcases h₁ with ⟨_, hrP⟩; rcases h₂ with ⟨_, hrE⟩
+    have hBad : "POLY_ANALYTICAL_FORM_B" = "EXPERIMENTAL_FORM_B_AT_B1" := hrP.symm.trans hrE
+    simp at hBad
+  case experimentalFormBAllocation.historicalFormAAllocation =>
+    rcases h₁ with ⟨_, hrE⟩; rcases h₂ with ⟨_, hrH⟩
+    have hBad : "EXPERIMENTAL_FORM_B_AT_B1" = "HISTORICAL_FORM_A_AT_B0" := hrE.symm.trans hrH
+    simp at hBad
+  case experimentalFormBAllocation.polyAnalyticalFormBAllocation =>
+    rcases h₁ with ⟨_, hrE⟩; rcases h₂ with ⟨_, hrP⟩
+    have hBad : "EXPERIMENTAL_FORM_B_AT_B1" = "POLY_ANALYTICAL_FORM_B" := hrE.symm.trans hrP
+    simp at hBad
+
 
 theorem allocated_frozen_correspondence_obligations :
     FrozenCorrespondenceObligations AllocatedCorresponds :=
