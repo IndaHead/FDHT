@@ -21,7 +21,8 @@ roots = [
   "E0001AdapterPreservation01",
   "E0001ReferenceCorrespondence01",
   "E0001ConditionalCorrespondence01",
-  "E0001ProspectiveReferenceVerify01"
+  "E0001ProspectiveReferenceVerify01",
+  "E0001IndaAgentExternalGrounding01"
 ]
 
 [leanOptions]
