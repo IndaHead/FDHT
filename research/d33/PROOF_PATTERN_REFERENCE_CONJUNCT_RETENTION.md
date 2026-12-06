@@ -185,3 +185,132 @@ Do not mechanically project the same conjunct in every branch.
 ---
 
 **Classification:** PROOF-PATTERN NOTE RECORDED APPEND-ONLY; NO MATHEMATICAL OR SOURCE MUTATION
+
+
+---
+
+## LEAN CODE-REVIEW CHECKLIST
+
+**Heuristic:** PRESERVE THE BRANCH-RELEVANT CONJUNCT  
+**Status:** Reusable proof-engineering heuristic. Not new mathematics.  
+**Derived from:** bounded E0001 reference-conjunct diagnostic.
+
+### Lean code review: branch-relevant evidence
+
+Before approving a proof that destructures structured evidence:
+
+- [ ] **Identify the current consumer/goal.**
+      State which distinction must survive this branch.
+
+- [ ] **Inspect every conjunct before `_`.**
+      Do not discard a field solely because another branch did not need it.
+
+- [ ] **Classify the branch.**
+      Is this a matching case or a mismatch case?
+
+- [ ] **Matching branch: retain sameness evidence.**
+      Preserve the equality that reduces both sides to the same object.
+
+- [ ] **Mismatch branch: retain distinction evidence.**
+      Preserve the equality or witness exposing the incompatible values.
+
+- [ ] **Check projection safety.**
+      Before `rcases h with ⟨x, _⟩`, ask whether `_` contains information
+      required to close the current goal.
+
+- [ ] **Inspect the actual Lean goal before redesigning anything.**
+      A tactic/elaboration failure is not evidence of a semantic failure.
+
+- [ ] **Localise with one microscopic branch first.**
+      Prove the smallest failing case independently before transplanting a
+      repair.
+
+- [ ] **Separate semantic failure from proof-structure failure.**
+      Do not alter definitions, consumers, or theorem statements to repair
+      tactic plumbing.
+
+- [ ] **Prefer ordinary elimination first.**
+      Use `rcases`, `rw`, explicit equality composition, `simp`, and
+      ordinary `decide` where appropriate before stronger automation.
+
+- [ ] **Transplant only a compiler-verified micro-pattern.**
+      Do not generalise a guessed tactic shape.
+
+- [ ] **Freeze semantics during proof repair.**
+      Definitions, consumers, evidence, reference values and theorem
+      statements stay unchanged unless a separate boundary authorises a
+      change.
+
+- [ ] **Re-run build and axiom audit after repair.**
+
+- [ ] **Record the exact verification boundary.**
+      A local proof repair does not imply downstream package verification.
+
+
+### Short review comment
+
+```
+REVIEW HEURISTIC:
+Before discarding a conjunct with `_`, identify the current branch
+consumer.
+
+Matching branch:
+    preserve sameness evidence.
+
+Mismatch branch:
+    preserve distinction evidence.
+
+Discard only after proving the omitted conjunct is irrelevant to the
+current obligation.
+```
+
+
+### Bounded E0001 example
+
+Failed mismatch extraction:
+
+```lean
+rcases h₁ with ⟨hx, _⟩
+rcases h₂ with ⟨hy, _⟩
+```
+
+This discarded the two reference equalities needed to prove that the
+mismatch branch was impossible.
+
+Correct mismatch extraction:
+
+```lean
+rcases h₁ with ⟨_, hrPoly⟩
+rcases h₂ with ⟨_, hrExperimental⟩
+
+have hBad :
+    "POLY_ANALYTICAL_FORM_B"
+      =
+    "EXPERIMENTAL_FORM_B_AT_B1" :=
+  hrPoly.symm.trans hrExperimental
+
+simp at hBad
+```
+
+Matching cases use the complementary projection:
+
+```lean
+rcases h₁ with ⟨hx, _⟩
+rcases h₂ with ⟨hy, _⟩
+rw [hx, hy]
+```
+
+
+### Scope note
+
+This checklist is a reusable proof-engineering heuristic derived from a
+bounded E0001 Lean debugging result.
+
+It does not establish new mathematics.
+
+It does not prohibit `_`.
+
+It requires reviewers to justify that discarded proof information is
+irrelevant to the current obligation.
+
+**NO NEW MATHEMATICS.**
