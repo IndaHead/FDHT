@@ -1,0 +1,94 @@
+{
+  "contract_class": "PROSPECTIVE_EXTERNAL_REFERENCE_ALLOCATION",
+  "scope": "frozen E0001 three-occurrence domain only",
+  "carrier": "String",
+  "allocation_count": 3,
+  "historical_semantics_rewritten": false,
+  "new_prospective_reference_semantics_created": true,
+  "authority_included": false,
+  "memorystate6_modified": false,
+  "source_evidence": {
+    "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+    "sha256": "3e1b973242b8b83ddf98ed1b8454d0d261024f408badef3d672b7f7e0d83db6b"
+  },
+  "allocations": [
+    {
+      "reference": "HISTORICAL_FORM_A_AT_B0",
+      "frozen_occurrence": "historicalFormAWithOrigin",
+      "historical_identifier_role": "occurrence_identity",
+      "prospective_role": "external_reference",
+      "occurrence_evidence": {
+        "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+        "key": "nodes.B0_FORM_A.occurrence_identity",
+        "sha256": "3e1b973242b8b83ddf98ed1b8454d0d261024f408badef3d672b7f7e0d83db6b"
+      },
+      "artefact_evidence": {
+        "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+        "key": "nodes.B0_FORM_A.target_sha256",
+        "value": "32a98d725988e2886fdc740a0a177c33ae728c6874e7d9ff04a2972e9c865599"
+      },
+      "origin_evidence": {
+        "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+        "key": "nodes.B0_FORM_A.provenance",
+        "value": "R0001_AUTHORISED_PATCH",
+        "occurrence_local_origin": "r0001HistoricalOrigin"
+      }
+    },
+    {
+      "reference": "POLY_ANALYTICAL_FORM_B",
+      "frozen_occurrence": "polyAnalyticalFormBWithOrigin",
+      "historical_identifier_role": "occurrence_identity",
+      "prospective_role": "external_reference",
+      "occurrence_evidence": {
+        "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+        "key": "parallel_histories.analytical_form_b.occurrence_identity",
+        "sha256": "3e1b973242b8b83ddf98ed1b8454d0d261024f408badef3d672b7f7e0d83db6b"
+      },
+      "artefact_evidence": {
+        "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+        "key": "parallel_histories.analytical_form_b.evidence_sha256",
+        "value": "aa26ab3a25fc6779eee90dd04881e725f5ea55344576485dee2266babff89e3c"
+      },
+      "origin_evidence": {
+        "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+        "key": "parallel_histories.analytical_form_b.provenance",
+        "value": "POLY_PROBE_ANALYTICAL_CANDIDATE",
+        "occurrence_local_origin": "polyAnalyticalOrigin"
+      }
+    },
+    {
+      "reference": "EXPERIMENTAL_FORM_B_AT_B1",
+      "frozen_occurrence": "experimentalFormBWithOrigin",
+      "historical_identifier_role": "occurrence_identity",
+      "prospective_role": "external_reference",
+      "occurrence_evidence": {
+        "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+        "key": "nodes.B1_EXPERIMENTAL_FORM_B.occurrence_identity",
+        "sha256": "3e1b973242b8b83ddf98ed1b8454d0d261024f408badef3d672b7f7e0d83db6b"
+      },
+      "artefact_evidence": {
+        "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+        "key": "nodes.B1_EXPERIMENTAL_FORM_B.target_sha256",
+        "value": "35d935dd0c97668a6646b90c051215487d969a6c4f2105583052b28daff643c4"
+      },
+      "origin_evidence": {
+        "path": "research/d33/evidence/PHASE2R_C8_PROVENANCE.json",
+        "key": "nodes.B1_EXPERIMENTAL_FORM_B.provenance",
+        "value": "TAUAB_ONE_SHOT_TREATMENT",
+        "occurrence_local_origin": "tauABExperimentalOrigin"
+      }
+    }
+  ],
+  "invariants": {
+    "pairwise_distinct": true,
+    "grounded_denotation": true,
+    "occurrence_unambiguity_obligation": true,
+    "artefact_unambiguity_obligation": true,
+    "origin_unambiguity_obligation": true,
+    "cross_evidence_consistency_obligation": true,
+    "historical_role_preserved": true,
+    "authority_excluded": true,
+    "no_persistence_change": true
+  },
+  "notes": "This contract allocates existing occurrence_identity values a new prospective external-reference role. Historical occurrence_identity semantics remain unchanged. No MemoryState6 storage location is selected. No adapter is constructed. Authority is excluded."
+}
