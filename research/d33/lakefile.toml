@@ -19,7 +19,8 @@ roots = [
   "E0001Occurrence01",
   "E0001OccurrenceOrigin01",
   "E0001AdapterPreservation01",
-  "E0001ReferenceCorrespondence01"
+  "E0001ReferenceCorrespondence01",
+  "E0001ConditionalCorrespondence01"
 ]
 
 [leanOptions]
