@@ -46,7 +46,8 @@ theorem allocated_correspondence_grounded :
         (allocationEvidence x)
         (frozenOccurrence x)
         (allocatedReference x) := by
-  intro x; cases x <;> decide
+  intro x
+  cases x <;> simp [allocationEvidence, allocatedReference, frozenOccurrence, AllocatedCorresponds]
 
 theorem allocated_grounded_existence :
     GroundedExistence AllocatedCorresponds := by
@@ -65,11 +66,43 @@ theorem allocated_functional_for_evidence :
 theorem allocated_consistent_across_evidence :
     ConsistentAcrossEvidence AllocatedCorresponds := by
   intro e₁ e₂ x r₁ r₂ h₁ h₂
-  cases e₁ <;> cases e₂ <;> simp [AllocatedCorresponds] at h₁ h₂
-  all_goals
-    rcases h₁ with ⟨_, hr₁⟩
-    rcases h₂ with ⟨_, hr₂⟩
-    rw [hr₁, hr₂]
+  cases e₁ <;> cases e₂ <;> simp only [AllocatedCorresponds] at h₁ h₂
+  case historicalFormAAllocation.historicalFormAAllocation =>
+    rcases h₁ with ⟨_, hr₁⟩; rcases h₂ with ⟨_, hr₂⟩; rw [hr₁, hr₂]
+  case polyAnalyticalFormBAllocation.polyAnalyticalFormBAllocation =>
+    rcases h₁ with ⟨_, hr₁⟩; rcases h₂ with ⟨_, hr₂⟩; rw [hr₁, hr₂]
+  case experimentalFormBAllocation.experimentalFormBAllocation =>
+    rcases h₁ with ⟨_, hr₁⟩; rcases h₂ with ⟨_, hr₂⟩; rw [hr₁, hr₂]
+  case historicalFormAAllocation.polyAnalyticalFormBAllocation =>
+    rcases h₁ with ⟨hxH, _⟩; rcases h₂ with ⟨hxP, _⟩
+    have hBad : historicalFormAWithOrigin = polyAnalyticalFormBWithOrigin := hxH.symm.trans hxP
+    have hNe : historicalFormAWithOrigin ≠ polyAnalyticalFormBWithOrigin := by decide
+    exact absurd hBad hNe
+  case historicalFormAAllocation.experimentalFormBAllocation =>
+    rcases h₁ with ⟨hxH, _⟩; rcases h₂ with ⟨hxE, _⟩
+    have hBad : historicalFormAWithOrigin = experimentalFormBWithOrigin := hxH.symm.trans hxE
+    have hNe : historicalFormAWithOrigin ≠ experimentalFormBWithOrigin := by decide
+    exact absurd hBad hNe
+  case polyAnalyticalFormBAllocation.historicalFormAAllocation =>
+    rcases h₁ with ⟨hxP, _⟩; rcases h₂ with ⟨hxH, _⟩
+    have hBad : polyAnalyticalFormBWithOrigin = historicalFormAWithOrigin := hxP.symm.trans hxH
+    have hNe : polyAnalyticalFormBWithOrigin ≠ historicalFormAWithOrigin := by decide
+    exact absurd hBad hNe
+  case polyAnalyticalFormBAllocation.experimentalFormBAllocation =>
+    rcases h₁ with ⟨hxP, _⟩; rcases h₂ with ⟨hxE, _⟩
+    have hBad : polyAnalyticalFormBWithOrigin = experimentalFormBWithOrigin := hxP.symm.trans hxE
+    have hNe : polyAnalyticalFormBWithOrigin ≠ experimentalFormBWithOrigin := by decide
+    exact absurd hBad hNe
+  case experimentalFormBAllocation.historicalFormAAllocation =>
+    rcases h₁ with ⟨hxE, _⟩; rcases h₂ with ⟨hxH, _⟩
+    have hBad : experimentalFormBWithOrigin = historicalFormAWithOrigin := hxE.symm.trans hxH
+    have hNe : experimentalFormBWithOrigin ≠ historicalFormAWithOrigin := by decide
+    exact absurd hBad hNe
+  case experimentalFormBAllocation.polyAnalyticalFormBAllocation =>
+    rcases h₁ with ⟨hxE, _⟩; rcases h₂ with ⟨hxP, _⟩
+    have hBad : experimentalFormBWithOrigin = polyAnalyticalFormBWithOrigin := hxE.symm.trans hxP
+    have hNe : experimentalFormBWithOrigin ≠ polyAnalyticalFormBWithOrigin := by decide
+    exact absurd hBad hNe
 
 /-- Unambiguity holds because the only valid correspondence triples are the
     three diagonal cases; any shared reference forces equal evidence and
